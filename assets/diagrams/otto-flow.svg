@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 912" role="img" aria-label="How the walk code works: Otto measures the distance, and if something is 15 cm away or closer it makes a surprised sound, walks back 2 steps and turns left 3 steps; then it walks forward 1 step and measures again.">
+<rect width="1200" height="912" fill="#ffffff"/>
+<text x="48" y="52" font-family="IBM Plex Mono, monospace" font-size="15" fill="#464d46" letter-spacing="1.5">PROJECT 06 / CODE</text>
+<text x="48" y="98" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="42" fill="#111411" font-weight="800">How the walk code works</text>
+<rect x="964.4" y="70" width="187.6" height="34" rx="17" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="1058.2" y="92" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">otto-avoid-walk.ino</text>
+<rect x="48" y="134" width="1104" height="128" rx="14" fill="#f3f5f2"/>
+<text x="72" y="168" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" font-weight="800">Once, when you switch on</text>
+<text x="1128" y="168" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" text-anchor="end">setup()</text>
+<rect x="72" y="188" width="232" height="56" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="88" y="212" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" font-weight="600">Set up servos</text>
+<text x="88" y="233" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">D2 to D5, saved trims</text>
+<path d="M310 216 L355 216" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="367,216 354.4,207 354.4,225" fill="#111411"/>
+<rect x="373" y="188" width="172" height="56" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="389" y="212" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" font-weight="600">Stand at rest</text>
+<text x="389" y="233" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">Otto.home()</text>
+<path d="M551 216 L596 216" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="608,216 595.4,207 595.4,225" fill="#111411"/>
+<rect x="614" y="188" width="96" height="56" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="630" y="212" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" font-weight="600">Wait</text>
+<text x="630" y="233" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">0.5 s</text>
+<path d="M716 216 L761 216" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="773,216 760.4,207 760.4,225" fill="#111411"/>
+<rect x="779" y="188" width="184" height="56" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="795" y="212" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" font-weight="600">Wake-up sound</text>
+<text x="795" y="233" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">S_connection</text>
+<path d="M969 216 L1014 216" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1026,216 1013.4,207 1013.4,225" fill="#111411"/>
+<rect x="1032" y="188" width="96" height="56" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="1048" y="212" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" font-weight="600">Wait</text>
+<text x="1048" y="233" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">1 s</text>
+<path d="M222 262 L222 330" fill="none" stroke="#111411" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="222,342 213,329.4 231,329.4" fill="#111411"/>
+<text x="236" y="312" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">then loop forever</text>
+<rect x="48" y="290" width="1104" height="530" rx="14" fill="none" stroke="#d9dfd8" stroke-width="2"/>
+<text x="1128" y="324" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" text-anchor="end">loop()</text>
+<rect x="72" y="342" width="300" height="214" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="92" y="366" width="30" height="30" rx="6" fill="#79e240"/>
+<text x="107" y="387" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="18" fill="#111411" text-anchor="middle" font-weight="800">1</text>
+<text x="134" y="386" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="24" fill="#111411" font-weight="800">Measure</text>
+<rect x="256" y="360" width="96" height="46" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="281" cy="383" r="16" fill="#e6eae5" stroke="#111411" stroke-width="2"/>
+<circle cx="281" cy="383" r="9" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="327" cy="383" r="16" fill="#e6eae5" stroke="#111411" stroke-width="2"/>
+<circle cx="327" cy="383" r="9" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<text x="92" y="444" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Trig D8: send a 10 µs ping</text>
+<text x="92" y="470" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Echo D9: listen up to 30 ms</text>
+<text x="92" y="496" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Echo time ÷ 58 = cm</text>
+<text x="92" y="530" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">No echo gives 0, which means No</text>
+<polygon points="426,449 548,349 670,449 548,549" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="533" y="389" width="30" height="30" rx="6" fill="#79e240"/>
+<text x="548" y="410" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="18" fill="#111411" text-anchor="middle" font-weight="800">2</text>
+<text x="548" y="459" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46" text-anchor="middle">Is something</text>
+<text x="548" y="485" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" text-anchor="middle" font-weight="800">1 to 15 cm away?</text>
+<path d="M372 449 L414 449" fill="none" stroke="#111411" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="426,449 413.4,440 413.4,458" fill="#111411"/>
+<text x="399" y="437" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" text-anchor="middle">cm</text>
+<rect x="724" y="342" width="404" height="318" rx="14" fill="#f3f5f2"/>
+<rect x="744" y="366" width="30" height="30" rx="6" fill="#79e240"/>
+<text x="759" y="387" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="18" fill="#111411" text-anchor="middle" font-weight="800">3</text>
+<text x="786" y="386" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="24" fill="#111411" font-weight="800">Back away</text>
+<text x="1108" y="384" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46" text-anchor="end">only on Yes</text>
+<rect x="744" y="420" width="364" height="58" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="788" cy="449" r="20" fill="#111411"/>
+<circle cx="788" cy="449" r="4" fill="#5d665c"/>
+<text x="781" y="444" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ffffff" text-anchor="middle">+</text>
+<text x="838" y="446" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" fill="#111411" font-weight="800">Surprised sound</text>
+<text x="838" y="467" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">buzzer D13, S_surprise</text>
+<rect x="744" y="502" width="364" height="58" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="756" y="526" width="64" height="10" rx="3" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="765" y="518" width="46" height="26" rx="5" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="799" cy="531" r="7" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="799" cy="531" r="2.5" fill="#111411"/>
+<text x="838" y="528" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" fill="#111411" font-weight="800">Walk back 2 steps</text>
+<text x="838" y="549" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">servos D2 to D5, 1 s each</text>
+<rect x="744" y="584" width="364" height="58" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="756" y="608" width="64" height="10" rx="3" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="765" y="600" width="46" height="26" rx="5" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="799" cy="613" r="7" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="799" cy="613" r="2.5" fill="#111411"/>
+<text x="838" y="610" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" fill="#111411" font-weight="800">Turn left 3 steps</text>
+<text x="838" y="631" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">servos D2 to D5, 1 s each</text>
+<path d="M926 478 L926 490" fill="none" stroke="#111411" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="926,502 917,489.4 935,489.4" fill="#111411"/>
+<path d="M926 560 L926 572" fill="none" stroke="#111411" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="926,584 917,571.4 935,571.4" fill="#111411"/>
+<path d="M670 449 L696 449 L696 449 L732 449" fill="none" stroke="#111411" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="744,449 731.4,440 731.4,458" fill="#111411"/>
+<rect x="676" y="417" width="46" height="26" rx="6" fill="#79e240"/>
+<text x="699" y="436" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" text-anchor="middle" font-weight="600">Yes</text>
+<rect x="620" y="688" width="508" height="76" rx="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<rect x="640" y="700" width="30" height="30" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="655" y="721" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="18" fill="#111411" text-anchor="middle" font-weight="800">4</text>
+<text x="684" y="722" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="24" fill="#111411" font-weight="800">Walk forward 1 step</text>
+<text x="684" y="747" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411">servos D2 to D5, 1 s, after Yes or No</text>
+<rect x="1044" y="721" width="64" height="10" rx="3" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="1053" y="713" width="46" height="26" rx="5" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="1087" cy="726" r="7" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="1087" cy="726" r="2.5" fill="#111411"/>
+<path d="M926 660 L926 676" fill="none" stroke="#111411" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="926,688 917,675.4 935,675.4" fill="#111411"/>
+<path d="M548 549 L548 726 L608 726" fill="none" stroke="#111411" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="620,726 607.4,717 607.4,735" fill="#111411"/>
+<rect x="558" y="563" width="40" height="26" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="578" y="582" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" text-anchor="middle" font-weight="600">No</text>
+<path d="M874 764 L874 790 L222 790 L222 568" fill="none" stroke="#464d46" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="222,556 213,568.6 231,568.6" fill="#464d46"/>
+<text x="238" y="776" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">repeat: measure again</text>
+<rect x="48" y="840" width="1104" height="52" rx="12" fill="#fce9e9"/>
+<text x="72" y="872" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="18" fill="#771e1e" font-weight="800">Use Otto on the floor.</text>
+<text x="258" y="872" font-family="Inter, Arial, sans-serif" font-size="15" fill="#771e1e">Otto cannot see the edge of a table.</text>
+</svg>

@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1074" role="img" aria-label="Top view of the rover wiring: the four motors go to shield terminals M1 to M4, the servo plugs into Servo 1 (pin 9) with brown on ground, the sensor wires go GND to GND, VCC to 5V, Trig to A0 and Echo to A1, and the 6 AA battery holder's round plug goes into the Uno power jack.">
+<title>Top view of the rover wiring: the four motors go to shield terminals M1 to M4, the servo plugs into Servo 1 (pin 9) with brown on ground, the sensor wires go GND to GND, VCC to 5V, Trig to A0 and Echo to A1, and the 6 AA battery holder's round plug goes into the Uno power jack.</title>
+<text x="40" y="52" font-family="IBM Plex Mono, monospace" font-size="15" fill="#464d46" letter-spacing="1.5">PROJECT 02 / WIRING</text>
+<text x="40" y="98" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="42" fill="#111411">Wire the rover</text>
+<rect x="905.6" y="70" width="254.4" height="34" rx="17" fill="#f3f5f2"/>
+<text x="1032.8" y="92" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle" letter-spacing="1">TOP VIEW, FRONT AT THE TOP</text>
+<line x1="40" y1="126" x2="1160" y2="126" stroke="#d9dfd8" stroke-width="2"/>
+<polygon points="622,164 630,150 638,164" fill="#111411"/>
+<text x="646" y="164" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" letter-spacing="1.5">FRONT</text>
+<rect x="312" y="410" width="30" height="40" rx="4" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="304" y="435" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="end">USB</text>
+<rect x="330" y="392" width="540" height="332" rx="14" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<rect x="314" y="664" width="30" height="40" rx="4" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="329" cy="684" r="7" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<text x="356" y="690" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">Uno power jack</text>
+<text x="856" y="420" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" text-anchor="end" font-weight="700">L293D motor shield</text>
+<text x="856" y="440" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46" text-anchor="end">on the ELEGOO Uno</text>
+<rect x="340" y="452" width="40" height="188" rx="8" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="360" cy="474" r="11" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<line x1="354" y1="468" x2="366" y2="480" stroke="#111411" stroke-width="2"/>
+<circle cx="360" cy="508" r="11" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<line x1="354" y1="502" x2="366" y2="514" stroke="#111411" stroke-width="2"/>
+<circle cx="360" cy="546" r="11" fill="#f3f5f2" stroke="#d9dfd8" stroke-width="2"/>
+<line x1="354" y1="546" x2="366" y2="546" stroke="#a9b1a9" stroke-width="2"/>
+<circle cx="360" cy="584" r="11" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<line x1="354" y1="578" x2="366" y2="590" stroke="#111411" stroke-width="2"/>
+<circle cx="360" cy="618" r="11" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<line x1="354" y1="612" x2="366" y2="624" stroke="#111411" stroke-width="2"/>
+<line x1="346" y1="527" x2="374" y2="527" stroke="#d9dfd8" stroke-width="1.5"/>
+<line x1="346" y1="565" x2="374" y2="565" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="392" y="497" font-family="IBM Plex Mono, monospace" font-size="18" fill="#111411">M1</text>
+<text x="392" y="545" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">GND</text>
+<text x="392" y="562" font-family="Inter, Arial, sans-serif" font-size="13" fill="#464d46">empty</text>
+<text x="392" y="607" font-family="IBM Plex Mono, monospace" font-size="18" fill="#111411">M2</text>
+<rect x="820" y="452" width="40" height="188" rx="8" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="840" cy="474" r="11" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<line x1="834" y1="468" x2="846" y2="480" stroke="#111411" stroke-width="2"/>
+<circle cx="840" cy="508" r="11" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<line x1="834" y1="502" x2="846" y2="514" stroke="#111411" stroke-width="2"/>
+<circle cx="840" cy="546" r="11" fill="#f3f5f2" stroke="#d9dfd8" stroke-width="2"/>
+<line x1="834" y1="546" x2="846" y2="546" stroke="#a9b1a9" stroke-width="2"/>
+<circle cx="840" cy="584" r="11" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<line x1="834" y1="578" x2="846" y2="590" stroke="#111411" stroke-width="2"/>
+<circle cx="840" cy="618" r="11" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<line x1="834" y1="612" x2="846" y2="624" stroke="#111411" stroke-width="2"/>
+<line x1="826" y1="527" x2="854" y2="527" stroke="#d9dfd8" stroke-width="1.5"/>
+<line x1="826" y1="565" x2="854" y2="565" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="808" y="497" font-family="IBM Plex Mono, monospace" font-size="18" fill="#111411" text-anchor="end">M3</text>
+<text x="808" y="545" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="end">GND</text>
+<text x="808" y="562" font-family="Inter, Arial, sans-serif" font-size="13" fill="#464d46" text-anchor="end">empty</text>
+<text x="808" y="607" font-family="IBM Plex Mono, monospace" font-size="18" fill="#111411" text-anchor="end">M4</text>
+<rect x="446" y="540" width="12" height="12" rx="2" fill="#a9b1a9"/>
+<rect x="466" y="540" width="12" height="12" rx="2" fill="#a9b1a9"/>
+<rect x="440" y="532" width="44" height="28" rx="6" fill="#111411"/>
+<text x="462" y="582" font-family="Inter, Arial, sans-serif" font-size="13" fill="#111411" text-anchor="middle" font-weight="600">PWR jumper</text>
+<text x="462" y="599" font-family="Inter, Arial, sans-serif" font-size="13" fill="#464d46" text-anchor="middle">stays ON</text>
+<rect x="372" y="398" width="156" height="26" rx="6" fill="#111411"/>
+<rect x="389" y="404" width="14" height="14" rx="2" fill="#79e240"/>
+<text x="396" y="442" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">GND</text>
+<rect x="443" y="404" width="14" height="14" rx="2" fill="#79e240"/>
+<text x="450" y="442" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">middle</text>
+<rect x="497" y="404" width="14" height="14" rx="2" fill="#79e240"/>
+<text x="504" y="442" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">signal</text>
+<text x="450" y="466" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="19" fill="#111411" text-anchor="middle">Servo 1 (pin 9)</text>
+<rect x="496" y="667" width="66" height="26" rx="5" fill="#111411"/>
+<rect x="588" y="667" width="232" height="26" rx="5" fill="#111411"/>
+<rect x="505" y="673" width="14" height="14" rx="2" fill="#79e240"/>
+<text x="512" y="710" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">5V</text>
+<rect x="539" y="673" width="14" height="14" rx="2" fill="#79e240"/>
+<text x="546" y="710" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">GND</text>
+<rect x="597" y="673" width="14" height="14" rx="2" fill="#79e240"/>
+<text x="604" y="710" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">A0</text>
+<rect x="637" y="673" width="14" height="14" rx="2" fill="#79e240"/>
+<text x="644" y="710" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">A1</text>
+<rect x="679" y="675" width="10" height="10" rx="1" fill="#5d665d"/>
+<text x="684" y="710" font-family="IBM Plex Mono, monospace" font-size="13" fill="#7d857d" text-anchor="middle">A2</text>
+<rect x="719" y="675" width="10" height="10" rx="1" fill="#5d665d"/>
+<text x="724" y="710" font-family="IBM Plex Mono, monospace" font-size="13" fill="#7d857d" text-anchor="middle">A3</text>
+<rect x="759" y="675" width="10" height="10" rx="1" fill="#5d665d"/>
+<text x="764" y="710" font-family="IBM Plex Mono, monospace" font-size="13" fill="#7d857d" text-anchor="middle">A4</text>
+<rect x="799" y="675" width="10" height="10" rx="1" fill="#5d665d"/>
+<text x="804" y="710" font-family="IBM Plex Mono, monospace" font-size="13" fill="#7d857d" text-anchor="middle">A5</text>
+<rect x="422" y="180" width="56" height="14" rx="3" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<rect x="422" y="292" width="56" height="14" rx="3" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<circle cx="450" cy="187" r="3.5" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="450" cy="299" r="3.5" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<rect x="422" y="194" width="56" height="98" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="442" y="164" width="16" height="66" rx="8" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="450" cy="222" r="10" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<text x="400" y="218" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411" text-anchor="end">SG90 servo</text>
+<text x="400" y="240" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46" text-anchor="end">in the top plate window</text>
+<path d="M440 306 L440 338 Q440 346 432 346 L404 346 Q396 346 396 354 L396 404" fill="none" stroke="#7a4a26" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450 306 L450 404" fill="none" stroke="#d62b1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460 306 L460 338 Q460 346 468 346 L496 346 Q504 346 504 354 L504 404" fill="none" stroke="#f28c18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="434" y="304" width="32" height="10" rx="3" fill="#111411"/>
+<rect x="60" y="262" width="330" height="104" rx="12" fill="#ffffff" stroke="#d9dfd8" stroke-width="2"/>
+<text x="78" y="288" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">SERVO PLUG</text>
+<line x1="78" y1="307" x2="112" y2="307" stroke="#7a4a26" stroke-width="5" stroke-linecap="round"/>
+<text x="124" y="312" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">brown → GND pin</text>
+<line x1="78" y1="329" x2="112" y2="329" stroke="#d62b1f" stroke-width="5" stroke-linecap="round"/>
+<text x="124" y="334" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">red → middle pin</text>
+<line x1="78" y1="351" x2="112" y2="351" stroke="#f28c18" stroke-width="5" stroke-linecap="round"/>
+<text x="124" y="356" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">orange → signal pin</text>
+<rect x="510" y="182" width="260" height="108" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="575" cy="226" r="31" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<circle cx="575" cy="226" r="20" fill="#ffffff" stroke="#464d46" stroke-width="1.5"/>
+<circle cx="705" cy="226" r="31" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<circle cx="705" cy="226" r="20" fill="#ffffff" stroke="#464d46" stroke-width="1.5"/>
+<text x="564" y="280" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">VCC</text>
+<rect x="561" y="290" width="6" height="12" rx="1" fill="#a9b1a9"/>
+<text x="604" y="280" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">Trig</text>
+<rect x="601" y="290" width="6" height="12" rx="1" fill="#a9b1a9"/>
+<text x="644" y="280" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">Echo</text>
+<rect x="641" y="290" width="6" height="12" rx="1" fill="#a9b1a9"/>
+<text x="684" y="280" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">GND</text>
+<rect x="681" y="290" width="6" height="12" rx="1" fill="#a9b1a9"/>
+<text x="790" y="210" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">HC-SR04 sensor</text>
+<text x="790" y="232" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">front view, on the servo horn</text>
+<text x="790" y="262" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">4 JUMPER WIRES, FEMALE TO MALE</text>
+<circle cx="802" cy="287" r="12" fill="#79e240"/>
+<text x="802" y="292" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">1</text>
+<text x="824" y="292" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411">GND</text>
+<text x="870" y="292" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">→</text>
+<text x="892" y="292" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411">GND</text>
+<circle cx="802" cy="314" r="12" fill="#79e240"/>
+<text x="802" y="319" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">2</text>
+<text x="824" y="319" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411">VCC</text>
+<text x="870" y="319" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">→</text>
+<text x="892" y="319" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411">5V</text>
+<circle cx="802" cy="341" r="12" fill="#79e240"/>
+<text x="802" y="346" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">3</text>
+<text x="824" y="346" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411">Trig</text>
+<text x="870" y="346" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">→</text>
+<text x="892" y="346" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411">A0</text>
+<text x="936" y="346" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46">TRIG_PIN</text>
+<circle cx="802" cy="368" r="12" fill="#79e240"/>
+<text x="802" y="373" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">4</text>
+<text x="824" y="373" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411">Echo</text>
+<text x="870" y="373" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">→</text>
+<text x="892" y="373" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411">A1</text>
+<text x="936" y="373" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46">ECHO_PIN</text>
+<path d="M564 312 L564 492 Q564 500 556 500 L520 500 Q512 500 512 508 L512 673" fill="none" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M604 312 L604 673" fill="none" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 312 L644 673" fill="none" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M684 312 L684 516 Q684 524 676 524 L651 524 A7 7 0 0 0 637 524 L611 524 A7 7 0 0 0 597 524 L554 524 Q546 524 546 532 L546 673" fill="none" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="557" y="296" width="14" height="20" rx="2" fill="#111411"/>
+<rect x="597" y="296" width="14" height="20" rx="2" fill="#111411"/>
+<rect x="637" y="296" width="14" height="20" rx="2" fill="#111411"/>
+<rect x="677" y="296" width="14" height="20" rx="2" fill="#111411"/>
+<circle cx="684" cy="352" r="12" fill="#79e240" stroke="#ffffff" stroke-width="2"/>
+<text x="684" y="357" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">1</text>
+<circle cx="564" cy="352" r="12" fill="#79e240" stroke="#ffffff" stroke-width="2"/>
+<text x="564" y="357" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">2</text>
+<circle cx="604" cy="352" r="12" fill="#79e240" stroke="#ffffff" stroke-width="2"/>
+<text x="604" y="357" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">3</text>
+<circle cx="644" cy="352" r="12" fill="#79e240" stroke="#ffffff" stroke-width="2"/>
+<text x="644" y="357" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">4</text>
+<rect x="40" y="449" width="26" height="84" rx="8" fill="#111411"/>
+<rect x="66" y="487" width="8" height="8" fill="#464d46"/>
+<rect x="74" y="461" width="80" height="60" rx="8" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="154" y="467" width="42" height="48" rx="10" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<rect x="94" y="478" width="40" height="26" rx="4" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="114" y="497" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">M1</text>
+<text x="40" y="440" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">Left front motor</text>
+<line x1="196" y1="474" x2="349" y2="474" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="196" y1="508" x2="349" y2="508" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="227" y="480" width="82" height="22" rx="11" fill="#ffffff" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="268" y="496" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">M1 wires</text>
+<rect x="40" y="559" width="26" height="84" rx="8" fill="#111411"/>
+<rect x="66" y="597" width="8" height="8" fill="#464d46"/>
+<rect x="74" y="571" width="80" height="60" rx="8" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="154" y="577" width="42" height="48" rx="10" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<rect x="94" y="588" width="40" height="26" rx="4" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="114" y="607" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">M2</text>
+<text x="40" y="680" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">Left rear motor</text>
+<line x1="196" y1="584" x2="349" y2="584" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="196" y1="618" x2="349" y2="618" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="227" y="590" width="82" height="22" rx="11" fill="#ffffff" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="268" y="606" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">M2 wires</text>
+<rect x="1134" y="449" width="26" height="84" rx="8" fill="#111411"/>
+<rect x="1126" y="487" width="8" height="8" fill="#464d46"/>
+<rect x="1046" y="461" width="80" height="60" rx="8" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="1004" y="467" width="42" height="48" rx="10" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<rect x="1066" y="478" width="40" height="26" rx="4" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="1086" y="497" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">M3</text>
+<text x="1160" y="440" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" text-anchor="end" font-weight="600">Right front motor</text>
+<line x1="1004" y1="474" x2="851" y2="474" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1004" y1="508" x2="851" y2="508" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="891" y="480" width="82" height="22" rx="11" fill="#ffffff" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="932" y="496" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">M3 wires</text>
+<rect x="1134" y="559" width="26" height="84" rx="8" fill="#111411"/>
+<rect x="1126" y="597" width="8" height="8" fill="#464d46"/>
+<rect x="1046" y="571" width="80" height="60" rx="8" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="1004" y="577" width="42" height="48" rx="10" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<rect x="1066" y="588" width="40" height="26" rx="4" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="1086" y="607" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">M4</text>
+<text x="1160" y="680" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" text-anchor="end" font-weight="600">Right rear motor</text>
+<line x1="1004" y1="584" x2="851" y2="584" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1004" y1="618" x2="851" y2="618" stroke="#6a736a" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="891" y="590" width="82" height="22" rx="11" fill="#ffffff" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="932" y="606" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">M4 wires</text>
+<rect x="430" y="790" width="336" height="84" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="446" y="804" width="38" height="56" rx="6" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="465" y="838" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">AA</text>
+<rect x="490" y="804" width="38" height="56" rx="6" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="509" y="838" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">AA</text>
+<rect x="534" y="804" width="38" height="56" rx="6" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="553" y="838" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">AA</text>
+<rect x="578" y="804" width="38" height="56" rx="6" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="597" y="838" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">AA</text>
+<rect x="622" y="804" width="38" height="56" rx="6" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="641" y="838" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">AA</text>
+<rect x="666" y="804" width="38" height="56" rx="6" fill="#f3f5f2" stroke="#464d46" stroke-width="1.5"/>
+<text x="685" y="838" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">AA</text>
+<rect x="718" y="812" width="34" height="40" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="726" y="820" width="18" height="12" rx="3" fill="#111411"/>
+<text x="735" y="846" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">OFF</text>
+<text x="786" y="818" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">6 x AA battery holder</text>
+<text x="786" y="840" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">NiMH, with switch and round plug</text>
+<text x="786" y="860" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Sits at the rear of the rover</text>
+<path d="M430 812 L270 812 Q262 812 262 804 L262 698 Q262 690 270 690 L288 690" fill="none" stroke="#d62b1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M430 848 L256 848 Q248 848 248 840 L248 684 Q248 676 256 676 L288 676" fill="none" stroke="#111411" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="420" y="804" font-family="Inter, Arial, sans-serif" font-size="14" fill="#111411" text-anchor="end" font-weight="600">red +</text>
+<text x="420" y="868" font-family="Inter, Arial, sans-serif" font-size="14" fill="#111411" text-anchor="end" font-weight="600">black −</text>
+<rect x="282" y="670" width="34" height="28" rx="5" fill="#111411"/>
+<text x="236" y="742" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" text-anchor="end" font-weight="600">Round plug</text>
+<text x="236" y="762" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46" text-anchor="end">switch OFF first</text>
+<rect x="40" y="892" width="1120" height="46" rx="12" fill="#f3f5f2"/>
+<text x="64" y="921" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" letter-spacing="1">WIRE COLORS</text>
+<text x="200" y="921" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Gray wires can be any color. Motor wires: either wire in either screw. Swap them if a wheel spins backward.</text>
+<rect x="40" y="948" width="1120" height="46" rx="12" fill="#fff2d6"/>
+<text x="64" y="977" font-family="IBM Plex Mono, monospace" font-size="13" fill="#573602" letter-spacing="1">DAD CHECKS</text>
+<text x="200" y="977" font-family="Inter, Arial, sans-serif" font-size="15" fill="#573602">Dad checks the battery, plug, PWR jumper, motor, servo and sensor wiring before you switch on.</text>
+<rect x="40" y="1004" width="1120" height="46" rx="12" fill="#fce9e9"/>
+<text x="64" y="1033" font-family="IBM Plex Mono, monospace" font-size="13" fill="#771e1e" letter-spacing="1">STOP</text>
+<text x="200" y="1033" font-family="Inter, Arial, sans-serif" font-size="15" fill="#771e1e">Switch the battery holder OFF before you plug or unplug anything.</text>
+</svg>

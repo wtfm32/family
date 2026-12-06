@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" role="img" aria-label="The battery snap's red wire goes to the board hole marked (+) and its black wire to (-), two 15 cm blue wires join the speaker to the SPEAKER holes, and two 25 mm blue jumper wires lie over the two JUMPER marks.">
+<title>The battery snap's red wire goes to the board hole marked (+) and its black wire to (-), two 15 cm blue wires join the speaker to the SPEAKER holes, and two 25 mm blue jumper wires lie over the two JUMPER marks.</title>
+<text x="40" y="52" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="1.5" fill="#464d46">PROJECT 15 / WIRING</text>
+<text x="40" y="98" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="42" font-weight="800" fill="#111411">Battery, speaker and jumper wires</text>
+<rect x="903.4" y="70" width="256.6" height="34" rx="17" fill="#f3f5f2"/>
+<text x="1031.7" y="92" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="1" fill="#111411" text-anchor="middle">NO ARDUINO PINS, NO CODE</text>
+<line x1="40" y1="126" x2="1160" y2="126" stroke="#d9dfd8" stroke-width="2"/>
+<rect x="470" y="160" width="400" height="440" rx="14" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<circle cx="494" cy="184" r="9" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="846" cy="184" r="9" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="494" cy="576" r="9" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="846" cy="576" r="9" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="670" y="200" font-family="IBM Plex Mono, monospace" font-size="17" letter-spacing="0.5" fill="#111411" text-anchor="middle">SOLDER PRACTICE SP-1</text>
+<text x="670" y="226" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46" text-anchor="middle">White-letter side, not to scale</text>
+<circle cx="510" cy="280" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="510" cy="380" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="830" cy="280" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="830" cy="340" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="530" cy="490" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="630" cy="490" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="710" cy="490" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="810" cy="490" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="534" y="288" font-family="IBM Plex Mono, monospace" font-size="22" fill="#111411">(+)</text>
+<text x="534" y="388" font-family="IBM Plex Mono, monospace" font-size="22" fill="#111411">(-)</text>
+<text x="808" y="316" font-family="IBM Plex Mono, monospace" font-size="18" fill="#111411" text-anchor="end">SPEAKER</text>
+<text x="580" y="481" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">JUMPER</text>
+<text x="760" y="481" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">JUMPER</text>
+<text x="178" y="282" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#111411" text-anchor="middle">Battery snap</text>
+<rect x="138" y="296" width="80" height="40" rx="8" fill="#111411"/>
+<rect x="156" y="336" width="16" height="9" rx="2" fill="#111411"/>
+<rect x="185" y="336" width="22" height="9" rx="2" fill="#111411"/>
+<line x1="124" y1="350" x2="124" y2="372" stroke="#111411" stroke-width="2"/>
+<polygon points="117,370 131,370 124,382" fill="#111411"/>
+<text x="112" y="362" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="0.5" fill="#464d46" text-anchor="end">PUSH ON</text>
+<text x="112" y="378" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="0.5" fill="#464d46" text-anchor="end">LAST</text>
+<rect x="156" y="384" width="16" height="12" rx="3" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="184" y="382" width="22" height="14" rx="2" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="138" y="396" width="80" height="164" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="164" y="432" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="30" font-weight="800" fill="#111411" text-anchor="middle">+</text>
+<text x="195" y="430" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="30" font-weight="800" fill="#111411" text-anchor="middle">-</text>
+<text x="178" y="505" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="40" font-weight="800" fill="#111411" text-anchor="middle">9V</text>
+<text x="178" y="592" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="24" font-weight="800" fill="#111411" text-anchor="middle">9V battery</text>
+<path d="M218 306 L238 306 Q250 306 250 294 L250 292 Q250 280 262 280 L510 280" fill="none" stroke="#d42a20" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218 326 L238 326 Q250 326 250 338 L250 368 Q250 380 262 380 L510 380" fill="none" stroke="#111411" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="264" y="266" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#111411">Red wire from the snap</text>
+<text x="264" y="408" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#111411">Black wire from the snap</text>
+<text x="264" y="430" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="1" fill="#464d46">BOTH WIRES: SESSION 4</text>
+<rect x="974" y="272" width="24" height="16" rx="3" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="974" y="332" width="24" height="16" rx="3" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="1060" cy="310" r="74" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="1060" cy="310" r="52" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<circle cx="1060" cy="310" r="20" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<path d="M830 280 L984 280" fill="none" stroke="#1f6fd1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="984" cy="280" r="4" fill="#111411"/>
+<path d="M830 340 L984 340" fill="none" stroke="#1f6fd1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="984" cy="340" r="4" fill="#111411"/>
+<text x="882" y="268" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#111411">Blue wires</text>
+<text x="1060" y="420" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="24" font-weight="800" fill="#111411" text-anchor="middle">Speaker</text>
+<text x="1060" y="446" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" text-anchor="middle">Two blue wires, 15 cm each</text>
+<text x="1060" y="468" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46" text-anchor="middle">Either wire, either hole</text>
+<text x="1060" y="490" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="1" fill="#464d46" text-anchor="middle">SESSION 6</text>
+<path d="M530 490 L530 462 Q530 452 540 452 L620 452 Q630 452 630 462 L630 490" fill="none" stroke="#1f6fd1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="580" y1="516" x2="580" y2="628" stroke="#111411" stroke-width="1.5"/>
+<circle cx="580" cy="516" r="3" fill="#111411"/>
+<text x="580" y="654" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="24" font-weight="800" fill="#111411" text-anchor="middle">Jumper 1</text>
+<text x="580" y="678" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" text-anchor="middle">25 mm blue wire</text>
+<text x="580" y="700" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="1" fill="#464d46" text-anchor="middle">SESSION 5</text>
+<path d="M710 490 L710 462 Q710 452 720 452 L800 452 Q810 452 810 462 L810 490" fill="none" stroke="#1f6fd1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="760" y1="516" x2="760" y2="628" stroke="#111411" stroke-width="1.5"/>
+<circle cx="760" cy="516" r="3" fill="#111411"/>
+<text x="760" y="654" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="24" font-weight="800" fill="#111411" text-anchor="middle">Jumper 2</text>
+<text x="760" y="678" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" text-anchor="middle">25 mm blue wire</text>
+<text x="760" y="700" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="1" fill="#464d46" text-anchor="middle">SESSION 6</text>
+<circle cx="510" cy="280" r="4" fill="#111411"/>
+<circle cx="510" cy="380" r="4" fill="#111411"/>
+<circle cx="830" cy="280" r="4" fill="#111411"/>
+<circle cx="830" cy="340" r="4" fill="#111411"/>
+<circle cx="530" cy="490" r="4" fill="#111411"/>
+<circle cx="630" cy="490" r="4" fill="#111411"/>
+<circle cx="710" cy="490" r="4" fill="#111411"/>
+<circle cx="810" cy="490" r="4" fill="#111411"/>
+<rect x="40" y="744" width="1120" height="52" rx="12" fill="#fff2d6"/>
+<text x="64" y="776" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="1" fill="#573602">DAD CHECKS</text>
+<text x="200" y="776" font-family="Inter, Arial, sans-serif" font-size="16" fill="#573602">Do not put the 9V battery on the snap until Dad has checked the whole board.</text>
+<rect x="40" y="808" width="1120" height="52" rx="12" fill="#fce9e9"/>
+<text x="64" y="840" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="1" fill="#771e1e">STOP</text>
+<text x="200" y="840" font-family="Inter, Arial, sans-serif" font-size="16" fill="#771e1e">Pull the battery snap off the battery before you touch the board with the iron.</text>
+</svg>

@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1640" role="img" aria-label="How the record and play code works: every 20 ms the Nano reads the two joysticks and moves each joint up to 1 degree inside its limits; the record button saves a snapshot of all four angles every 100 ms, up to 150 snapshots or 15 seconds, and the play button glides to the first snapshot and replays them.">
+<title>How the record and play code works: every 20 ms the Nano reads the two joysticks and moves each joint up to 1 degree inside its limits; the record button saves a snapshot of all four angles every 100 ms, up to 150 snapshots or 15 seconds, and the play button glides to the first snapshot and replays them.</title>
+<rect width="1200" height="1640" fill="#ffffff"/>
+<text x="40" y="52" font-family="IBM Plex Mono, monospace" font-size="15" fill="#464d46" letter-spacing="1.5">PROJECT 01 / CODE</text>
+<text x="40" y="98" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="42" fill="#111411">How the arm remembers moves</text>
+<rect x="912.8" y="70" width="247.2" height="34" rx="17" fill="#f3f5f2"/>
+<text x="1036.4" y="92" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle" letter-spacing="1">arm-record-playback.ino</text>
+<line x1="40" y1="126" x2="1160" y2="126" stroke="#d9dfd8" stroke-width="2"/>
+<rect x="40" y="146" width="1120" height="76" rx="14" fill="#f3f5f2"/>
+<rect x="60" y="169" width="128" height="30" rx="15" fill="#111411"/>
+<text x="124" y="189" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="1">AT POWER ON</text>
+<text x="214" y="178" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" font-weight="700">Wakes the servo driver</text>
+<text x="214" y="201" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">PCA9685 at 0x40, 50 Hz pulses</text>
+<text x="530" y="178" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" font-weight="700">Reads the resting sticks</text>
+<text x="530" y="201" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">16 readings each, so hands off</text>
+<text x="846" y="178" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411" font-weight="700">Every joint to 90°</text>
+<text x="846" y="201" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">then it starts in DRIVE mode</text>
+<line x1="512" y1="164" x2="512" y2="206" stroke="#d9dfd8" stroke-width="2"/>
+<line x1="828" y1="164" x2="828" y2="206" stroke="#d9dfd8" stroke-width="2"/>
+<text x="60" y="254" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1.5">INPUT</text>
+<text x="400" y="254" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1.5">DECIDE</text>
+<text x="790" y="254" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1.5">OUTPUT</text>
+<rect x="40" y="268" width="1120" height="272" rx="14" fill="#f3f5f2"/>
+<rect x="60" y="282" width="287" height="28" rx="14" fill="#79e240"/>
+<text x="72" y="300.7" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" letter-spacing="1">EVERY LOOP IN DRIVE AND RECORD</text>
+<rect x="60" y="324" width="280" height="196" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="78" y="356" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">Push a stick</text>
+<rect x="78" y="375" width="31.6" height="21" rx="10.5" fill="#111411"/>
+<text x="93.8" y="390" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">A0</text>
+<text x="119.6" y="390" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">stick 1 left-right: base</text>
+<rect x="78" y="401" width="31.6" height="21" rx="10.5" fill="#111411"/>
+<text x="93.8" y="416" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">A1</text>
+<text x="119.6" y="416" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">stick 1 up-down: shoulder</text>
+<rect x="78" y="427" width="31.6" height="21" rx="10.5" fill="#111411"/>
+<text x="93.8" y="442" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">A2</text>
+<text x="119.6" y="442" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">stick 2 left-right: gripper</text>
+<rect x="78" y="453" width="31.6" height="21" rx="10.5" fill="#111411"/>
+<text x="93.8" y="468" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">A3</text>
+<text x="119.6" y="468" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">stick 2 up-down: elbow</text>
+<text x="78" y="498" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Each reads 0 to 1023.</text>
+<rect x="400" y="324" width="280" height="196" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="418" y="356" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">How far is it pushed?</text>
+<text x="418" y="388" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">•</text>
+<text x="434" y="388" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Within 80 of rest: holds still.</text>
+<text x="418" y="412" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">•</text>
+<text x="434" y="412" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Past 80: moves, faster the</text>
+<text x="434" y="436" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">harder you push.</text>
+<text x="418" y="460" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">•</text>
+<text x="434" y="460" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Top speed: 1° every 20 ms.</text>
+<text x="418" y="484" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">•</text>
+<text x="434" y="484" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Never goes past its limits.</text>
+<rect x="790" y="324" width="350" height="196" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="808" y="356" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">Joints move</text>
+<text x="1122" y="356" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="end" letter-spacing="1">safe limits</text>
+<rect x="808" y="375" width="55" height="21" rx="10.5" fill="#111411"/>
+<text x="835.5" y="390" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">row 0</text>
+<text x="875" y="390" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">base</text>
+<text x="1122" y="390" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="end">30° to 150°</text>
+<line x1="808" y1="399" x2="1122" y2="399" stroke="#d9dfd8" stroke-width="1"/>
+<rect x="808" y="401" width="55" height="21" rx="10.5" fill="#111411"/>
+<text x="835.5" y="416" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">row 1</text>
+<text x="875" y="416" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">shoulder</text>
+<text x="1122" y="416" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="end">60° to 120°</text>
+<line x1="808" y1="425" x2="1122" y2="425" stroke="#d9dfd8" stroke-width="1"/>
+<rect x="808" y="427" width="55" height="21" rx="10.5" fill="#111411"/>
+<text x="835.5" y="442" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">row 2</text>
+<text x="875" y="442" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">elbow</text>
+<text x="1122" y="442" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="end">60° to 120°</text>
+<line x1="808" y1="451" x2="1122" y2="451" stroke="#d9dfd8" stroke-width="1"/>
+<rect x="808" y="453" width="55" height="21" rx="10.5" fill="#111411"/>
+<text x="835.5" y="468" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">row 3</text>
+<text x="875" y="468" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="600">gripper</text>
+<text x="1122" y="468" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="end">70° to 110°</text>
+<line x1="808" y1="477" x2="1122" y2="477" stroke="#d9dfd8" stroke-width="1"/>
+<text x="808" y="498" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Pulse 600 to 2400 µs means 0° to 180°.</text>
+<path d="M340 422 L390 422" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="400,422 389,416 389,428" fill="#111411"/>
+<path d="M680 422 L780 422" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="790,422 779,416 779,428" fill="#111411"/>
+<rect x="706.5" y="389" width="57" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="735" y="404.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">angle</text>
+<rect x="40" y="558" width="1120" height="350" rx="14" fill="#f3f5f2"/>
+<rect x="60" y="572" width="295.8" height="28" rx="14" fill="#79e240"/>
+<text x="72" y="590.7" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" letter-spacing="1">IN DRIVE MODE (WHERE IT STARTS)</text>
+<rect x="60" y="614" width="280" height="206" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="78" y="646" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">Press a stick down</text>
+<rect x="78" y="665" width="31.6" height="21" rx="10.5" fill="#111411"/>
+<text x="93.8" y="680" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">D2</text>
+<text x="119.6" y="680" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">stick 1 button: record</text>
+<rect x="78" y="693" width="31.6" height="21" rx="10.5" fill="#111411"/>
+<text x="93.8" y="708" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">D3</text>
+<text x="119.6" y="708" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">stick 2 button: play</text>
+<text x="78" y="742" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Each button clicks when you</text>
+<text x="78" y="764" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">push its stick straight down.</text>
+<text x="78" y="786" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">A press reads LOW.</text>
+<rect x="400" y="614" width="280" height="100" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="418" y="646" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">Which button?</text>
+<text x="418" y="674" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Record (D2) is checked first,</text>
+<text x="418" y="696" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">then play (D3).</text>
+<rect x="400" y="768" width="280" height="120" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="418" y="800" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">2 or more snapshots?</text>
+<text x="418" y="828" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Snapshots come from recording.</text>
+<text x="418" y="850" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Play needs at least 2.</text>
+<rect x="790" y="614" width="350" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="808" y="644" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="20" fill="#111411">Starts recording</text>
+<rect x="1010" y="625" width="112" height="24" rx="12" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="1025" cy="637" r="4.5" fill="#d62b1f"/>
+<text x="1073" y="641.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">now RECORD</text>
+<text x="808" y="670" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Clears the old recording first.</text>
+<rect x="790" y="702" width="350" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="808" y="732" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="20" fill="#111411">Starts playing</text>
+<rect x="1025.6" y="713" width="96.4" height="24" rx="12" fill="#111411"/>
+<polygon points="1036.6,720 1036.6,730 1044.6,725" fill="#ffffff"/>
+<text x="1080.8" y="729.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">now PLAY</text>
+<text x="808" y="758" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Sends the arm to snapshot 1.</text>
+<rect x="790" y="790" width="350" height="98" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="808" y="820" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="20" fill="#111411">Nothing to play</text>
+<rect x="1016.2" y="801" width="105.8" height="24" rx="12" fill="#79e240"/>
+<text x="1069.1" y="817.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">still DRIVE</text>
+<text x="808" y="846" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">The arm keeps driving.</text>
+<text x="808" y="868" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">MONITOR</text>
+<text x="882" y="868" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411">Nothing to play. Record first.</text>
+<path d="M340 652 L390 652" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="400,652 389,646 389,658" fill="#111411"/>
+<path d="M680 652 L780 652" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="790,652 779,646 779,658" fill="#111411"/>
+<rect x="702.6" y="619" width="64.8" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="735" y="634.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">record</text>
+<path d="M540 714 L540 758" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="540,768 534,757 546,757" fill="#111411"/>
+<rect x="515.4" y="730" width="49.2" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="540" y="745.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">play</text>
+<path d="M680 828 L722 828" fill="none" stroke="#111411" stroke-width="2.5"/>
+<path d="M722 828 L722 748 Q722 740 730 740 L780 740" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="790,740 779,734 779,746" fill="#111411"/>
+<path d="M722 828 L722 833.5 Q722 839 727.5 839 L780 839" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="790,839 779,833 779,845" fill="#111411"/>
+<circle cx="722" cy="828" r="4.5" fill="#111411"/>
+<rect x="701.3" y="771" width="41.4" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="722" y="786.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">yes</text>
+<rect x="705.2" y="826.5" width="33.6" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="722" y="842.1" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">no</text>
+<rect x="40" y="926" width="1120" height="262" rx="14" fill="#f3f5f2"/>
+<rect x="60" y="940" width="171" height="28" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="78" cy="954" r="5" fill="#d62b1f"/>
+<text x="88" y="958.7" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" letter-spacing="1">WHILE RECORDING</text>
+<rect x="60" y="982" width="280" height="186" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="78" y="1014" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">A clock and a button</text>
+<rect x="78" y="1033" width="62.8" height="21" rx="10.5" fill="#111411"/>
+<text x="109.4" y="1048" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">100 ms</text>
+<text x="150.8" y="1048" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">time for a snapshot</text>
+<rect x="78" y="1061" width="31.6" height="21" rx="10.5" fill="#111411"/>
+<text x="93.8" y="1076" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">D2</text>
+<text x="119.6" y="1076" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">record pressed again</text>
+<text x="78" y="1110" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">The sticks still drive the</text>
+<text x="78" y="1132" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">arm while it records.</text>
+<rect x="400" y="982" width="280" height="186" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="418" y="1014" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">Save or stop?</text>
+<text x="418" y="1046" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">•</text>
+<text x="434" y="1046" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Every 100 ms: save all 4</text>
+<text x="434" y="1070" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">angles as 1 snapshot.</text>
+<text x="418" y="1094" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">•</text>
+<text x="434" y="1094" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Stop when record is pressed</text>
+<text x="434" y="1118" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">again, or at 150 snapshots</text>
+<text x="434" y="1142" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">(15 seconds).</text>
+<rect x="790" y="982" width="350" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="808" y="1012" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="20" fill="#111411">Saves a snapshot</text>
+<rect x="1031.8" y="993" width="90.2" height="24" rx="12" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="1076.9" y="1009.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">up to 150</text>
+<text x="808" y="1038" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">All 4 joint angles, every 100 ms.</text>
+<rect x="790" y="1070" width="350" height="98" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="808" y="1100" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="20" fill="#111411">Stops recording</text>
+<rect x="1031.8" y="1081" width="90.2" height="24" rx="12" fill="#79e240"/>
+<text x="1076.9" y="1097.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">now DRIVE</text>
+<text x="808" y="1126" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">The arm keeps driving.</text>
+<text x="808" y="1148" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">MONITOR</text>
+<text x="882" y="1148" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411">Snapshots saved: (number)</text>
+<path d="M340 1075 L390 1075" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="400,1075 389,1069 389,1081" fill="#111411"/>
+<path d="M680 1075 L722 1075" fill="none" stroke="#111411" stroke-width="2.5"/>
+<path d="M722 1075 L722 1028 Q722 1020 730 1020 L780 1020" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="790,1020 779,1014 779,1026" fill="#111411"/>
+<path d="M722 1075 L722 1111 Q722 1119 730 1119 L780 1119" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="790,1119 779,1113 779,1125" fill="#111411"/>
+<circle cx="722" cy="1075" r="4.5" fill="#111411"/>
+<rect x="697.4" y="1036.5" width="49.2" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="722" y="1052.1" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">save</text>
+<rect x="697.4" y="1090" width="49.2" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="722" y="1105.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">stop</text>
+<rect x="40" y="1206" width="1120" height="328" rx="14" fill="#f3f5f2"/>
+<rect x="60" y="1220" width="153.4" height="28" rx="14" fill="#111411"/>
+<polygon points="73,1228 73,1240 82,1234" fill="#ffffff"/>
+<text x="88" y="1238.7" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" letter-spacing="1">WHILE PLAYING</text>
+<rect x="60" y="1262" width="280" height="186" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="78" y="1294" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">The saved snapshots</text>
+<rect x="78" y="1313" width="62.8" height="21" rx="10.5" fill="#111411"/>
+<text x="109.4" y="1328" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">100 ms</text>
+<text x="150.8" y="1328" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">between snapshots</text>
+<rect x="78" y="1341" width="55" height="21" rx="10.5" fill="#111411"/>
+<text x="105.5" y="1356" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">D2 D3</text>
+<text x="143" y="1356" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">either button: stop</text>
+<text x="78" y="1390" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">The sticks are not read</text>
+<text x="78" y="1412" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">while it plays.</text>
+<rect x="400" y="1262" width="280" height="252" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="418" y="1294" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411">Where in the recording?</text>
+<rect x="418" y="1315" width="20" height="20" rx="4" fill="#79e240"/>
+<text x="428" y="1330" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="14" fill="#111411" text-anchor="middle">1</text>
+<text x="448" y="1330" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Glide to snapshot 1 at</text>
+<text x="448" y="1355" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">1° a loop, so nothing jumps.</text>
+<rect x="418" y="1365" width="20" height="20" rx="4" fill="#79e240"/>
+<text x="428" y="1380" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="14" fill="#111411" text-anchor="middle">2</text>
+<text x="448" y="1380" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Blend each snapshot into the</text>
+<text x="448" y="1405" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">next one, 100 ms apart, so</text>
+<text x="448" y="1430" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">it moves at your speed.</text>
+<rect x="418" y="1440" width="20" height="20" rx="4" fill="#79e240"/>
+<text x="428" y="1455" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="14" fill="#111411" text-anchor="middle">3</text>
+<text x="448" y="1455" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Stop after the last snapshot.</text>
+<rect x="790" y="1262" width="350" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="808" y="1292" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="20" fill="#111411">Replays your moves</text>
+<rect x="1010" y="1273" width="112" height="24" rx="12" fill="#111411"/>
+<polygon points="1021,1280 1021,1290 1029,1285" fill="#ffffff"/>
+<text x="1073" y="1289.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle">still PLAY</text>
+<text x="808" y="1318" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Same path, same speed as you drove it.</text>
+<rect x="790" y="1350" width="350" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="808" y="1380" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="20" fill="#111411">Finished</text>
+<rect x="1031.8" y="1361" width="90.2" height="24" rx="12" fill="#79e240"/>
+<text x="1076.9" y="1377.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">now DRIVE</text>
+<text x="808" y="1406" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Holds the last pose.</text>
+<rect x="790" y="1438" width="350" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="808" y="1468" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="20" fill="#111411">A button stops it</text>
+<rect x="1031.8" y="1449" width="90.2" height="24" rx="12" fill="#79e240"/>
+<text x="1076.9" y="1465.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">now DRIVE</text>
+<text x="808" y="1494" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Stops right where it is.</text>
+<path d="M340 1388 L390 1388" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="400,1388 389,1382 389,1394" fill="#111411"/>
+<path d="M680 1388 L780 1388" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="790,1388 779,1382 779,1394" fill="#111411"/>
+<path d="M722 1388 L722 1308 Q722 1300 730 1300 L780 1300" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="790,1300 779,1294 779,1306" fill="#111411"/>
+<path d="M722 1388 L722 1468 Q722 1476 730 1476 L780 1476" fill="none" stroke="#111411" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="790,1476 779,1470 779,1482" fill="#111411"/>
+<circle cx="722" cy="1388" r="4.5" fill="#111411"/>
+<rect x="689.6" y="1333" width="64.8" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="722" y="1348.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">middle</text>
+<rect x="731.3" y="1377" width="41.4" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="752" y="1392.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">end</text>
+<rect x="689.6" y="1421" width="64.8" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="722" y="1436.6" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">button</text>
+<rect x="40" y="1558" width="5" height="52" rx="2" fill="#79e240"/>
+<text x="60" y="1578" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">One press counts once: after a button press the code waits 250 ms.</text>
+<text x="60" y="1602" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Every loop ends with a 20 ms wait, so the whole loop runs about 50 times a second.</text>
+</svg>

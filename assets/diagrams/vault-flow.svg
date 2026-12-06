@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1468" role="img" aria-label="How the vault code works: while locked it listens for a knock and opens only for the saved rhythm; while unlocked a quick push on the knob locks it and a 2 second hold records a new knock.">
+<text x="40" y="44" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1.5">PROJECT 08 / CODE</text>
+<text x="40" y="84" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="36" font-weight="800" fill="#111411">How the vault thinks</text>
+<text x="1160" y="44" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" text-anchor="end">vault-knock-lock.ino</text>
+<rect x="40" y="112" width="1120" height="78" rx="12" fill="#f3f5f2"/>
+<rect x="60" y="137" width="117.5" height="28" rx="14" fill="#111411"/>
+<text x="118.75" y="155.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">AT POWER ON</text>
+<text x="205.5" y="145" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#111411">Loads the saved knock</text>
+<text x="205.5" y="167" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">EEPROM memory keeps it with the power off</text>
+<text x="546.25" y="145" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#111411">Puts the latch back</text>
+<text x="546.25" y="167" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">locked or unlocked, the way you left it</text>
+<text x="843" y="145" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#111411">Very first start</text>
+<text x="843" y="167" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">saves shave and a haircut, starts UNLOCKED</text>
+<text x="60" y="230" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1.5">INPUT</text>
+<text x="360" y="230" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1.5">DECIDE</text>
+<text x="780" y="230" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1.5">OUTPUT</text>
+<rect x="40" y="246" width="1120" height="379" rx="14" fill="#f3f5f2"/>
+<rect x="60" y="262" width="254" height="24" rx="12" fill="#fce9e9" stroke="#771e1e" stroke-width="2"/>
+<text x="187" y="278.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#771e1e" text-anchor="middle" letter-spacing="0.5">WHILE LOCKED: 4 red LEDs lit</text>
+<rect x="780" y="264" width="360" height="150" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="798" y="297" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411">Opens</text>
+<rect x="1006" y="278" width="118" height="24" rx="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="1065" y="294.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">now UNLOCKED</text>
+<path d="M 840 336 A 20 20 0 0 0 800 336" fill="none" stroke="#464d46" stroke-width="2"/>
+<line x1="797" y1="336" x2="843" y2="336" stroke="#464d46" stroke-width="2"/>
+<line x1="820" y1="336" x2="832.73" y2="323.27" stroke="#111411" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="820" cy="336" r="4" fill="#111411"/>
+<text x="854" y="332" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#111411">Servo turns to 45°</text>
+<text x="854" y="352" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">latch pulls back (D9)</text>
+<circle cx="805.5" cy="382" r="7.5" fill="#79e240" stroke="#111411" stroke-width="1.5"/>
+<circle cx="825.5" cy="382" r="7.5" fill="#79e240" stroke="#111411" stroke-width="1.5"/>
+<circle cx="845.5" cy="382" r="7.5" fill="#79e240" stroke="#111411" stroke-width="1.5"/>
+<circle cx="865.5" cy="382" r="7.5" fill="#79e240" stroke="#111411" stroke-width="1.5"/>
+<text x="885" y="387" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">4 green LEDs on</text>
+<rect x="1012" y="360" width="112" height="40" rx="6" fill="#111411"/>
+<rect x="1017" y="365" width="102" height="30" rx="3" fill="#1d241d"/>
+<text x="1068" y="385.5" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle" letter-spacing="1">UNLOCKED</text>
+<rect x="360" y="264" width="300" height="175" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="378" y="297" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411">Listen to the whole knock</text>
+<circle cx="383" cy="319" r="3" fill="#111411"/>
+<text x="394" y="324" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Every knock blinks a green LED.</text>
+<circle cx="383" cy="344" r="3" fill="#111411"/>
+<text x="394" y="349" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Waits 150 ms after each knock,</text>
+<text x="394" y="370" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">so one tap counts once.</text>
+<circle cx="383" cy="390" r="3" fill="#111411"/>
+<text x="394" y="395" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Stops after 1.2 s of quiet,</text>
+<text x="394" y="416" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">or at 20 knocks.</text>
+<rect x="360" y="487" width="300" height="104" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="378" y="520" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411">Does the rhythm match?</text>
+<text x="378" y="548" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Checked against the saved knock</text>
+<text x="378" y="569" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">with the 3 rules at the bottom.</text>
+<line x1="408" y1="439" x2="408" y2="477" stroke="#111411" stroke-width="2"/>
+<polygon points="408,487 401.5,476 414.5,476" fill="#111411"/>
+<text x="422" y="468" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411">the time of every knock</text>
+<rect x="780" y="475" width="360" height="128" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="798" y="508" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411">Stays locked</text>
+<rect x="1006" y="489" width="118" height="24" rx="12" fill="#fce9e9" stroke="#771e1e" stroke-width="2"/>
+<text x="1065" y="505.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#771e1e" text-anchor="middle" letter-spacing="0.5">still LOCKED</text>
+<circle cx="805.5" cy="537" r="7.5" fill="#d9342b" stroke="#111411" stroke-width="1.5"/>
+<circle cx="825.5" cy="537" r="7.5" fill="#d9342b" stroke="#111411" stroke-width="1.5"/>
+<circle cx="845.5" cy="537" r="7.5" fill="#d9342b" stroke="#111411" stroke-width="1.5"/>
+<circle cx="865.5" cy="537" r="7.5" fill="#d9342b" stroke="#111411" stroke-width="1.5"/>
+<text x="885" y="542" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">4 red LEDs flash 3 times</text>
+<text x="798" y="573" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Screen: WRONG,</text>
+<text x="798" y="592" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">then LOCKED again.</text>
+<rect x="1012" y="553" width="112" height="40" rx="6" fill="#111411"/>
+<rect x="1017" y="558" width="102" height="30" rx="3" fill="#1d241d"/>
+<text x="1068" y="578.5" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle" letter-spacing="1">WRONG</text>
+<rect x="60" y="302" width="230" height="139" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="78" y="335" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411">Knock on the box</text>
+<rect x="243" y="316" width="33" height="24" rx="12" fill="#111411"/>
+<text x="259.5" y="332.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">A0</text>
+<text x="78" y="364" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">The piezo disc feels it.</text>
+<text x="78" y="393" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">A reading of 12 or more</text>
+<text x="78" y="414" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">(out of 1023) is a knock.</text>
+<polyline points="290,366 351,366" fill="none" stroke="#111411" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="360,366 349,359.5 349,372.5" fill="#111411"/>
+<rect x="297.75" y="335" width="54.5" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="325" y="350.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">knock</text>
+<polyline points="660,539 771,539" fill="none" stroke="#111411" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="780,539 769,532.5 769,545.5" fill="#111411"/>
+<polyline points="721,539 721,339 771,339" fill="none" stroke="#111411" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="780,339 769,332.5 769,345.5" fill="#111411"/>
+<circle cx="721" cy="539" r="4.5" fill="#111411"/>
+<rect x="699.25" y="427" width="43.5" height="24" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="721" y="443.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">yes</text>
+<rect x="733" y="528" width="31" height="22" rx="11" fill="#fce9e9" stroke="#771e1e" stroke-width="2"/>
+<text x="748.5" y="543.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#771e1e" text-anchor="middle" letter-spacing="0.5">no</text>
+<rect x="40" y="645" width="1120" height="398" rx="14" fill="#f3f5f2"/>
+<rect x="60" y="661" width="288" height="24" rx="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="204" y="677.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">WHILE UNLOCKED: 4 green LEDs lit</text>
+<rect x="780" y="663" width="360" height="150" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="798" y="696" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411">Locks</text>
+<rect x="1023" y="677" width="101" height="24" rx="12" fill="#fce9e9" stroke="#771e1e" stroke-width="2"/>
+<text x="1073.5" y="693.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#771e1e" text-anchor="middle" letter-spacing="0.5">now LOCKED</text>
+<path d="M 840 735 A 20 20 0 0 0 800 735" fill="none" stroke="#464d46" stroke-width="2"/>
+<line x1="797" y1="735" x2="843" y2="735" stroke="#464d46" stroke-width="2"/>
+<line x1="820" y1="735" x2="807.27" y2="722.27" stroke="#111411" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="820" cy="735" r="4" fill="#111411"/>
+<text x="854" y="731" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#111411">Servo turns to 135°</text>
+<text x="854" y="751" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">latch pushes out (D9)</text>
+<circle cx="805.5" cy="781" r="7.5" fill="#d9342b" stroke="#111411" stroke-width="1.5"/>
+<circle cx="825.5" cy="781" r="7.5" fill="#d9342b" stroke="#111411" stroke-width="1.5"/>
+<circle cx="845.5" cy="781" r="7.5" fill="#d9342b" stroke="#111411" stroke-width="1.5"/>
+<circle cx="865.5" cy="781" r="7.5" fill="#d9342b" stroke="#111411" stroke-width="1.5"/>
+<text x="885" y="786" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">4 red LEDs on</text>
+<rect x="1012" y="759" width="112" height="40" rx="6" fill="#111411"/>
+<rect x="1017" y="764" width="102" height="30" rx="3" fill="#1d241d"/>
+<text x="1068" y="784.5" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle" letter-spacing="1">LOCKED</text>
+<rect x="780" y="829" width="360" height="192" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="798" y="862" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411">Learns a new knock</text>
+<rect x="989" y="843" width="135" height="24" rx="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="1056.5" y="859.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">stays UNLOCKED</text>
+<rect x="798" y="874" width="24" height="24" rx="6" fill="#79e240"/>
+<text x="810" y="892" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="18" font-weight="800" fill="#111411" text-anchor="middle">1</text>
+<text x="834" y="891" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Knock the new rhythm, 3 knocks or</text>
+<text x="834" y="912" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">more. Start within 8 s.</text>
+<rect x="798" y="925" width="24" height="24" rx="6" fill="#79e240"/>
+<text x="810" y="943" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="18" font-weight="800" fill="#111411" text-anchor="middle">2</text>
+<text x="834" y="942" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Knock it again, also within 8 s.</text>
+<rect x="798" y="955" width="24" height="24" rx="6" fill="#79e240"/>
+<text x="810" y="973" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="18" font-weight="800" fill="#111411" text-anchor="middle">3</text>
+<text x="834" y="972" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Both match: SAVED in EEPROM. If not,</text>
+<text x="834" y="993" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">the old knock stays.</text>
+<rect x="360" y="778.5" width="300" height="106" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="378" y="811.5" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411">How long is the push?</text>
+<text x="378" y="840.5" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Let go before 2 s,</text>
+<text x="378" y="861.5" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">or hold it down for 2 s.</text>
+<rect x="60" y="701" width="230" height="160" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="78" y="734" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411">Push the knob</text>
+<rect x="243" y="715" width="33" height="24" rx="12" fill="#111411"/>
+<text x="259.5" y="731.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">D2</text>
+<text x="78" y="763" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">The button in the knob.</text>
+<line x1="78" y1="780" x2="272" y2="780" stroke="#d9dfd8" stroke-width="2"/>
+<text x="78" y="802" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">While LOCKED it does</text>
+<text x="78" y="821" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">nothing, so only an open</text>
+<text x="78" y="840" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">vault can learn a new knock.</text>
+<polyline points="290,831.5 351,831.5" fill="none" stroke="#111411" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="360,831.5 349,825 349,838" fill="#111411"/>
+<rect x="302" y="800.5" width="46" height="22" rx="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="325" y="816.18" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">push</text>
+<polyline points="660,831.5 721,831.5" fill="none" stroke="#111411" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="721,738 721,925" fill="none" stroke="#111411" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="721,738 771,738" fill="none" stroke="#111411" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="721,925 771,925" fill="none" stroke="#111411" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="780,738 769,731.5 769,744.5" fill="#111411"/>
+<polygon points="780,925 769,918.5 769,931.5" fill="#111411"/>
+<circle cx="721" cy="831.5" r="4.5" fill="#111411"/>
+<rect x="669.5" y="772.75" width="103" height="24" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="721" y="789.43" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">quick push</text>
+<rect x="678" y="866.25" width="86" height="24" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="721" y="882.93" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">held 2 s</text>
+<rect x="40" y="1058" width="6" height="28" rx="2" fill="#79e240"/>
+<text x="58" y="1079" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Knocks are ignored for 1 s after the latch moves (it shakes the box) and after a wrong knock. The servo gets 0.7 s to move, then goes quiet.</text>
+<line x1="40" y1="1113" x2="1160" y2="1113" stroke="#d9dfd8" stroke-width="2"/>
+<text x="40" y="1153" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1.5">HOW THE RHYTHM CHECK WORKS</text>
+<text x="40" y="1189" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="30" font-weight="800" fill="#111411">Rhythm, not speed</text>
+<text x="40" y="1225" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#111411">Saved knock: shave and a haircut, two bits</text>
+<text x="40" y="1246" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">7 knocks, 6 gaps. Each gap is a % of the longest gap (100).</text>
+<line x1="62" y1="1281" x2="620" y2="1281" stroke="#d9dfd8" stroke-width="4" stroke-linecap="round"/>
+<text x="108.5" y="1270" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">50</text>
+<text x="178.25" y="1270" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">25</text>
+<text x="224.75" y="1270" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">25</text>
+<text x="294.5" y="1270" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">50</text>
+<text x="434" y="1270" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">100</text>
+<text x="573.5" y="1270" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">50</text>
+<circle cx="62" cy="1281" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="62" y="1311" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">shave</text>
+<circle cx="155" cy="1281" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="155" y="1311" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">and</text>
+<circle cx="201.5" cy="1281" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="201.5" y="1311" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">a</text>
+<circle cx="248" cy="1281" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="248" y="1311" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">hair</text>
+<circle cx="341" cy="1281" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="341" y="1311" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">cut</text>
+<circle cx="527" cy="1281" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="527" y="1311" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">two</text>
+<circle cx="620" cy="1281" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="620" y="1311" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">bits</text>
+<text x="40" y="1343" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#111411">Knocked faster? Same numbers, so it still opens.</text>
+<text x="40" y="1364" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">The gaps shrink, but each stays the same % of the longest.</text>
+<line x1="62" y1="1399" x2="410" y2="1399" stroke="#d9dfd8" stroke-width="4" stroke-linecap="round"/>
+<text x="91" y="1388" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">50</text>
+<text x="134.5" y="1388" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">25</text>
+<text x="163.5" y="1388" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">25</text>
+<text x="207" y="1388" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">50</text>
+<text x="294" y="1388" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">100</text>
+<text x="381" y="1388" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">50</text>
+<circle cx="62" cy="1399" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="120" cy="1399" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="149" cy="1399" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="178" cy="1399" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="236" cy="1399" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="352" cy="1399" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="410" cy="1399" r="8" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="700" y="1225" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#111411">It opens only if all 3 are true:</text>
+<rect x="700" y="1249" width="36" height="36" rx="8" fill="#79e240"/>
+<text x="718" y="1277" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="26" font-weight="800" fill="#111411" text-anchor="middle">1</text>
+<text x="752" y="1264" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#111411">Same number of knocks</text>
+<text x="752" y="1284" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">The default knock has 7.</text>
+<rect x="700" y="1309" width="36" height="36" rx="8" fill="#79e240"/>
+<text x="718" y="1337" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="26" font-weight="800" fill="#111411" text-anchor="middle">2</text>
+<text x="752" y="1324" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#111411">No gap off by more than 25</text>
+<text x="752" y="1344" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">Saved 50, yours 70: off by 20. Still OK.</text>
+<rect x="700" y="1369" width="36" height="36" rx="8" fill="#79e240"/>
+<text x="718" y="1397" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="26" font-weight="800" fill="#111411" text-anchor="middle">3</text>
+<text x="752" y="1384" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#111411">Average gap off by 15 or less</text>
+<text x="752" y="1404" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">Add up how far off each gap is,</text>
+<text x="752" y="1423" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">then divide by the number of gaps.</text>
+</svg>

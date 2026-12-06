@@ -198,6 +198,14 @@ dl.glossary dd { margin: 0 0 .4rem; }
   .menu ul { min-width: 0; }
 }
 
+/* Diagrams (inline SVG from static/diagrams) and step images (static/images) */
+.diagram { margin: 1.25rem 0 1.75rem; padding: 1rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+.diagram svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.diagram figcaption { margin-top: .75rem; font-size: .92rem; color: var(--muted); }
+.step-img { margin: .75rem 0 1rem; }
+.step-img img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+@media (max-width: 760px) { .diagram { padding: .5rem; overflow-x: auto; } .diagram svg { min-width: 560px; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
@@ -218,7 +226,8 @@ dl.glossary dd { margin: 0 0 .4rem; }
   .step-foot { gap: .6rem; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; overflow-wrap: anywhere; }
   .btn { border: 1px solid #000000; background: #ffffff; color: #000000; }
-  .card, .bag, .sketch, .stop, .note, .table-wrap { break-inside: avoid; }
+  .card, .bag, .sketch, .stop, .note, .table-wrap, .diagram, .step-img { break-inside: avoid; }
+  .diagram { border-color: #000000; } .diagram svg { min-width: 0; }
   h2, h3, h4 { break-after: avoid; }
   pre { white-space: pre-wrap; }
 }

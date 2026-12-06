@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1110" role="img" aria-label="Otto wiring: the four servos plug into shield rows D2 to D5, the battery holder into row D6, the HC-SR04 sensor into rows D8 and D9, and the buzzer into row D13.">
+<rect width="1200" height="1110" fill="#ffffff"/>
+<text x="48" y="52" font-family="IBM Plex Mono, monospace" font-size="15" fill="#464d46" letter-spacing="1.5">PROJECT 06 / WIRING</text>
+<text x="48" y="98" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="42" fill="#111411" font-weight="800">Otto wiring map</text>
+<text x="742" y="52" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1.5">PIN KEY</text>
+<rect x="742" y="70" width="28" height="28" rx="5" fill="#7a4a24" stroke="#111411" stroke-width="2"/>
+<text x="756" y="89" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">G</text>
+<text x="780" y="90" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">ground</text>
+<rect x="882" y="70" width="28" height="28" rx="5" fill="#d42a2a" stroke="#111411" stroke-width="2"/>
+<text x="896" y="89" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">V</text>
+<text x="920" y="90" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">5 volts</text>
+<rect x="1022" y="70" width="28" height="28" rx="5" fill="#f28a1c" stroke="#111411" stroke-width="2"/>
+<text x="1036" y="89" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">S</text>
+<text x="1060" y="90" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">signal</text>
+<rect x="48" y="130" width="472" height="862" rx="14" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<text x="72" y="168" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" font-weight="800">HiLetgo Nano I/O shield</text>
+<text x="356" y="214" font-family="IBM Plex Mono, monospace" font-size="16" fill="#464d46" text-anchor="middle">G</text>
+<text x="404" y="214" font-family="IBM Plex Mono, monospace" font-size="16" fill="#464d46" text-anchor="middle">V</text>
+<text x="452" y="214" font-family="IBM Plex Mono, monospace" font-size="16" fill="#464d46" text-anchor="middle">S</text>
+<rect x="128" y="360" width="52" height="26" rx="6" fill="#c9cfc8" stroke="#111411" stroke-width="2"/>
+<text x="154" y="350" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">USB-C</text>
+<rect x="92" y="380" width="124" height="390" rx="10" fill="#111411"/>
+<circle cx="107" cy="410" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="410" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="433.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="433.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="457" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="457" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="480.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="480.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="504" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="504" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="527.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="527.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="551" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="551" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="574.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="574.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="598" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="598" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="621.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="621.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="645" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="645" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="668.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="668.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="692" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="692" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="715.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="715.5" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="107" cy="739" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="201" cy="739" r="4.5" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<text x="154" y="530" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="800">ELEGOO</text>
+<text x="154" y="558" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="26" fill="#ffffff" text-anchor="middle" font-weight="800">Nano</text>
+<rect x="126" y="590" width="56" height="56" rx="4" fill="#2b302b" stroke="#5d665c" stroke-width="1.5"/>
+<rect x="262" y="236" width="48" height="28" rx="6" fill="#79e240"/>
+<text x="286" y="255" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">D2</text>
+<rect x="262" y="316" width="48" height="28" rx="6" fill="#79e240"/>
+<text x="286" y="335" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">D3</text>
+<rect x="262" y="396" width="48" height="28" rx="6" fill="#79e240"/>
+<text x="286" y="415" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">D4</text>
+<rect x="262" y="476" width="48" height="28" rx="6" fill="#79e240"/>
+<text x="286" y="495" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">D5</text>
+<rect x="262" y="556" width="48" height="28" rx="6" fill="#79e240"/>
+<text x="286" y="575" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">D6</text>
+<text x="286" y="655" font-family="IBM Plex Mono, monospace" font-size="16" fill="#8d978c" text-anchor="middle">D7</text>
+<rect x="262" y="716" width="48" height="28" rx="6" fill="#79e240"/>
+<text x="286" y="735" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">D8</text>
+<rect x="262" y="796" width="48" height="28" rx="6" fill="#79e240"/>
+<text x="286" y="815" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">D9</text>
+<rect x="262" y="916" width="48" height="28" rx="6" fill="#79e240"/>
+<text x="286" y="935" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">D13</text>
+<text x="404" y="875" font-family="IBM Plex Mono, monospace" font-size="13" fill="#6b736a" text-anchor="middle">D10 to D12 empty</text>
+<line x1="470" y1="244" x2="776" y2="244" stroke="#7a4a24" stroke-width="4"/>
+<line x1="470" y1="250" x2="776" y2="250" stroke="#d42a2a" stroke-width="4"/>
+<line x1="470" y1="256" x2="776" y2="256" stroke="#f28a1c" stroke-width="4"/>
+<rect x="335" y="229" width="138" height="42" rx="8" fill="#111411"/>
+<rect x="343" y="237" width="26" height="26" rx="5" fill="#7a4a24" stroke="#111411" stroke-width="2"/>
+<text x="356" y="255" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="391" y="237" width="26" height="26" rx="5" fill="#d42a2a" stroke="#111411" stroke-width="2"/>
+<text x="404" y="255" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">V</text>
+<rect x="439" y="237" width="26" height="26" rx="5" fill="#f28a1c" stroke="#111411" stroke-width="2"/>
+<text x="452" y="255" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">S</text>
+<rect x="522" y="234" width="48" height="32" rx="4" fill="#efe6cf" stroke="#111411" stroke-width="1.5"/>
+<text x="546" y="255" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">LL</text>
+<rect x="638" y="237" width="104" height="26" rx="13" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="690" y="255" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D2</text>
+<rect x="762" y="243" width="142" height="14" rx="4" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="776" y="232" width="114" height="36" rx="7" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="866" cy="250" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="866" cy="250" r="4" fill="#111411"/>
+<text x="814" y="255" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">SG90</text>
+<text x="950" y="248" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" font-weight="800">Left leg (LL)</text>
+<text x="950" y="270" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">servo, plug on row D2</text>
+<line x1="470" y1="324" x2="776" y2="324" stroke="#7a4a24" stroke-width="4"/>
+<line x1="470" y1="330" x2="776" y2="330" stroke="#d42a2a" stroke-width="4"/>
+<line x1="470" y1="336" x2="776" y2="336" stroke="#f28a1c" stroke-width="4"/>
+<rect x="335" y="309" width="138" height="42" rx="8" fill="#111411"/>
+<rect x="343" y="317" width="26" height="26" rx="5" fill="#7a4a24" stroke="#111411" stroke-width="2"/>
+<text x="356" y="335" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="391" y="317" width="26" height="26" rx="5" fill="#d42a2a" stroke="#111411" stroke-width="2"/>
+<text x="404" y="335" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">V</text>
+<rect x="439" y="317" width="26" height="26" rx="5" fill="#f28a1c" stroke="#111411" stroke-width="2"/>
+<text x="452" y="335" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">S</text>
+<rect x="522" y="314" width="48" height="32" rx="4" fill="#efe6cf" stroke="#111411" stroke-width="1.5"/>
+<text x="546" y="335" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">RL</text>
+<rect x="638" y="317" width="104" height="26" rx="13" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="690" y="335" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D3</text>
+<rect x="762" y="323" width="142" height="14" rx="4" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="776" y="312" width="114" height="36" rx="7" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="866" cy="330" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="866" cy="330" r="4" fill="#111411"/>
+<text x="814" y="335" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">SG90</text>
+<text x="950" y="328" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" font-weight="800">Right leg (RL)</text>
+<text x="950" y="350" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">servo, plug on row D3</text>
+<line x1="470" y1="404" x2="776" y2="404" stroke="#7a4a24" stroke-width="4"/>
+<line x1="470" y1="410" x2="776" y2="410" stroke="#d42a2a" stroke-width="4"/>
+<line x1="470" y1="416" x2="776" y2="416" stroke="#f28a1c" stroke-width="4"/>
+<rect x="335" y="389" width="138" height="42" rx="8" fill="#111411"/>
+<rect x="343" y="397" width="26" height="26" rx="5" fill="#7a4a24" stroke="#111411" stroke-width="2"/>
+<text x="356" y="415" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="391" y="397" width="26" height="26" rx="5" fill="#d42a2a" stroke="#111411" stroke-width="2"/>
+<text x="404" y="415" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">V</text>
+<rect x="439" y="397" width="26" height="26" rx="5" fill="#f28a1c" stroke="#111411" stroke-width="2"/>
+<text x="452" y="415" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">S</text>
+<rect x="522" y="394" width="48" height="32" rx="4" fill="#efe6cf" stroke="#111411" stroke-width="1.5"/>
+<text x="546" y="415" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">LF</text>
+<rect x="638" y="397" width="104" height="26" rx="13" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="690" y="415" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D4</text>
+<rect x="762" y="403" width="142" height="14" rx="4" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="776" y="392" width="114" height="36" rx="7" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="866" cy="410" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="866" cy="410" r="4" fill="#111411"/>
+<text x="814" y="415" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">SG90</text>
+<text x="950" y="408" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" font-weight="800">Left foot (LF)</text>
+<text x="950" y="430" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">servo, plug on row D4</text>
+<line x1="470" y1="484" x2="776" y2="484" stroke="#7a4a24" stroke-width="4"/>
+<line x1="470" y1="490" x2="776" y2="490" stroke="#d42a2a" stroke-width="4"/>
+<line x1="470" y1="496" x2="776" y2="496" stroke="#f28a1c" stroke-width="4"/>
+<rect x="335" y="469" width="138" height="42" rx="8" fill="#111411"/>
+<rect x="343" y="477" width="26" height="26" rx="5" fill="#7a4a24" stroke="#111411" stroke-width="2"/>
+<text x="356" y="495" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="391" y="477" width="26" height="26" rx="5" fill="#d42a2a" stroke="#111411" stroke-width="2"/>
+<text x="404" y="495" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">V</text>
+<rect x="439" y="477" width="26" height="26" rx="5" fill="#f28a1c" stroke="#111411" stroke-width="2"/>
+<text x="452" y="495" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">S</text>
+<rect x="522" y="474" width="48" height="32" rx="4" fill="#efe6cf" stroke="#111411" stroke-width="1.5"/>
+<text x="546" y="495" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">RF</text>
+<rect x="638" y="477" width="104" height="26" rx="13" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="690" y="495" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D5</text>
+<rect x="762" y="483" width="142" height="14" rx="4" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="776" y="472" width="114" height="36" rx="7" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="866" cy="490" r="11" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="866" cy="490" r="4" fill="#111411"/>
+<text x="814" y="495" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle">SG90</text>
+<text x="950" y="488" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" font-weight="800">Right foot (RF)</text>
+<text x="950" y="510" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">servo, plug on row D5</text>
+<path d="M404 570 L404 530 L760 530" fill="none" stroke="#d42a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M356 570 L356 610 L760 610" fill="none" stroke="#111411" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="343" y="557" width="26" height="26" rx="5" fill="#111411" stroke="#111411" stroke-width="2"/>
+<text x="356" y="575" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="391" y="557" width="26" height="26" rx="5" fill="#d42a2a" stroke="#111411" stroke-width="2"/>
+<text x="404" y="575" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">V</text>
+<rect x="439" y="557" width="26" height="26" rx="5" fill="#ffffff" stroke="#8d978c" stroke-width="1.5"/>
+<text x="452" y="575" font-family="IBM Plex Mono, monospace" font-size="15" fill="#8d978c" text-anchor="middle">S</text>
+<rect x="638" y="517" width="104" height="26" rx="13" fill="#ffffff" stroke="#d42a2a" stroke-width="2"/>
+<text x="690" y="535" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">+ to D6 V</text>
+<rect x="638" y="597" width="104" height="26" rx="13" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="690" y="615" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">− to D6 G</text>
+<rect x="760" y="520" width="172" height="100" rx="10" fill="#111411"/>
+<rect x="782" y="530" width="128" height="17" rx="8.5" fill="#e6eae5"/>
+<rect x="776" y="535" width="6" height="7" rx="1.5" fill="#e6eae5"/>
+<text x="794" y="543" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">+</text>
+<rect x="782" y="551" width="128" height="17" rx="8.5" fill="#e6eae5"/>
+<rect x="910" y="556" width="6" height="7" rx="1.5" fill="#e6eae5"/>
+<text x="898" y="564" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">+</text>
+<rect x="782" y="572" width="128" height="17" rx="8.5" fill="#e6eae5"/>
+<rect x="776" y="577" width="6" height="7" rx="1.5" fill="#e6eae5"/>
+<text x="794" y="585" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">+</text>
+<rect x="782" y="593" width="128" height="17" rx="8.5" fill="#e6eae5"/>
+<rect x="910" y="598" width="6" height="7" rx="1.5" fill="#e6eae5"/>
+<text x="898" y="606" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">+</text>
+<text x="950" y="552" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" font-weight="800">Battery holder</text>
+<text x="950" y="575" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">4 AA NiMH, 4.8 V</text>
+<text x="950" y="596" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Power in on row D6</text>
+<rect x="343" y="637" width="26" height="26" rx="5" fill="#ffffff" stroke="#8d978c" stroke-width="1.5"/>
+<text x="356" y="655" font-family="IBM Plex Mono, monospace" font-size="15" fill="#8d978c" text-anchor="middle">G</text>
+<rect x="391" y="637" width="26" height="26" rx="5" fill="#ffffff" stroke="#8d978c" stroke-width="1.5"/>
+<text x="404" y="655" font-family="IBM Plex Mono, monospace" font-size="15" fill="#8d978c" text-anchor="middle">V</text>
+<rect x="439" y="637" width="26" height="26" rx="5" fill="#ffffff" stroke="#8d978c" stroke-width="1.5"/>
+<text x="452" y="655" font-family="IBM Plex Mono, monospace" font-size="15" fill="#8d978c" text-anchor="middle">S</text>
+<path d="M452 810 L620 810 L620 780 L760 780" fill="none" stroke="#0e877c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452 730 L760 730" fill="none" stroke="#2d67d2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M404 810 L404 844 L322 844 L322 680 L760 680" fill="none" stroke="#d42a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M580 774 L580 816" fill="none" stroke="#ffffff" stroke-width="11"/>
+<path d="M356 730 L356 760 L580 760 L580 830 L760 830" fill="none" stroke="#111411" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="343" y="717" width="26" height="26" rx="5" fill="#111411" stroke="#111411" stroke-width="2"/>
+<text x="356" y="735" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="391" y="717" width="26" height="26" rx="5" fill="#ffffff" stroke="#8d978c" stroke-width="1.5"/>
+<text x="404" y="735" font-family="IBM Plex Mono, monospace" font-size="15" fill="#8d978c" text-anchor="middle">V</text>
+<rect x="439" y="717" width="26" height="26" rx="5" fill="#2d67d2" stroke="#111411" stroke-width="2"/>
+<text x="452" y="735" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">S</text>
+<rect x="343" y="797" width="26" height="26" rx="5" fill="#ffffff" stroke="#8d978c" stroke-width="1.5"/>
+<text x="356" y="815" font-family="IBM Plex Mono, monospace" font-size="15" fill="#8d978c" text-anchor="middle">G</text>
+<rect x="391" y="797" width="26" height="26" rx="5" fill="#d42a2a" stroke="#111411" stroke-width="2"/>
+<text x="404" y="815" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">V</text>
+<rect x="439" y="797" width="26" height="26" rx="5" fill="#0e877c" stroke="#111411" stroke-width="2"/>
+<text x="452" y="815" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">S</text>
+<rect x="638" y="667" width="104" height="26" rx="13" fill="#ffffff" stroke="#d42a2a" stroke-width="2"/>
+<text x="690" y="685" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D9 V</text>
+<rect x="638" y="717" width="104" height="26" rx="13" fill="#ffffff" stroke="#2d67d2" stroke-width="2"/>
+<text x="690" y="735" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D8 S</text>
+<rect x="638" y="767" width="104" height="26" rx="13" fill="#ffffff" stroke="#0e877c" stroke-width="2"/>
+<text x="690" y="785" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D9 S</text>
+<rect x="638" y="817" width="104" height="26" rx="13" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="690" y="835" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D8 G</text>
+<rect x="780" y="652" width="132" height="206" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="760" y="676" width="22" height="8" rx="2" fill="#8d978c"/>
+<text x="792" y="685" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Vcc</text>
+<rect x="760" y="726" width="22" height="8" rx="2" fill="#8d978c"/>
+<text x="792" y="735" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Trig</text>
+<rect x="760" y="776" width="22" height="8" rx="2" fill="#8d978c"/>
+<text x="792" y="785" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Echo</text>
+<rect x="760" y="826" width="22" height="8" rx="2" fill="#8d978c"/>
+<text x="792" y="835" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Gnd</text>
+<circle cx="872" cy="709" r="34" fill="#e6eae5" stroke="#111411" stroke-width="2"/>
+<circle cx="872" cy="709" r="24" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="872" cy="709" r="14" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="872" cy="801" r="34" fill="#e6eae5" stroke="#111411" stroke-width="2"/>
+<circle cx="872" cy="801" r="24" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<circle cx="872" cy="801" r="14" fill="none" stroke="#8d978c" stroke-width="1.5"/>
+<text x="950" y="738" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" font-weight="800">HC-SR04 sensor</text>
+<text x="950" y="761" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">The eyes</text>
+<text x="950" y="782" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Trig pin 8, Echo pin 9</text>
+<path d="M452 930 L760 930" fill="none" stroke="#f28a1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M356 930 L356 962 L760 962" fill="none" stroke="#111411" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="343" y="917" width="26" height="26" rx="5" fill="#111411" stroke="#111411" stroke-width="2"/>
+<text x="356" y="935" font-family="IBM Plex Mono, monospace" font-size="15" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="391" y="917" width="26" height="26" rx="5" fill="#ffffff" stroke="#8d978c" stroke-width="1.5"/>
+<text x="404" y="935" font-family="IBM Plex Mono, monospace" font-size="15" fill="#8d978c" text-anchor="middle">V</text>
+<rect x="439" y="917" width="26" height="26" rx="5" fill="#f28a1c" stroke="#111411" stroke-width="2"/>
+<text x="452" y="935" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="middle">S</text>
+<rect x="638" y="917" width="104" height="26" rx="13" fill="#ffffff" stroke="#f28a1c" stroke-width="2"/>
+<text x="690" y="935" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D13 S</text>
+<rect x="638" y="949" width="104" height="26" rx="13" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="690" y="967" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">to D13 G</text>
+<rect x="760" y="926" width="90" height="8" rx="2" fill="#8d978c"/>
+<rect x="760" y="958" width="90" height="8" rx="2" fill="#8d978c"/>
+<circle cx="878" cy="946" r="40" fill="#111411"/>
+<circle cx="878" cy="946" r="7" fill="#5d665c"/>
+<text x="864" y="934" font-family="IBM Plex Mono, monospace" font-size="20" fill="#ffffff" text-anchor="middle">+</text>
+<text x="764" y="918" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411">+ pin</text>
+<text x="764" y="986" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411">other pin</text>
+<text x="950" y="938" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" fill="#111411" font-weight="800">Passive buzzer</text>
+<text x="950" y="961" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">The voice</text>
+<rect x="48" y="1020" width="540" height="66" rx="12" fill="#fce9e9"/>
+<text x="72" y="1048" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" fill="#771e1e" font-weight="800">Battery switch OFF</text>
+<text x="72" y="1071" font-family="Inter, Arial, sans-serif" font-size="15" fill="#771e1e">before you plug or unplug anything.</text>
+<rect x="608" y="1020" width="544" height="66" rx="12" fill="#f3f5f2"/>
+<text x="632" y="1048" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Jumper colors are tips. Match each wire by its tag.</text>
+<text x="632" y="1071" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Rows drawn in number order. Read the name on the shield.</text>
+</svg>

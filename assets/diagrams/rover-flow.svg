@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1636" role="img" aria-label="How the obstacle avoid sketch works: the sensor measures the distance ahead; more than 25 cm means drive forward, otherwise the rover stops, backs up for 400 ms, looks left at 150 and right at 30 degrees, and spins for 450 ms toward the side with more room, then starts again.">
+<title>How the obstacle avoid sketch works: the sensor measures the distance ahead; more than 25 cm means drive forward, otherwise the rover stops, backs up for 400 ms, looks left at 150 and right at 30 degrees, and spins for 450 ms toward the side with more room, then starts again.</title>
+<text x="40" y="52" font-family="IBM Plex Mono, monospace" font-size="15" fill="#464d46" letter-spacing="1.5">PROJECT 02 / CODE</text>
+<text x="40" y="98" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="42" fill="#111411">How the rover decides</text>
+<rect x="922.4" y="70" width="237.6" height="34" rx="17" fill="#f3f5f2"/>
+<text x="1041.2" y="92" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">rover-obstacle-avoid.ino</text>
+<line x1="40" y1="126" x2="1160" y2="126" stroke="#d9dfd8" stroke-width="2"/>
+<rect x="40" y="152" width="260" height="132" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="60" y="170" width="62" height="24" rx="12" fill="#f3f5f2"/>
+<text x="91" y="187" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">INPUT</text>
+<text x="60" y="228" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411">HC-SR04 sensor</text>
+<text x="60" y="254" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Measures distance</text>
+<text x="60" y="274" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Trig A0, Echo A1</text>
+<rect x="460" y="152" width="280" height="132" rx="14" fill="#111411"/>
+<rect x="480" y="170" width="79.6" height="24" rx="12" fill="#79e240"/>
+<text x="519.8" y="187" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">DECIDES</text>
+<text x="480" y="228" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#ffffff">Uno + motor shield</text>
+<text x="480" y="254" font-family="Inter, Arial, sans-serif" font-size="15" fill="#d9dfd8">Runs loop() again and again</text>
+<text x="480" y="274" font-family="IBM Plex Mono, monospace" font-size="14" fill="#d9dfd8">Board: Arduino Uno</text>
+<rect x="880" y="152" width="280" height="40" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="898" y="178" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="700">4 wheels</text>
+<text x="1142" y="178" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" text-anchor="end">M1 to M4</text>
+<rect x="880" y="198" width="280" height="40" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="898" y="224" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="700">Servo</text>
+<text x="1142" y="224" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" text-anchor="end">pin 9</text>
+<rect x="880" y="244" width="280" height="40" rx="10" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="898" y="270" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="700">Serial Monitor</text>
+<text x="1142" y="270" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" text-anchor="end">9600 baud</text>
+<text x="880" y="306" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">OUTPUTS</text>
+<path d="M460 200 L300 200" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="312,193 312,207 300,200" fill="#111411"/>
+<text x="380" y="190" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">Trig: 10 µs ping</text>
+<path d="M300 248 L460 248" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="448,241 448,255 460,248" fill="#111411"/>
+<text x="380" y="238" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">Echo: trip time</text>
+<path d="M740 172 L880 172" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="868,165 868,179 880,172" fill="#111411"/>
+<text x="810" y="164" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">speed, direction</text>
+<path d="M740 218 L880 218" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="868,211 868,225 880,218" fill="#111411"/>
+<text x="810" y="210" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">angle</text>
+<path d="M740 264 L880 264" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="868,257 868,271 880,264" fill="#111411"/>
+<text x="810" y="256" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">text</text>
+<text x="104" y="346" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">WHAT THE CODE DOES, STEP BY STEP</text>
+<rect x="104" y="362" width="476" height="72" rx="14" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<rect x="124" y="376" width="62" height="24" rx="12" fill="#f3f5f2"/>
+<text x="155" y="393" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">START</text>
+<text x="216" y="394" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="700">setup() runs once</text>
+<text x="124" y="422" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Servo to 90° (straight ahead). Wheels stop. Wait 3 s.</text>
+<rect x="676" y="362" width="484" height="128" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="696" y="378" width="97.2" height="24" rx="12" fill="#79e240"/>
+<text x="744.6" y="395" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">FIRST RUN</text>
+<text x="822" y="396" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411">DRIVING_ON = false</text>
+<text x="696" y="432" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">The wheels never move. The sensor still looks</text>
+<text x="696" y="454" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">around and the Monitor still prints. Change it to</text>
+<text x="696" y="476" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">true and upload again to drive.</text>
+<path d="M342 434 L342 474" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="335,462 349,462 342,474" fill="#111411"/>
+<rect x="104" y="474" width="476" height="154" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="124" y="492" width="34" height="34" rx="8" fill="#79e240"/>
+<text x="141" y="517" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">1</text>
+<text x="172" y="518" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411">Look ahead</text>
+<rect x="489.2" y="496" width="70.8" height="24" rx="12" fill="#f3f5f2"/>
+<text x="524.6" y="513" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">SENSOR</text>
+<text x="124" y="552" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Measure the distance in cm.</text>
+<text x="124" y="574" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">No echo in 25 ms counts as 400 cm.</text>
+<text x="124" y="604" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">MONITOR</text>
+<text x="204" y="604" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Ahead: (number) cm</text>
+<path d="M342 628 L342 658" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="335,646 349,646 342,658" fill="#111411"/>
+<polygon points="342,658 518,714 342,770 166,714" fill="#ffffff" stroke="#111411" stroke-width="2" stroke-linejoin="round"/>
+<text x="342" y="710" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411" text-anchor="middle">Ahead more than</text>
+<text x="342" y="736" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411" text-anchor="middle">25 cm?</text>
+<path d="M518 714 L676 714" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="664,707 664,721 676,714" fill="#111411"/>
+<rect x="540" y="684" width="45" height="24" rx="12" fill="#79e240"/>
+<text x="562.5" y="701" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">YES</text>
+<rect x="676" y="652" width="400" height="124" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="696" y="696" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411">Drive forward</text>
+<rect x="985.2" y="674" width="70.8" height="24" rx="12" fill="#f3f5f2"/>
+<text x="1020.6" y="691" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">WHEELS</text>
+<text x="696" y="730" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">All 4 wheels forward at speed 200.</text>
+<text x="696" y="752" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Wait 60 ms. Then look again.</text>
+<path d="M876 652 L876 548 Q876 538 866 538 L580 538" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="592,531 592,545 580,538" fill="#111411"/>
+<text x="890" y="600" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411">back to 1</text>
+<path d="M342 770 L342 814" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="335,802 349,802 342,814" fill="#111411"/>
+<rect x="358" y="778" width="36" height="24" rx="12" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="376" y="795" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">NO</text>
+<rect x="104" y="814" width="476" height="154" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="124" y="832" width="34" height="34" rx="8" fill="#79e240"/>
+<text x="141" y="857" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">2</text>
+<text x="172" y="858" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411">Stop and back up</text>
+<rect x="489.2" y="836" width="70.8" height="24" rx="12" fill="#f3f5f2"/>
+<text x="524.6" y="853" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">WHEELS</text>
+<text x="124" y="892" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Stop. All 4 wheels backward at speed 200</text>
+<text x="124" y="914" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">for 400 ms. Stop.</text>
+<text x="124" y="944" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">MONITOR</text>
+<text x="204" y="944" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Obstacle! Stopping.</text>
+<path d="M342 968 L342 998" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="335,986 349,986 342,998" fill="#111411"/>
+<rect x="104" y="998" width="476" height="176" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="124" y="1016" width="34" height="34" rx="8" fill="#79e240"/>
+<text x="141" y="1041" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">3</text>
+<text x="172" y="1042" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411">Look left, then right</text>
+<rect x="489.2" y="1020" width="70.8" height="24" rx="12" fill="#f3f5f2"/>
+<text x="524.6" y="1037" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">SENSOR</text>
+<rect x="419.2" y="1020" width="62" height="24" rx="12" fill="#f3f5f2"/>
+<text x="450.2" y="1037" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">SERVO</text>
+<text x="124" y="1076" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Servo to 150° (left). Wait 600 ms. Measure.</text>
+<text x="124" y="1098" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Servo to 30° (right). Wait 600 ms. Measure.</text>
+<text x="124" y="1120" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Servo back to 90°.</text>
+<text x="124" y="1150" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">MONITOR</text>
+<text x="204" y="1150" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Left: (number) cm   Right: (number) cm</text>
+<rect x="676" y="814" width="484" height="340" rx="14" fill="#f3f5f2"/>
+<text x="696" y="850" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">Numbers you can change</text>
+<text x="696" y="874" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">At the top of the sketch. Upload again after a change.</text>
+<text x="696" y="912" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">DRIVE_SPEED</text>
+<text x="890" y="912" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">200</text>
+<text x="910" y="912" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Forward speed, 0 to 255</text>
+<line x1="696" y1="920" x2="1140" y2="920" stroke="#d9dfd8" stroke-width="1"/>
+<text x="696" y="939.25" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">TURN_SPEED</text>
+<text x="890" y="939.25" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">220</text>
+<text x="910" y="939.25" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Speed when turning</text>
+<line x1="696" y1="947.25" x2="1140" y2="947.25" stroke="#d9dfd8" stroke-width="1"/>
+<text x="696" y="966.5" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">STOP_DISTANCE_CM</text>
+<text x="890" y="966.5" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">25</text>
+<text x="910" y="966.5" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Stop when closer</text>
+<line x1="696" y1="974.5" x2="1140" y2="974.5" stroke="#d9dfd8" stroke-width="1"/>
+<text x="696" y="993.75" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">BACK_UP_TIME_MS</text>
+<text x="890" y="993.75" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">400</text>
+<text x="910" y="993.75" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">How long to back up</text>
+<line x1="696" y1="1001.75" x2="1140" y2="1001.75" stroke="#d9dfd8" stroke-width="1"/>
+<text x="696" y="1021" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">TURN_TIME_MS</text>
+<text x="890" y="1021" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">450</text>
+<text x="910" y="1021" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Longer = bigger turn</text>
+<line x1="696" y1="1029" x2="1140" y2="1029" stroke="#d9dfd8" stroke-width="1"/>
+<text x="696" y="1048.25" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">SERVO_MIDDLE</text>
+<text x="890" y="1048.25" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">90</text>
+<text x="910" y="1048.25" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Points straight ahead</text>
+<line x1="696" y1="1056.25" x2="1140" y2="1056.25" stroke="#d9dfd8" stroke-width="1"/>
+<text x="696" y="1075.5" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">SERVO_LEFT</text>
+<text x="890" y="1075.5" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">150</text>
+<text x="910" y="1075.5" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Points to the left</text>
+<line x1="696" y1="1083.5" x2="1140" y2="1083.5" stroke="#d9dfd8" stroke-width="1"/>
+<text x="696" y="1102.75" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">SERVO_RIGHT</text>
+<text x="890" y="1102.75" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">30</text>
+<text x="910" y="1102.75" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Points to the right</text>
+<line x1="696" y1="1110.75" x2="1140" y2="1110.75" stroke="#d9dfd8" stroke-width="1"/>
+<text x="696" y="1130" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">SERVO_SETTLE_MS</text>
+<text x="890" y="1130" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">600</text>
+<text x="910" y="1130" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Time to finish turning</text>
+<path d="M342 1174 L342 1204" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="335,1192 349,1192 342,1204" fill="#111411"/>
+<polygon points="342,1204 518,1260 342,1316 166,1260" fill="#ffffff" stroke="#111411" stroke-width="2" stroke-linejoin="round"/>
+<text x="342" y="1256" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411" text-anchor="middle">Left more than</text>
+<text x="342" y="1282" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" fill="#111411" text-anchor="middle">right?</text>
+<path d="M518 1260 L676 1260" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="664,1253 664,1267 676,1260" fill="#111411"/>
+<rect x="540" y="1230" width="45" height="24" rx="12" fill="#79e240"/>
+<text x="562.5" y="1247" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">YES</text>
+<rect x="676" y="1183" width="400" height="154" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="696" y="1227" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411">Spin left</text>
+<rect x="985.2" y="1205" width="70.8" height="24" rx="12" fill="#f3f5f2"/>
+<text x="1020.6" y="1222" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">WHEELS</text>
+<text x="696" y="1261" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Left wheels back, right wheels forward.</text>
+<text x="696" y="1283" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Speed 220 for 450 ms.</text>
+<text x="696" y="1313" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">MONITOR</text>
+<text x="776" y="1313" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Turning left.</text>
+<path d="M342 1316 L342 1360" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="335,1348 349,1348 342,1360" fill="#111411"/>
+<rect x="358" y="1324" width="36" height="24" rx="12" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="376" y="1341" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">NO</text>
+<rect x="104" y="1360" width="476" height="154" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="124" y="1404" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411">Spin right</text>
+<rect x="489.2" y="1382" width="70.8" height="24" rx="12" fill="#f3f5f2"/>
+<text x="524.6" y="1399" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="1">WHEELS</text>
+<text x="124" y="1438" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Left wheels forward, right wheels back.</text>
+<text x="124" y="1460" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Speed 220 for 450 ms. A tie turns right.</text>
+<text x="124" y="1490" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">MONITOR</text>
+<text x="204" y="1490" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411">Turning right.</text>
+<path d="M342 1514 L342 1544" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="335,1532 349,1532 342,1544" fill="#111411"/>
+<rect x="104" y="1544" width="476" height="64" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="124" y="1559" width="34" height="34" rx="8" fill="#79e240"/>
+<text x="141" y="1585" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">4</text>
+<text x="172" y="1583" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411" font-weight="700">Stop. Wait 600 ms for the servo.</text>
+<path d="M726 1337 L726 1566 Q726 1576 716 1576 L580 1576" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="592,1569 592,1583 580,1576" fill="#111411"/>
+<path d="M104 1576 L72 1576 Q62 1576 62 1566 L62 548 Q62 538 72 538 L104 538" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="92,531 92,545 104,538" fill="#111411"/>
+<text x="52" y="1057" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" transform="rotate(-90 52 1057)">back to 1</text>
+<rect x="776" y="1381" width="384" height="227" rx="14" fill="#ffffff" stroke="#d9dfd8" stroke-width="2"/>
+<text x="796" y="1413" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">HOW STEP 1 GETS A NUMBER</text>
+<rect x="796" y="1433" width="22" height="64" rx="4" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<rect x="1116" y="1427" width="16" height="76" rx="2" fill="#464d46"/>
+<text x="1124" y="1523" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46" text-anchor="middle">wall</text>
+<path d="M828 1451 L1106 1451" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1094,1444 1094,1458 1106,1451" fill="#111411"/>
+<text x="967" y="1443" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">ping out (Trig)</text>
+<path d="M1106 1481 L828 1481" fill="none" stroke="#111411" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="840,1474 840,1488 828,1481" fill="#111411"/>
+<text x="967" y="1503" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle">echo back (Echo)</text>
+<text x="796" y="1556" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411">cm = trip time in µs × 0.034 ÷ 2</text>
+<text x="796" y="1584" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">1500 µs → 25 cm: not more than 25, so stop</text>
+</svg>

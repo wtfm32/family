@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 648" role="img" aria-label="The seven builds in order on one track, starting with Otto: 1 Otto walking robot, 2 secret-knock vault, 3 learn to solder, 4 obstacle rover, 5 robot arm, 6 M&amp;M color sorter, 7 claw machine. Each stop shows its project number, its line, how many sessions it takes and how hard the electronics and code are, out of 5.">
+<rect x="0" y="0" width="1200" height="648" fill="#ffffff"/>
+<text x="48" y="52" font-family="IBM Plex Mono, monospace" font-size="15" fill="#464d46" letter-spacing="1.5">SWITCHYARD / ROADMAP</text>
+<text x="48" y="98" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="42" fill="#111411">Seven builds, one track</text>
+<text x="48" y="130" font-family="Inter, Arial, sans-serif" font-size="17" fill="#464d46">Build them in order, from 1 to 7. One project at a time.</text>
+<rect x="54" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="71" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="88" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="105" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="122" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="139" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="156" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="173" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="190" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="207" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="224" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="241" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="258" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="275" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="292" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="309" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="326" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="343" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="360" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="377" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="394" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="411" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="428" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="445" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="462" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="479" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="496" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="513" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="530" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="547" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="564" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="581" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="598" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="615" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="632" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="649" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="666" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="683" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="700" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="717" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="734" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="751" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="768" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="785" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="802" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="819" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="836" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="853" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="870" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="887" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="904" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="921" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="938" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="955" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="972" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="989" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="1006" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="1023" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="1040" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="1057" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="1074" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="1091" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="1108" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<rect x="1125" y="316" width="5" height="28" rx="1" fill="#d9dfd8"/>
+<line x1="48" y1="323" x2="1136" y2="323" stroke="#111411" stroke-width="2.5"/>
+<line x1="48" y1="337" x2="1136" y2="337" stroke="#111411" stroke-width="2.5"/>
+<rect x="1136" y="310" width="12" height="40" rx="3" fill="#111411"/>
+<line x1="86" y1="270" x2="86" y2="305" stroke="#111411" stroke-width="2"/>
+<rect x="48" y="194" width="76" height="76" rx="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<g transform="translate(54 200) scale(1)"><g fill="none" stroke="#111411" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="11" width="46" height="28" rx="5"/><circle cx="24" cy="24" r="3"/><circle cx="40" cy="24" r="3"/><path d="M21 40v12h-7m29-12v12h7"/></g></g>
+<rect x="48" y="160" width="118" height="26" rx="13" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="107" y="178" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle" letter-spacing="1">START HERE</text>
+<circle cx="86" cy="330" r="24" fill="#79e240" stroke="#111411" stroke-width="2.5"/>
+<text x="86" y="339" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">1</text>
+<text x="48" y="386" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">PROJECT 06</text>
+<text x="48" y="416" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">Otto walking</text>
+<text x="48" y="442" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">robot</text>
+<text x="48" y="472" font-family="Inter, Arial, sans-serif" font-size="16" fill="#464d46">Build + Code</text>
+<line x1="48" y1="490" x2="184" y2="490" stroke="#d9dfd8" stroke-width="2"/>
+<text x="48" y="520" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111411" font-weight="600">7 sessions</text>
+<text x="48" y="554" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Electronics</text>
+<circle cx="54" cy="573" r="5.5" fill="#111411"/>
+<circle cx="69" cy="573" r="5.5" fill="#111411"/>
+<circle cx="84" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="99" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="114" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="130" y="578" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">2 of 5</text>
+<text x="48" y="604" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Code</text>
+<circle cx="54" cy="623" r="5.5" fill="#111411"/>
+<circle cx="69" cy="623" r="5.5" fill="#111411"/>
+<circle cx="84" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="99" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="114" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="130" y="628" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">2 of 5</text>
+<line x1="243.7" y1="270" x2="243.7" y2="305" stroke="#111411" stroke-width="2"/>
+<rect x="205.7" y="194" width="76" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<g transform="translate(211.7 200) scale(1)"><g fill="none" stroke="#111411" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="48" height="41" rx="4"/><circle cx="33" cy="32" r="10"/><path d="M33 22v20M23 32h20M48 23v17"/></g></g>
+<circle cx="243.7" cy="330" r="24" fill="#ffffff" stroke="#111411" stroke-width="2.5"/>
+<text x="243.7" y="339" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">2</text>
+<text x="205.7" y="386" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">PROJECT 08</text>
+<text x="205.7" y="416" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">Secret-knock</text>
+<text x="205.7" y="442" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">vault</text>
+<text x="205.7" y="472" font-family="Inter, Arial, sans-serif" font-size="16" fill="#464d46">Build + Sense</text>
+<line x1="205.7" y1="490" x2="341.7" y2="490" stroke="#d9dfd8" stroke-width="2"/>
+<text x="205.7" y="520" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111411" font-weight="600">8 sessions</text>
+<text x="205.7" y="554" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Electronics</text>
+<circle cx="211.7" cy="573" r="5.5" fill="#111411"/>
+<circle cx="226.7" cy="573" r="5.5" fill="#111411"/>
+<circle cx="241.7" cy="573" r="5.5" fill="#111411"/>
+<circle cx="256.7" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="271.7" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="287.7" y="578" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">3 of 5</text>
+<text x="205.7" y="604" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Code</text>
+<circle cx="211.7" cy="623" r="5.5" fill="#111411"/>
+<circle cx="226.7" cy="623" r="5.5" fill="#111411"/>
+<circle cx="241.7" cy="623" r="5.5" fill="#111411"/>
+<circle cx="256.7" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="271.7" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="287.7" y="628" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">3 of 5</text>
+<line x1="401.4" y1="270" x2="401.4" y2="305" stroke="#111411" stroke-width="2"/>
+<rect x="363.4" y="194" width="76" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<g transform="translate(369.4 200) scale(1)"><g fill="none" stroke="#111411" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="11" width="12" height="24" rx="4" transform="rotate(45 36 23)"/><path d="M27.5 31.5 17 42"/><path d="M17 42 12 47" stroke-width="2.4"/><path d="M44.5 14.5c3-3 5-3 7-1s4 2 7-1"/><path d="M6 55h28"/><path d="M12 50.5v4.5"/></g></g>
+<circle cx="401.4" cy="330" r="24" fill="#ffffff" stroke="#111411" stroke-width="2.5"/>
+<text x="401.4" y="339" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">3</text>
+<text x="363.4" y="386" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">PROJECT 15</text>
+<text x="363.4" y="416" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">Learn to</text>
+<text x="363.4" y="442" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">solder</text>
+<text x="363.4" y="472" font-family="Inter, Arial, sans-serif" font-size="16" fill="#464d46">Build + Solder</text>
+<line x1="363.4" y1="490" x2="499.4" y2="490" stroke="#d9dfd8" stroke-width="2"/>
+<text x="363.4" y="520" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111411" font-weight="600">7 sessions</text>
+<text x="363.4" y="554" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Electronics</text>
+<circle cx="369.4" cy="573" r="5.5" fill="#111411"/>
+<circle cx="384.4" cy="573" r="5.5" fill="#111411"/>
+<circle cx="399.4" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="414.4" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="429.4" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="445.4" y="578" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">2 of 5</text>
+<text x="363.4" y="604" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Code</text>
+<circle cx="369.4" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="384.4" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="399.4" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="414.4" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="429.4" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="445.4" y="628" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">0 of 5</text>
+<line x1="559.1" y1="270" x2="559.1" y2="305" stroke="#111411" stroke-width="2"/>
+<rect x="521.1" y="194" width="76" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<g transform="translate(527.1 200) scale(1)"><g fill="none" stroke="#111411" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 37l8-14h25l11 14v9H9zM18 23v-7h10"/><circle cx="17" cy="44" r="7" fill="white"/><circle cx="47" cy="44" r="7" fill="white"/><path d="M39 18h10"/></g></g>
+<circle cx="559.1" cy="330" r="24" fill="#ffffff" stroke="#111411" stroke-width="2.5"/>
+<text x="559.1" y="339" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">4</text>
+<text x="521.1" y="386" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">PROJECT 02</text>
+<text x="521.1" y="416" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">Obstacle</text>
+<text x="521.1" y="442" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">rover</text>
+<text x="521.1" y="472" font-family="Inter, Arial, sans-serif" font-size="16" fill="#464d46">Build + Drive</text>
+<line x1="521.1" y1="490" x2="657.1" y2="490" stroke="#d9dfd8" stroke-width="2"/>
+<text x="521.1" y="520" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111411" font-weight="600">4 sessions</text>
+<text x="521.1" y="554" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Electronics</text>
+<circle cx="527.1" cy="573" r="5.5" fill="#111411"/>
+<circle cx="542.1" cy="573" r="5.5" fill="#111411"/>
+<circle cx="557.1" cy="573" r="5.5" fill="#111411"/>
+<circle cx="572.1" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="587.1" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="603.1" y="578" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">3 of 5</text>
+<text x="521.1" y="604" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Code</text>
+<circle cx="527.1" cy="623" r="5.5" fill="#111411"/>
+<circle cx="542.1" cy="623" r="5.5" fill="#111411"/>
+<circle cx="557.1" cy="623" r="5.5" fill="#111411"/>
+<circle cx="572.1" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="587.1" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="603.1" y="628" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">3 of 5</text>
+<line x1="716.9" y1="270" x2="716.9" y2="305" stroke="#111411" stroke-width="2"/>
+<rect x="678.9" y="194" width="76" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<g transform="translate(684.9 200) scale(1)"><g fill="none" stroke="#111411" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 53h43M25 52V44h14v8m-7-9L21 28l17-16 12 8m0 0v10m0 0-7 6m7-6 7 6"/><circle cx="21" cy="28" r="4" fill="white"/><circle cx="38" cy="12" r="4" fill="white"/></g></g>
+<circle cx="716.9" cy="330" r="24" fill="#ffffff" stroke="#111411" stroke-width="2.5"/>
+<text x="716.9" y="339" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">5</text>
+<text x="678.9" y="386" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">PROJECT 01</text>
+<text x="678.9" y="416" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">Robot arm</text>
+<text x="678.9" y="472" font-family="Inter, Arial, sans-serif" font-size="16" fill="#464d46">Build + Control</text>
+<line x1="678.9" y1="490" x2="814.9" y2="490" stroke="#d9dfd8" stroke-width="2"/>
+<text x="678.9" y="520" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111411" font-weight="600">5 sessions</text>
+<text x="678.9" y="554" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Electronics</text>
+<circle cx="684.9" cy="573" r="5.5" fill="#111411"/>
+<circle cx="699.9" cy="573" r="5.5" fill="#111411"/>
+<circle cx="714.9" cy="573" r="5.5" fill="#111411"/>
+<circle cx="729.9" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="744.9" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="760.9" y="578" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">3 of 5</text>
+<text x="678.9" y="604" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Code</text>
+<circle cx="684.9" cy="623" r="5.5" fill="#111411"/>
+<circle cx="699.9" cy="623" r="5.5" fill="#111411"/>
+<circle cx="714.9" cy="623" r="5.5" fill="#111411"/>
+<circle cx="729.9" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="744.9" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="760.9" y="628" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">3 of 5</text>
+<line x1="874.6" y1="270" x2="874.6" y2="305" stroke="#111411" stroke-width="2"/>
+<rect x="836.6" y="194" width="76" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<g transform="translate(842.6 200) scale(1)"><g fill="none" stroke="#111411" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12h42L38 28v9L25 43V28zM12 51h11m5 0h10m5 0h10"/><circle cx="16" cy="44" r="2"/><circle cx="48" cy="44" r="2"/></g></g>
+<circle cx="874.6" cy="330" r="24" fill="#ffffff" stroke="#111411" stroke-width="2.5"/>
+<text x="874.6" y="339" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">6</text>
+<text x="836.6" y="386" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">PROJECT 10</text>
+<text x="836.6" y="416" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">M&amp;M color</text>
+<text x="836.6" y="442" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">sorter</text>
+<text x="836.6" y="472" font-family="Inter, Arial, sans-serif" font-size="16" fill="#464d46">Build + Classify</text>
+<line x1="836.6" y1="490" x2="972.6" y2="490" stroke="#d9dfd8" stroke-width="2"/>
+<text x="836.6" y="520" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111411" font-weight="600">5 sessions</text>
+<text x="836.6" y="554" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Electronics</text>
+<circle cx="842.6" cy="573" r="5.5" fill="#111411"/>
+<circle cx="857.6" cy="573" r="5.5" fill="#111411"/>
+<circle cx="872.6" cy="573" r="5.5" fill="#111411"/>
+<circle cx="887.6" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="902.6" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="918.6" y="578" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">3 of 5</text>
+<text x="836.6" y="604" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Code</text>
+<circle cx="842.6" cy="623" r="5.5" fill="#111411"/>
+<circle cx="857.6" cy="623" r="5.5" fill="#111411"/>
+<circle cx="872.6" cy="623" r="5.5" fill="#111411"/>
+<circle cx="887.6" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="902.6" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="918.6" y="628" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">3 of 5</text>
+<line x1="1032.3" y1="270" x2="1032.3" y2="305" stroke="#111411" stroke-width="2"/>
+<rect x="994.3" y="194" width="76" height="76" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<g transform="translate(1000.3 200) scale(1)"><g fill="none" stroke="#111411" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h46v43H9zM10 45h44M32 12v12m0 0-11 8 3 8m8-16 11 8-3 8M45 50h4"/></g></g>
+<circle cx="1032.3" cy="330" r="24" fill="#ffffff" stroke="#111411" stroke-width="2.5"/>
+<text x="1032.3" y="339" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="26" fill="#111411" text-anchor="middle">7</text>
+<text x="994.3" y="386" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">PROJECT 09</text>
+<text x="994.3" y="416" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">Claw</text>
+<text x="994.3" y="442" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" fill="#111411">machine</text>
+<text x="994.3" y="472" font-family="Inter, Arial, sans-serif" font-size="16" fill="#464d46">Build + Play</text>
+<line x1="994.3" y1="490" x2="1130.3" y2="490" stroke="#d9dfd8" stroke-width="2"/>
+<text x="994.3" y="520" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111411" font-weight="600">13 sessions</text>
+<text x="994.3" y="554" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Electronics</text>
+<circle cx="1000.3" cy="573" r="5.5" fill="#111411"/>
+<circle cx="1015.3" cy="573" r="5.5" fill="#111411"/>
+<circle cx="1030.3" cy="573" r="5.5" fill="#111411"/>
+<circle cx="1045.3" cy="573" r="5.5" fill="#111411"/>
+<circle cx="1060.3" cy="573" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="1076.3" y="578" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">4 of 5</text>
+<text x="994.3" y="604" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Code</text>
+<circle cx="1000.3" cy="623" r="5.5" fill="#111411"/>
+<circle cx="1015.3" cy="623" r="5.5" fill="#111411"/>
+<circle cx="1030.3" cy="623" r="5.5" fill="#111411"/>
+<circle cx="1045.3" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<circle cx="1060.3" cy="623" r="4.75" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="1076.3" y="628" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">3 of 5</text>
+</svg>

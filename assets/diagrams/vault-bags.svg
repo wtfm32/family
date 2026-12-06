@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1452" role="img" aria-label="Your vault bin holds zip bags 2 to 6 with the breadboard lying flat next to bag 2: bags 2 and 3 open in session 3, bag 4 in session 4, bags 5 and 6 in session 5; the gallon bag of printed parts sits beside the bin and opens in session 7.">
+<text x="40" y="44" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1.5">PROJECT 08 / YOUR BIN</text>
+<text x="40" y="84" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="36" font-weight="800" fill="#111411">What is in your bin</text>
+<line x1="40" y1="120" x2="1160" y2="120" stroke="#d9dfd8" stroke-width="2"/>
+<rect x="40" y="150" width="840" height="1262" rx="22" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+<rect x="50" y="160" width="820" height="1242" rx="14" fill="#f3f5f2" stroke="#d9dfd8" stroke-width="2"/>
+<text x="66" y="194" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">YOUR BIN, SEEN FROM ABOVE</text>
+<rect x="564.5" y="174" width="291.5" height="30" rx="4" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="710.25" y="194" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">PROJECT 08 / SECRET-KNOCK VAULT</text>
+<rect x="64" y="214" width="560" height="435" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="80" y1="230" x2="608" y2="230" stroke="#111411" stroke-width="1.5"/>
+<line x1="80" y1="236" x2="608" y2="236" stroke="#111411" stroke-width="1.5"/>
+<rect x="88" y="254" width="64" height="64" rx="10" fill="#79e240"/>
+<text x="120" y="304" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="50" font-weight="800" fill="#111411" text-anchor="middle">2</text>
+<text x="170" y="270" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">BAG 2</text>
+<text x="170" y="300" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Brain and wires</text>
+<rect x="170" y="310" width="173" height="26" rx="13" fill="#111411"/>
+<text x="256.5" y="327.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">OPENS IN SESSION 3</text>
+<line x1="88" y1="350" x2="600" y2="350" stroke="#d9dfd8" stroke-width="2"/>
+<text x="110" y="374" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle" letter-spacing="0.5">QTY</text>
+<text x="132" y="374" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="0.5">ITEM</text>
+<text x="110" y="402" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="132" y="402" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">ELEGOO Nano</text>
+<text x="132" y="421" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">Already tested by the adult</text>
+<line x1="88" y1="436" x2="600" y2="436" stroke="#d9dfd8" stroke-width="1"/>
+<text x="110" y="458" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="132" y="458" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">USB-A to USB-C cable (came with the Nano)</text>
+<line x1="88" y1="473" x2="600" y2="473" stroke="#d9dfd8" stroke-width="1"/>
+<text x="110" y="495" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="132" y="495" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Breadboard from the ELEGOO starter kit</text>
+<text x="132" y="514" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">Too big for a zip bag. It lies flat in the bin next to bag 2.</text>
+<line x1="88" y1="529" x2="600" y2="529" stroke="#d9dfd8" stroke-width="1"/>
+<text x="110" y="551" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">14</text>
+<text x="132" y="551" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Pin-to-pin wires (pins on both ends)</text>
+<text x="132" y="570" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">Jumper wires from the starter kit or the 120-wire pack</text>
+<line x1="88" y1="585" x2="600" y2="585" stroke="#d9dfd8" stroke-width="1"/>
+<text x="110" y="607" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">23</text>
+<text x="132" y="607" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Pin-to-socket wires (pin on one end, socket on the other)</text>
+<text x="132" y="626" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">Jumper wires from the 120-wire pack</text>
+<rect x="684" y="214" width="128" height="323" rx="8" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="694" y1="226" x2="694" y2="525" stroke="#d9342b" stroke-width="2"/>
+<line x1="710" y1="226" x2="710" y2="525" stroke="#2563c9" stroke-width="2"/>
+<line x1="699" y1="232" x2="699" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="705" y1="232" x2="705" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="786" y1="226" x2="786" y2="525" stroke="#d9342b" stroke-width="2"/>
+<line x1="802" y1="226" x2="802" y2="525" stroke="#2563c9" stroke-width="2"/>
+<line x1="791" y1="232" x2="791" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="797" y1="232" x2="797" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="722" y1="232" x2="722" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="729" y1="232" x2="729" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="736" y1="232" x2="736" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="743" y1="232" x2="743" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="750" y1="232" x2="750" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<rect x="744" y="228" width="8" height="295" rx="3" fill="#e6eae5"/>
+<line x1="756" y1="232" x2="756" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="763" y1="232" x2="763" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="770" y1="232" x2="770" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="777" y1="232" x2="777" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<line x1="784" y1="232" x2="784" y2="519" stroke="#bcc4bb" stroke-width="3" stroke-dasharray="3 7"/>
+<text x="748" y="567" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#111411" text-anchor="middle">Breadboard</text>
+<text x="748" y="591" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46" text-anchor="middle">From bag 2's list.</text>
+<text x="748" y="611" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46" text-anchor="middle">Too big for a bag,</text>
+<text x="748" y="631" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46" text-anchor="middle">so it lies flat here.</text>
+<rect x="64" y="665" width="388" height="363" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="80" y1="681" x2="436" y2="681" stroke="#111411" stroke-width="1.5"/>
+<line x1="80" y1="687" x2="436" y2="687" stroke="#111411" stroke-width="1.5"/>
+<rect x="88" y="705" width="64" height="64" rx="10" fill="#79e240"/>
+<text x="120" y="755" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="50" font-weight="800" fill="#111411" text-anchor="middle">3</text>
+<text x="170" y="721" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">BAG 3</text>
+<text x="170" y="751" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Screen and knob</text>
+<rect x="170" y="761" width="173" height="26" rx="13" fill="#111411"/>
+<text x="256.5" y="778.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">OPENS IN SESSION 3</text>
+<line x1="88" y1="801" x2="428" y2="801" stroke="#d9dfd8" stroke-width="2"/>
+<text x="110" y="825" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle" letter-spacing="0.5">QTY</text>
+<text x="132" y="825" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="0.5">ITEM</text>
+<text x="110" y="853" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="132" y="853" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">0.96 in OLED screen, SSD1306, I2C</text>
+<text x="132" y="872" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">From the 3-pack; already tested</text>
+<line x1="88" y1="887" x2="428" y2="887" stroke="#d9dfd8" stroke-width="1"/>
+<text x="110" y="909" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="132" y="909" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Rotary encoder with button (KY-040</text>
+<text x="132" y="930" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">style)</text>
+<text x="132" y="949" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">From the ELEGOO starter kit</text>
+<rect x="468" y="665" width="388" height="363" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="484" y1="681" x2="840" y2="681" stroke="#111411" stroke-width="1.5"/>
+<line x1="484" y1="687" x2="840" y2="687" stroke="#111411" stroke-width="1.5"/>
+<rect x="492" y="705" width="64" height="64" rx="10" fill="#79e240"/>
+<text x="524" y="755" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="50" font-weight="800" fill="#111411" text-anchor="middle">4</text>
+<text x="574" y="721" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">BAG 4</text>
+<text x="574" y="751" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Lights</text>
+<rect x="574" y="761" width="173" height="26" rx="13" fill="#111411"/>
+<text x="660.5" y="778.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">OPENS IN SESSION 4</text>
+<line x1="492" y1="801" x2="832" y2="801" stroke="#d9dfd8" stroke-width="2"/>
+<text x="514" y="825" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle" letter-spacing="0.5">QTY</text>
+<text x="536" y="825" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="0.5">ITEM</text>
+<text x="514" y="853" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">4</text>
+<text x="536" y="853" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">5 mm red LED</text>
+<text x="536" y="872" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">From the starter kit</text>
+<line x1="492" y1="887" x2="832" y2="887" stroke="#d9dfd8" stroke-width="1"/>
+<text x="514" y="909" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">4</text>
+<text x="536" y="909" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">5 mm green LED</text>
+<text x="536" y="928" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">From the starter kit</text>
+<line x1="492" y1="943" x2="832" y2="943" stroke="#d9dfd8" stroke-width="1"/>
+<text x="514" y="965" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">8</text>
+<text x="536" y="965" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">220 ohm resistor (red, red, brown,</text>
+<text x="536" y="986" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">gold)</text>
+<text x="536" y="1005" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">From the starter kit</text>
+<rect x="64" y="1044" width="388" height="344" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="80" y1="1060" x2="436" y2="1060" stroke="#111411" stroke-width="1.5"/>
+<line x1="80" y1="1066" x2="436" y2="1066" stroke="#111411" stroke-width="1.5"/>
+<rect x="88" y="1084" width="64" height="64" rx="10" fill="#79e240"/>
+<text x="120" y="1134" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="50" font-weight="800" fill="#111411" text-anchor="middle">5</text>
+<text x="170" y="1100" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">BAG 5</text>
+<text x="170" y="1130" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Knock sensor</text>
+<rect x="170" y="1140" width="173" height="26" rx="13" fill="#111411"/>
+<text x="256.5" y="1157.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">OPENS IN SESSION 5</text>
+<line x1="88" y1="1180" x2="428" y2="1180" stroke="#d9dfd8" stroke-width="2"/>
+<text x="110" y="1204" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle" letter-spacing="0.5">QTY</text>
+<text x="132" y="1204" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="0.5">ITEM</text>
+<text x="110" y="1232" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="132" y="1232" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Piezo disc with wires</text>
+<text x="132" y="1251" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">From the 10-pack</text>
+<line x1="88" y1="1266" x2="428" y2="1266" stroke="#d9dfd8" stroke-width="1"/>
+<text x="110" y="1288" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="132" y="1288" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">1 megaohm resistor (brown, black,</text>
+<text x="132" y="1309" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">green, gold)</text>
+<text x="132" y="1328" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">From the starter kit</text>
+<rect x="468" y="1044" width="388" height="344" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="484" y1="1060" x2="840" y2="1060" stroke="#111411" stroke-width="1.5"/>
+<line x1="484" y1="1066" x2="840" y2="1066" stroke="#111411" stroke-width="1.5"/>
+<rect x="492" y="1084" width="64" height="64" rx="10" fill="#79e240"/>
+<text x="524" y="1134" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="50" font-weight="800" fill="#111411" text-anchor="middle">6</text>
+<text x="574" y="1100" font-family="IBM Plex Mono, monospace" font-size="14" fill="#464d46" letter-spacing="1">BAG 6</text>
+<text x="574" y="1130" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Latch and power</text>
+<rect x="574" y="1140" width="173" height="26" rx="13" fill="#111411"/>
+<text x="660.5" y="1157.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">OPENS IN SESSION 5</text>
+<line x1="492" y1="1180" x2="832" y2="1180" stroke="#d9dfd8" stroke-width="2"/>
+<text x="514" y="1204" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle" letter-spacing="0.5">QTY</text>
+<text x="536" y="1204" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="0.5">ITEM</text>
+<text x="514" y="1232" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="536" y="1232" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">SG90 servo with its horns and screw</text>
+<text x="536" y="1253" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">bag</text>
+<text x="536" y="1272" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">Already tested</text>
+<line x1="492" y1="1287" x2="832" y2="1287" stroke="#d9dfd8" stroke-width="1"/>
+<text x="514" y="1309" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="536" y="1309" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">4 AA battery holder with switch</text>
+<line x1="492" y1="1324" x2="832" y2="1324" stroke="#d9dfd8" stroke-width="1"/>
+<text x="514" y="1346" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">4</text>
+<text x="536" y="1346" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">AA NiMH rechargeable batteries</text>
+<text x="536" y="1365" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">Charged by the adult. Never alkaline.</text>
+<rect x="904" y="150" width="256" height="494" rx="14" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="920" y1="166" x2="1144" y2="166" stroke="#111411" stroke-width="1.5"/>
+<line x1="920" y1="172" x2="1144" y2="172" stroke="#111411" stroke-width="1.5"/>
+<text x="928" y="202" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">GALLON BAG</text>
+<rect x="928" y="218" width="56" height="56" rx="10" fill="#79e240"/>
+<text x="956" y="261.84" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="44" font-weight="800" fill="#111411" text-anchor="middle">1</text>
+<text x="998" y="246" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="26" font-weight="800" fill="#111411">Printed</text>
+<text x="998" y="270" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="26" font-weight="800" fill="#111411">vault parts</text>
+<text x="928" y="302" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">(gallon print bag)</text>
+<rect x="928" y="316" width="164.5" height="26" rx="13" fill="#ffffff" stroke="#111411" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1010.25" y="333.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">FILL IN SESSION 2</text>
+<rect x="928" y="350" width="173" height="26" rx="13" fill="#111411"/>
+<text x="1014.5" y="367.68" font-family="IBM Plex Mono, monospace" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">OPENS IN SESSION 7</text>
+<line x1="928" y1="394" x2="1136" y2="394" stroke="#d9dfd8" stroke-width="2"/>
+<text x="940" y="418" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="middle" letter-spacing="0.5">QTY</text>
+<text x="962" y="418" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="0.5">PART</text>
+<text x="940" y="446" font-family="IBM Plex Mono, monospace" font-size="16" fill="#111411" text-anchor="middle">1</text>
+<text x="962" y="446" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">All printed parts from</text>
+<text x="962" y="467" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">plates 1 to 10</text>
+<text x="962" y="486" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">You print these in sessions</text>
+<text x="962" y="505" font-family="Inter, Arial, sans-serif" font-size="14" fill="#464d46">1 and 2.</text>
+<text x="928" y="544" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">PLATES</text>
+<rect x="930" y="556" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="948" y="576" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">1</text>
+<rect x="972" y="556" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="990" y="576" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">2</text>
+<rect x="1014" y="556" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="1032" y="576" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">3</text>
+<rect x="1056" y="556" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="1074" y="576" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">4</text>
+<rect x="1098" y="556" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="1116" y="576" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">5</text>
+<rect x="930" y="592" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="948" y="612" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">6</text>
+<rect x="972" y="592" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="990" y="612" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">7</text>
+<rect x="1014" y="592" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="1032" y="612" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">8</text>
+<rect x="1056" y="592" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="1074" y="612" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">9</text>
+<rect x="1098" y="592" width="36" height="30" rx="5" fill="#f3f5f2" stroke="#111411" stroke-width="1.5"/>
+<text x="1116" y="612" font-family="IBM Plex Mono, monospace" font-size="14" fill="#111411" text-anchor="middle">10</text>
+<rect x="904" y="664" width="256" height="748" rx="14" fill="#f3f5f2"/>
+<text x="928" y="706" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="26" font-weight="800" fill="#111411">Bags by session</text>
+<text x="928" y="740" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">SESSION 1</text>
+<rect x="1079.5" y="723" width="56.5" height="24" rx="12" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="1107.75" y="740" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">PRINT</text>
+<text x="928" y="764" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Set up the print and print</text>
+<text x="928" y="784" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">plate 1</text>
+<line x1="928" y1="804" x2="1136" y2="804" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="928" y="828" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">SESSION 2</text>
+<rect x="1111" y="811" width="24" height="24" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="1123" y="830.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">1</text>
+<rect x="1047.5" y="811" width="56.5" height="24" rx="12" fill="#ffffff" stroke="#111411" stroke-width="1.5"/>
+<text x="1075.75" y="828" font-family="IBM Plex Mono, monospace" font-size="13" fill="#111411" text-anchor="middle" letter-spacing="0.5">PRINT</text>
+<text x="928" y="852" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Print plates 2 to 10</text>
+<line x1="928" y1="872" x2="1136" y2="872" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="928" y="896" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">SESSION 3</text>
+<rect x="1110" y="878" width="26" height="26" rx="6" fill="#79e240"/>
+<text x="1123" y="898.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">3</text>
+<rect x="1078" y="878" width="26" height="26" rx="6" fill="#79e240"/>
+<text x="1091" y="898.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">2</text>
+<text x="928" y="920" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Nano, screen and knob on</text>
+<text x="928" y="940" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">the table</text>
+<line x1="928" y1="960" x2="1136" y2="960" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="928" y="984" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">SESSION 4</text>
+<rect x="1110" y="966" width="26" height="26" rx="6" fill="#79e240"/>
+<text x="1123" y="986.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">4</text>
+<rect x="1079" y="967" width="24" height="24" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="1091" y="986.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">2</text>
+<text x="928" y="1008" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Lights on the table</text>
+<line x1="928" y1="1028" x2="1136" y2="1028" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="928" y="1052" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">SESSION 5</text>
+<rect x="1110" y="1034" width="26" height="26" rx="6" fill="#79e240"/>
+<text x="1123" y="1054.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">6</text>
+<rect x="1078" y="1034" width="26" height="26" rx="6" fill="#79e240"/>
+<text x="1091" y="1054.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">5</text>
+<rect x="1047" y="1035" width="24" height="24" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="1059" y="1054.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">2</text>
+<text x="928" y="1076" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Knock sensor, latch and</text>
+<text x="928" y="1096" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">battery on the table</text>
+<line x1="928" y1="1116" x2="1136" y2="1116" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="928" y="1140" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">SESSION 6</text>
+<text x="928" y="1164" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Load the vault code and try it</text>
+<line x1="928" y1="1184" x2="1136" y2="1184" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="928" y="1208" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">SESSION 7</text>
+<rect x="1111" y="1191" width="24" height="24" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="1123" y="1210.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">4</text>
+<rect x="1079" y="1191" width="24" height="24" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="1091" y="1210.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">3</text>
+<rect x="1046" y="1190" width="26" height="26" rx="6" fill="#79e240"/>
+<text x="1059" y="1210.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">1</text>
+<text x="928" y="1232" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Build the front panel</text>
+<line x1="928" y1="1252" x2="1136" y2="1252" stroke="#d9dfd8" stroke-width="1.5"/>
+<text x="928" y="1276" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" letter-spacing="1">SESSION 8</text>
+<rect x="1111" y="1259" width="24" height="24" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="1123" y="1278.2" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#111411" text-anchor="middle">6</text>
+<text x="928" y="1300" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">Fit the latch, power the vault</text>
+<text x="928" y="1320" font-family="Inter, Arial, sans-serif" font-size="15" fill="#111411">and close it</text>
+<rect x="928" y="1340" width="24" height="24" rx="6" fill="#79e240"/>
+<text x="960" y="1358" font-family="Inter, Arial, sans-serif" font-size="14" fill="#111411">open it</text>
+<rect x="1033" y="1341" width="22" height="22" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="1064" y="1358" font-family="Inter, Arial, sans-serif" font-size="14" fill="#111411">already open</text>
+<rect x="929" y="1373" width="22" height="22" rx="6" fill="#ffffff" stroke="#111411" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="960" y="1390" font-family="Inter, Arial, sans-serif" font-size="14" fill="#111411">put the printed parts in</text>
+</svg>

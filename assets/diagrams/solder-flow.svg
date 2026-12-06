@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 792" role="img" aria-label="The 9V battery powers a flasher that flashes the two LEDs in turn, and a 555 chip sound maker whose tone goes through the VR1 volume knob to the speaker.">
+<title>The 9V battery powers a flasher that flashes the two LEDs in turn, and a 555 chip sound maker whose tone goes through the VR1 volume knob to the speaker.</title>
+<defs><marker id="solder-flow-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#111411"/></marker></defs>
+<text x="40" y="52" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="1.5" fill="#464d46">PROJECT 15 / HOW IT WORKS</text>
+<text x="40" y="98" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="42" font-weight="800" fill="#111411">How the siren board works</text>
+<rect x="912.8" y="70" width="247.2" height="34" rx="17" fill="#f3f5f2"/>
+<text x="1036.4" y="92" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="1" fill="#111411" text-anchor="middle">NO CODE IN THIS PROJECT</text>
+<line x1="40" y1="126" x2="1160" y2="126" stroke="#d9dfd8" stroke-width="2"/>
+<rect x="40" y="290" width="220" height="170" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="64" y="326" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="0.5" fill="#464d46">POWER</text>
+<text x="64" y="366" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">9V battery</text>
+<text x="64" y="394" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Red wire to (+)</text>
+<text x="64" y="416" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Black wire to (-)</text>
+<g transform="translate(205 304) scale(0.8)">
+<rect x="12" y="10" width="20" height="32" rx="4" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<rect x="15" y="4" width="5" height="6" rx="1" fill="#111411"/>
+<rect x="24" y="3" width="6" height="7" rx="1" fill="#111411"/>
+</g>
+<rect x="320" y="160" width="300" height="170" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="344" y="196" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="0.5" fill="#464d46">R4 R6 SET THE SPEED</text>
+<text x="344" y="236" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Flasher</text>
+<text x="344" y="264" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Flashes the two LEDs in turn</text>
+<text x="344" y="288" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Swap R4 and R6 to change the speed</text>
+<g transform="translate(565 174) scale(0.8)">
+<path d="M2 8 h18 v10 a9 9 0 0 1 -18 0 Z" fill="none" stroke="#111411" stroke-width="2"/>
+<line x1="6" y1="27" x2="6" y2="40" stroke="#111411" stroke-width="2"/>
+<line x1="11" y1="27" x2="11" y2="40" stroke="#111411" stroke-width="2"/>
+<line x1="16" y1="27" x2="16" y2="40" stroke="#111411" stroke-width="2"/>
+<path d="M24 8 h18 v10 a9 9 0 0 1 -18 0 Z" fill="none" stroke="#111411" stroke-width="2"/>
+<line x1="28" y1="27" x2="28" y2="40" stroke="#111411" stroke-width="2"/>
+<line x1="33" y1="27" x2="33" y2="40" stroke="#111411" stroke-width="2"/>
+<line x1="38" y1="27" x2="38" y2="40" stroke="#111411" stroke-width="2"/>
+</g>
+<rect x="320" y="420" width="300" height="170" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="344" y="456" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="0.5" fill="#464d46">IC1  555 CHIP</text>
+<text x="344" y="496" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Sound maker</text>
+<text x="344" y="524" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">The 555 chip makes the tone</text>
+<g transform="translate(565 434) scale(0.8)">
+<rect x="6" y="12" width="32" height="20" rx="3" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="11" y1="5" x2="11" y2="12" stroke="#111411" stroke-width="2"/>
+<line x1="11" y1="32" x2="11" y2="39" stroke="#111411" stroke-width="2"/>
+<line x1="18.3" y1="5" x2="18.3" y2="12" stroke="#111411" stroke-width="2"/>
+<line x1="18.3" y1="32" x2="18.3" y2="39" stroke="#111411" stroke-width="2"/>
+<line x1="25.6" y1="5" x2="25.6" y2="12" stroke="#111411" stroke-width="2"/>
+<line x1="25.6" y1="32" x2="25.6" y2="39" stroke="#111411" stroke-width="2"/>
+<line x1="32.9" y1="5" x2="32.9" y2="12" stroke="#111411" stroke-width="2"/>
+<line x1="32.9" y1="32" x2="32.9" y2="39" stroke="#111411" stroke-width="2"/>
+<path d="M6 18 a4 4 0 0 1 0 8" fill="none" stroke="#111411" stroke-width="2"/>
+</g>
+<rect x="690" y="420" width="200" height="170" rx="12" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<text x="714" y="456" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="0.5" fill="#464d46">VR1  200 OHM</text>
+<text x="714" y="496" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Volume knob</text>
+<text x="714" y="524" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Louder or quieter</text>
+<text x="714" y="548" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">Turn it with a small</text>
+<text x="714" y="568" font-family="Inter, Arial, sans-serif" font-size="15" fill="#464d46">screwdriver</text>
+<g transform="translate(835 434) scale(0.8)">
+<circle cx="22" cy="22" r="17" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="12" y1="32" x2="32" y2="12" stroke="#111411" stroke-width="3"/>
+</g>
+<rect x="950" y="160" width="210" height="170" rx="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="974" y="196" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="0.5" fill="#111411">LED1  LED2</text>
+<text x="974" y="236" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Two red LEDs</text>
+<text x="974" y="264" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Flash in turn</text>
+<g transform="translate(1105 174) scale(0.8)">
+<path d="M4 26 v-14 a7 7 0 0 1 14 0 v14 Z" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="2" y1="26" x2="20" y2="26" stroke="#111411" stroke-width="2"/>
+<line x1="8" y1="26" x2="8" y2="40" stroke="#111411" stroke-width="2"/>
+<line x1="14" y1="26" x2="14" y2="36" stroke="#111411" stroke-width="2"/>
+<path d="M26 26 v-14 a7 7 0 0 1 14 0 v14 Z" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<line x1="24" y1="26" x2="42" y2="26" stroke="#111411" stroke-width="2"/>
+<line x1="30" y1="26" x2="30" y2="40" stroke="#111411" stroke-width="2"/>
+<line x1="36" y1="26" x2="36" y2="36" stroke="#111411" stroke-width="2"/>
+</g>
+<rect x="950" y="420" width="210" height="170" rx="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<text x="974" y="456" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="0.5" fill="#111411">SPEAKER</text>
+<text x="974" y="496" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Speaker</text>
+<text x="974" y="524" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Wobbling siren</text>
+<g transform="translate(1105 434) scale(0.8)">
+<circle cx="22" cy="22" r="18" fill="#ffffff" stroke="#111411" stroke-width="2"/>
+<circle cx="22" cy="22" r="8" fill="#f3f5f2" stroke="#111411" stroke-width="2"/>
+</g>
+<path d="M260 375 L288 375 Q300 375 300 363 L300 257 Q300 245 309 245 L318 245" fill="none" stroke="#111411" stroke-width="2.5" marker-end="url(#solder-flow-arrow)" stroke-linejoin="round"/>
+<path d="M260 375 L288 375 Q300 375 300 387 L300 493 Q300 505 309 505 L318 505" fill="none" stroke="#111411" stroke-width="2.5" marker-end="url(#solder-flow-arrow)" stroke-linejoin="round"/>
+<text x="290" y="363" font-family="IBM Plex Mono, monospace" font-size="15" fill="#111411" text-anchor="end">9 V</text>
+<path d="M620 245 L948 245" fill="none" stroke="#111411" stroke-width="2.5" marker-end="url(#solder-flow-arrow)" stroke-linejoin="round"/>
+<text x="785" y="231" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#111411" text-anchor="middle">flash in turn</text>
+<path d="M620 505 L688 505" fill="none" stroke="#111411" stroke-width="2.5" marker-end="url(#solder-flow-arrow)" stroke-linejoin="round"/>
+<text x="655" y="491" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#111411" text-anchor="middle">tone</text>
+<path d="M890 505 L948 505" fill="none" stroke="#111411" stroke-width="2.5" marker-end="url(#solder-flow-arrow)" stroke-linejoin="round"/>
+<text x="920" y="491" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#111411" text-anchor="middle">sound</text>
+<rect x="40" y="640" width="1120" height="116" rx="12" fill="#f3f5f2"/>
+<text x="64" y="672" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="1" fill="#464d46">SESSION 7 TEST</text>
+<text x="64" y="710" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-size="28" font-weight="800" fill="#111411">Swap R4 and R6 from 22k to 56k</text>
+<text x="64" y="736" font-family="Inter, Arial, sans-serif" font-size="16" fill="#111411">Bigger resistors make the flasher slower.</text>
+<text x="712" y="672" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="0.5" fill="#464d46">WITH 56K: ABOUT 1 FLASH PER SECOND</text>
+<circle cx="726" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="770" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="814" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="858" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="902" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="946" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="990" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="1034" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="1078" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<circle cx="1122" cy="702" r="12" fill="#79e240" stroke="#111411" stroke-width="2"/>
+<line x1="712" y1="728" x2="1136" y2="730" stroke="#111411" stroke-width="1.5"/>
+<text x="712" y="746" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46">0 s</text>
+<text x="1136" y="746" font-family="IBM Plex Mono, monospace" font-size="13" fill="#464d46" text-anchor="end">10 s</text>
+</svg>
