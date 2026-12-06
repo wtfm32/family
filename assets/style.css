@@ -221,6 +221,7 @@ dl.glossary dd { margin: 0 0 .4rem; }
 .vis-ready .vis-label { background: var(--green); color: var(--ink); }
 .vis-stop .vis-label { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-ink); }
 .vis-note { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: var(--muted); }
+.vis-warn { grid-column: 1 / -1; margin: .4rem 0 0; font-size: .95rem; color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-ink); border-radius: 8px; padding: .35rem .6rem; }
 .vis-intro .visual { max-width: 360px; }
 @media (max-width: 560px) { .vis-pair { grid-template-columns: 1fr; } .visual { max-width: none; } }
 
@@ -246,6 +247,7 @@ dl.glossary dd { margin: 0 0 .4rem; }
   .btn { border: 1px solid #000000; background: #ffffff; color: #000000; }
   .card, .bag, .sketch, .stop, .note, .table-wrap, .diagram, .step-img { break-inside: avoid; }
   .visual, .vis-pair { break-inside: avoid; } .visual { max-width: 260px; } .vis-pair { max-width: 520px; }
+  .vis-warn { background: #ffffff; color: #000000; border-color: #000000; }
   .vis-pair figure, .vis-tag { border-color: #000000; } .vis-ready, .vis-stop { border-top-color: #000000 !important; }
   .diagram { border-color: #000000; } .diagram svg { min-width: 0; }
   h2, h3, h4 { break-after: avoid; }
