@@ -206,6 +206,24 @@ dl.glossary dd { margin: 0 0 .4rem; }
 .step-img img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 @media (max-width: 760px) { .diagram { padding: .5rem; overflow-x: auto; } .diagram svg { min-width: 560px; } }
 
+/* Teaching illustrations (static/visuals): one picture, or a Ready / Stop pair. Labels are words, not just color. */
+.visual, .vis-pair figure { margin: 0; }
+.visual { margin: .75rem 0 1rem; max-width: 420px; }
+.visual img, .vis-pair img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.visual figcaption, .vis-pair figcaption { margin-top: .45rem; font-size: .95rem; }
+.vis-tag { display: inline-block; font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase;
+  border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 6px; padding: 0 .4rem; margin-right: .3rem; }
+.vis-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: .75rem 0 1rem; max-width: 760px; }
+.vis-pair figure { border: 2px solid var(--line); border-top-width: 6px; border-radius: 12px; padding: .5rem .5rem .6rem; background: var(--white); }
+.vis-ready { border-top-color: var(--green) !important; }
+.vis-stop { border-top-color: var(--warn-ink) !important; }
+.vis-label { display: inline-block; border: 2px solid var(--ink); border-radius: 8px; padding: 0 .5rem; margin-right: .3rem; font-weight: 800; }
+.vis-ready .vis-label { background: var(--green); color: var(--ink); }
+.vis-stop .vis-label { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-ink); }
+.vis-note { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: var(--muted); }
+.vis-intro .visual { max-width: 360px; }
+@media (max-width: 560px) { .vis-pair { grid-template-columns: 1fr; } .visual { max-width: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
@@ -227,6 +245,8 @@ dl.glossary dd { margin: 0 0 .4rem; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; overflow-wrap: anywhere; }
   .btn { border: 1px solid #000000; background: #ffffff; color: #000000; }
   .card, .bag, .sketch, .stop, .note, .table-wrap, .diagram, .step-img { break-inside: avoid; }
+  .visual, .vis-pair { break-inside: avoid; } .visual { max-width: 260px; } .vis-pair { max-width: 520px; }
+  .vis-pair figure, .vis-tag { border-color: #000000; } .vis-ready, .vis-stop { border-top-color: #000000 !important; }
   .diagram { border-color: #000000; } .diagram svg { min-width: 0; }
   h2, h3, h4 { break-after: avoid; }
   pre { white-space: pre-wrap; }

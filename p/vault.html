@@ -18,7 +18,7 @@
 <a class="brand" href="../index.html"><img src="../assets/brand/masthead.svg" alt="Switchyard home" width="322" height="72"></a>
 <nav aria-label="Main">
 <a class="navlink" href="../index.html">Home</a>
-<details class="menu"><summary>Projects</summary><ul><li><a href="../p/otto.html">Otto walking robot</a></li><li><a href="../p/vault.html">Secret-knock vault</a></li><li><a href="../p/solder.html">Learn to solder</a></li><li><a href="../p/rover.html">Obstacle rover</a></li><li><a href="../p/arm.html">Robot arm (EEZYbotARM Mk2)</a></li><li><a href="../p/sorter.html">M&amp;M color sorter</a></li><li><a href="../p/claw.html">Claw machine</a></li></ul></details><details class="menu"><summary>Help pages</summary><ul><li><a href="../pages/start.html">Start here</a></li><li><a href="../pages/computer-setup.html">Computer setup</a></li><li><a href="../pages/printing.html">Printing</a></li><li><a href="../pages/tools.html">Tools</a></li><li><a href="../pages/safety.html">Safety</a></li><li><a href="../pages/glossary.html">Glossary</a></li><li><a href="../pages/parent.html">For {adult}</a></li></ul></details>
+<details class="menu"><summary>Projects</summary><ul><li><a href="../p/otto.html">Otto walking robot</a></li><li><a href="../p/vault.html">Secret-knock vault</a></li><li><a href="../p/solder.html">Learn to solder</a></li><li><a href="../p/rover.html">Obstacle rover</a></li><li><a href="../p/arm.html">Robot arm (EEZYbotARM Mk2)</a></li><li><a href="../p/sorter.html">M&amp;M color sorter</a></li><li><a href="../p/claw.html">Claw machine</a></li></ul></details><details class="menu"><summary>Help pages</summary><ul><li><a href="../pages/start.html">Start here</a></li><li><a href="../pages/computer-setup.html">Computer setup</a></li><li><a href="../pages/printing.html">Printing</a></li><li><a href="../pages/tools.html">Tools</a></li><li><a href="../pages/safety.html">Safety</a></li><li><a href="../pages/glossary.html">Glossary</a></li><li><a href="../pages/parent.html">For Dad</a></li></ul></details>
 </nav>
 </div>
 </header>
@@ -29,6 +29,7 @@
 <h1>Secret-knock vault</h1>
 <p class="tagline">A printed safe box that opens when you knock your own secret rhythm on it.</p>
 <p class="lead"><strong>Goal:</strong> By the end of this project, the vault opens only when you knock your secret rhythm. A screen shows its status, LEDs flash for each knock, and you can record a new rhythm with the knob.</p>
+<div class="vis-intro"><figure class="visual"><img src="../assets/visuals/vault-01-opening-concept.webp" alt="A generic lime box with a dark illustrative sliding panel slightly open." width="758" height="502" loading="lazy" decoding="async"><figcaption><span class="vis-tag">Concept art</span> The idea: a box that opens only for your secret knock. Your vault&#x27;s door looks different.</figcaption></figure></div>
 <h2>You will learn</h2><ul class="learn"><li>How a piezo disc turns a knock into a number the Nano can read</li><li>How code measures the time between knocks and compares two rhythms</li><li>How a servo pulls and pushes a latch</li><li>How to save a setting in EEPROM so it stays after the power is off</li><li>How to build a circuit on a breadboard and test it before it goes in a box</li></ul>
 <div class="facts-grid"><div class="fact"><b>Time</b>8 sessions, about 100 minutes each</div><div class="fact"><b>Electronics</b><span class="dots" aria-hidden="true">●●●○○</span> 3 of 5</div><div class="fact"><b>Code</b><span class="dots" aria-hidden="true">●●●○○</span> 3 of 5</div></div>
 <div class="btn-row"><button type="button" class="btn btn-secondary print-hide-js" data-print>Print this guide</button></div>
@@ -2962,6 +2963,7 @@
 <div class="step-main">
 <h4 class="step-title"><span class="sr">Step 273: </span>Tap the panel</h4>
 <p class="step-action">Tap the front panel next to the piezo with one finger.</p>
+<figure class="visual"><img src="../assets/visuals/vault-02-knock-concept.webp" alt="A hand taps the face of a generic green-and-black box." width="758" height="502" loading="lazy" decoding="async"><figcaption><span class="vis-tag">Illustration</span> Tap the front panel with one finger.</figcaption></figure>
 <p class="note see"><strong>You should see:</strong> The panel is quiet when you do nothing. Each tap blinks a green LED.</p>
 <p class="step-meta">About 2 minutes</p>
 <p class="tip"><strong>Tip:</strong> If taps do not register, lower KNOCK_THRESHOLD. If the panel registers knocks by itself, raise it.</p>

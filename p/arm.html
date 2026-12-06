@@ -18,7 +18,7 @@
 <a class="brand" href="../index.html"><img src="../assets/brand/masthead.svg" alt="Switchyard home" width="322" height="72"></a>
 <nav aria-label="Main">
 <a class="navlink" href="../index.html">Home</a>
-<details class="menu"><summary>Projects</summary><ul><li><a href="../p/otto.html">Otto walking robot</a></li><li><a href="../p/vault.html">Secret-knock vault</a></li><li><a href="../p/solder.html">Learn to solder</a></li><li><a href="../p/rover.html">Obstacle rover</a></li><li><a href="../p/arm.html">Robot arm (EEZYbotARM Mk2)</a></li><li><a href="../p/sorter.html">M&amp;M color sorter</a></li><li><a href="../p/claw.html">Claw machine</a></li></ul></details><details class="menu"><summary>Help pages</summary><ul><li><a href="../pages/start.html">Start here</a></li><li><a href="../pages/computer-setup.html">Computer setup</a></li><li><a href="../pages/printing.html">Printing</a></li><li><a href="../pages/tools.html">Tools</a></li><li><a href="../pages/safety.html">Safety</a></li><li><a href="../pages/glossary.html">Glossary</a></li><li><a href="../pages/parent.html">For {adult}</a></li></ul></details>
+<details class="menu"><summary>Projects</summary><ul><li><a href="../p/otto.html">Otto walking robot</a></li><li><a href="../p/vault.html">Secret-knock vault</a></li><li><a href="../p/solder.html">Learn to solder</a></li><li><a href="../p/rover.html">Obstacle rover</a></li><li><a href="../p/arm.html">Robot arm (EEZYbotARM Mk2)</a></li><li><a href="../p/sorter.html">M&amp;M color sorter</a></li><li><a href="../p/claw.html">Claw machine</a></li></ul></details><details class="menu"><summary>Help pages</summary><ul><li><a href="../pages/start.html">Start here</a></li><li><a href="../pages/computer-setup.html">Computer setup</a></li><li><a href="../pages/printing.html">Printing</a></li><li><a href="../pages/tools.html">Tools</a></li><li><a href="../pages/safety.html">Safety</a></li><li><a href="../pages/glossary.html">Glossary</a></li><li><a href="../pages/parent.html">For Dad</a></li></ul></details>
 </nav>
 </div>
 </header>
@@ -29,6 +29,7 @@
 <h1>Robot arm (EEZYbotARM Mk2)</h1>
 <p class="tagline">A 3D printed robot arm that turns, lifts, bends and grips, driven by two joysticks.</p>
 <p class="lead"><strong>Goal:</strong> By the end of this project, your robot arm turns, reaches, bends and grips when you move two joysticks, and it stops by itself at safe limits.</p>
+<div class="vis-intro"><figure class="visual"><img src="../assets/visuals/arm-01-pick-and-place.webp" alt="A small arm above a foam cube in one of two taped squares." width="646" height="581" loading="lazy" decoding="async"><figcaption><span class="vis-tag">Illustration</span> The goal: pick up something light and move it to a new spot.</figcaption></figure></div>
 <h2>You will learn</h2><ul class="learn"><li>What a big servo is and why it needs its own 5 V power</li><li>How a PCA9685 servo driver controls many servos from 2 wires</li><li>Why every part of a circuit shares one ground</li><li>How to centre servos before you attach the arm</li><li>How code keeps each joint inside safe limits</li><li>How to record moves and play them back</li></ul>
 <div class="facts-grid"><div class="fact"><b>Time</b>5 sessions, about 110 minutes each</div><div class="fact"><b>Electronics</b><span class="dots" aria-hidden="true">●●●○○</span> 3 of 5</div><div class="fact"><b>Code</b><span class="dots" aria-hidden="true">●●●○○</span> 3 of 5</div></div>
 <div class="btn-row"><button type="button" class="btn btn-secondary print-hide-js" data-print>Print this guide</button></div>
@@ -1101,6 +1102,7 @@
 <div class="step-main">
 <h4 class="step-title"><span class="sr">Step 82: </span>Screw the servo<span class="chip">Bag 3</span></h4>
 <p class="step-action">Screw the servo to the main base with the self-tapping screws from the servo&#x27;s own bag.</p>
+<div class="vis-pair" role="group" aria-label="Compare: ready and stop"><figure class="vis-ready"><img src="../assets/visuals/fit-03-level-screw.webp" alt="A small gray screw head is level on a generic green mounting tab." width="646" height="579" loading="lazy" decoding="async"><figcaption><strong class="vis-label">Ready:</strong> The screw head sits level.</figcaption></figure><figure class="vis-stop"><img src="../assets/visuals/fit-04-tilted-screw.webp" alt="A screw is angled above a simple printed mounting tab." width="646" height="579" loading="lazy" decoding="async"><figcaption><strong class="vis-label">Stop:</strong> The screw head is tilted and one edge is up. Ask Dad.</figcaption></figure><p class="vis-note">Illustrations. Your real parts may look different.</p></div>
 <p class="note see"><strong>You should see:</strong> The servo cannot wiggle in the opening.</p>
 <p class="note warning"><strong>Warning:</strong> Stop tightening when the screw is snug. Too much force cracks the plastic.</p>
 <p class="step-meta">About 5 minutes</p>
@@ -1929,6 +1931,7 @@
 <div class="step-main">
 <h4 class="step-title"><span class="sr">Step 166: </span>Hands off</h4>
 <p class="step-action">Take your hands off both joysticks. Leave them in the middle.</p>
+<div class="vis-pair" role="group" aria-label="Compare: ready and stop"><figure class="vis-ready"><img src="../assets/visuals/arm-02-clear-path.webp" alt="An overhead view shows two taped spots and a foam cube with nothing between the spots." width="646" height="578" loading="lazy" decoding="async"><figcaption><strong class="vis-label">Ready:</strong> Nothing lies in the space the arm moves through.</figcaption></figure><figure class="vis-stop"><img src="../assets/visuals/arm-03-blocked-path.webp" alt="A cable and loose fastener lie between the test marks." width="646" height="578" loading="lazy" decoding="async"><figcaption><strong class="vis-label">Stop:</strong> A loose cable or part is in the arm&#x27;s space. Ask Dad before it moves.</figcaption></figure><p class="vis-note">Illustrations. Your real parts may look different.</p></div>
 <p class="note see"><strong>You should see:</strong> Both sticks sit in the middle by themselves.</p>
 <p class="note warning"><strong>Warning:</strong> The Nano reads the middle of each stick when it starts. Do not touch the sticks now.</p>
 <p class="step-meta">About 1 minute</p>
