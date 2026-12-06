@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Printing parts on the Bambu H2S | Switchyard</title>
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site-header print-hide">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/brand/masthead.svg" alt="Switchyard home" width="322" height="72"></a>
+<nav aria-label="Main">
+<a class="navlink" href="../index.html">Home</a>
+<details class="menu"><summary>Projects</summary><ul><li><a href="../p/otto.html">Otto walking robot</a></li><li><a href="../p/vault.html">Secret-knock vault</a></li><li><a href="../p/solder.html">Learn to solder</a></li><li><a href="../p/rover.html">Obstacle rover</a></li><li><a href="../p/arm.html">Robot arm (EEZYbotARM Mk2)</a></li><li><a href="../p/sorter.html">M&amp;M color sorter</a></li><li><a href="../p/claw.html">Claw machine</a></li></ul></details><details class="menu"><summary>Help pages</summary><ul><li><a href="../pages/start.html">Start here</a></li><li><a href="../pages/computer-setup.html">Computer setup</a></li><li><a href="../pages/printing.html">Printing</a></li><li><a href="../pages/tools.html">Tools</a></li><li><a href="../pages/safety.html">Safety</a></li><li><a href="../pages/glossary.html">Glossary</a></li><li><a href="../pages/parent.html">For {adult}</a></li></ul></details>
+</nav>
+</div>
+</header>
+<main id="main" data-guide="common-printing">
+<div class="wrap">
+<div class="project-head"><h1>Printing parts on the Bambu H2S</h1><p class="lead">Session 1 of most projects is printing the parts yourself. These steps work for every project. Your project guide says which file, which filament and how many grams to expect.</p><div class="progress print-hide"><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="29" aria-valuenow="0"><span class="bar-fill"></span></div><p class="bar-text">0 of 29 steps done</p><p class="storage-warning" role="status" hidden>Your checkmarks cannot be saved in this browser. They still work until you close this page.</p><button type="button" class="btn btn-secondary print-hide" data-reset>Reset my checkmarks</button></div></div><h2>Before you start</h2>
+<p>Time: about 1 hour of work, plus the print time. Stopping point: the parts are bagged and the printer is empty.</p><p>PLA is stiff and prints exact shapes. PETG is tougher and bends before it breaks. PETG prints take longer, and PETG needs the textured PEI plate.</p>
+<ul><li>Bambu wiki, Bambu Studio quick start: <a class="url" href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start" target="_blank" rel="noopener noreferrer">https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start</a></li><li>Bambu wiki, print from Bambu Studio: <a class="url" href="https://wiki.bambulab.com/en/x1/manual/print-from-bambu-studio" target="_blank" rel="noopener noreferrer">https://wiki.bambulab.com/en/x1/manual/print-from-bambu-studio</a></li><li>Bambu wiki, H2S first print: <a class="url" href="https://wiki.bambulab.com/en/h2s/manual/h2s-first-print" target="_blank" rel="noopener noreferrer">https://wiki.bambulab.com/en/h2s/manual/h2s-first-print</a></li><li>Bambu wiki, build plates: <a class="url" href="https://wiki.bambulab.com/en/filament-acc/acc/plates" target="_blank" rel="noopener noreferrer">https://wiki.bambulab.com/en/filament-acc/acc/plates</a></li><li>Bambu wiki, filament guide: <a class="url" href="https://wiki.bambulab.com/en/general/filament-guide-material-table" target="_blank" rel="noopener noreferrer">https://wiki.bambulab.com/en/general/filament-guide-material-table</a></li><li>Video, slicing a 3MF: <a class="url" href="https://www.youtube.com/watch?v=5MQpyOT9Iy0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=5MQpyOT9Iy0</a></li><li>Video, complete beginner slicing guide: <a class="url" href="https://www.youtube.com/watch?v=xUi54VpSeek" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=xUi54VpSeek</a></li></ul>
+<h2>Open, slice and print</h2>
+
+
+<article class="step" id="step-1">
+<div class="step-num" aria-hidden="true">1</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 1: </span>Find the print file</h3>
+<p class="step-action">Open the Finder. Open Downloads, then Eli-Maker-Lab, then print-files, then the folder for your project.</p>
+<p class="note see"><strong>You should see:</strong> You see a file that ends in .3mf or .stl. Dad saved it there before Christmas.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:1"><span class="t-off">Mark step 1 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-2">
+<div class="step-num" aria-hidden="true">2</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 2: </span>Open Bambu Studio</h3>
+<p class="step-action">Open the Bambu Studio app.</p>
+<p class="note see"><strong>You should see:</strong> The Bambu Studio window opens. The top menu has File, Edit and View.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start" target="_blank" rel="noopener noreferrer">Picture: Bambu wiki: Bambu Studio quick start<span class="sr"> (opens in a new tab)</span></a><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=5MQpyOT9Iy0" target="_blank" rel="noopener noreferrer">Video: Bambu Studio Slicing Basics: Import 3MF or STL, Slice, Preview, Export (video by What Make Art)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:2"><span class="t-off">Mark step 2 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-3">
+<div class="step-num" aria-hidden="true">3</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 3: </span>Check the printer</h3>
+<p class="step-action">Look at the Printer box at the top left. Check that it says Bambu Lab H2S.</p>
+<p class="note see"><strong>You should see:</strong> The Printer box shows H2S. If it shows another printer, ask Dad.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:3"><span class="t-off">Mark step 3 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-4">
+<div class="step-num" aria-hidden="true">4</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 4: </span>Open the 3MF file</h3>
+<p class="step-action">Click File, then Open Project, and choose the .3mf file.</p>
+<p class="note see"><strong>You should see:</strong> The model appears on a round plate picture. Colors show the parts.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://wiki.bambulab.com/en/x1/manual/print-from-bambu-studio" target="_blank" rel="noopener noreferrer">Picture: Bambu wiki: Print from Bambu Studio<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> A 3MF file can hold several plates. Each plate is one print job.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:4"><span class="t-off">Mark step 4 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-5">
+<div class="step-num" aria-hidden="true">5</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 5: </span>Count the plates</h3>
+<p class="step-action">Look at the plate tabs along the top of the view. Count them.</p>
+<p class="note see"><strong>You should see:</strong> You see Plate 1, Plate 2 and so on, or only Plate 1. Write down the number.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:5"><span class="t-off">Mark step 5 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-6">
+<div class="step-num" aria-hidden="true">6</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 6: </span>Choose the filament</h3>
+<p class="step-action">In the Filament box at the left, click the colored box and choose the filament the guide says: PLA or PETG.</p>
+<p class="note see"><strong>You should see:</strong> The box shows the filament name, for example Generic PETG or Bambu PLA Basic.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://wiki.bambulab.com/en/general/filament-guide-material-table" target="_blank" rel="noopener noreferrer">Picture: Bambu wiki: Filament guide table<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> Otto, rover and arm use PETG. Vault, sorter and claw use PLA. The claw belts use TPU.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:6"><span class="t-off">Mark step 6 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-7">
+<div class="step-num" aria-hidden="true">7</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 7: </span>Match the spool</h3>
+<p class="step-action">Check that the spool Dad loaded on the printer is the same material as the Filament box.</p>
+<p class="note see"><strong>You should see:</strong> The spool label and the Filament box show the same material.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks the spool material and color on the first print of each project. About 3 minutes.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:7"><span class="t-off">Mark step 7 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-8">
+<div class="step-num" aria-hidden="true">8</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 8: </span>Choose the plate type</h3>
+<p class="step-action">Find the Plate type box at the left. For PETG choose Textured PEI Plate. For PLA choose the plate Dad says is on the printer.</p>
+<p class="note see"><strong>You should see:</strong> The Plate type box shows the plate name that matches the plate in the printer.</p>
+<p class="note warning"><strong>Warning:</strong> PETG can stick hard to a smooth plate, so print PETG on the textured PEI plate.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://wiki.bambulab.com/en/filament-acc/acc/plates" target="_blank" rel="noopener noreferrer">Picture: Bambu wiki: Build plates<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:8"><span class="t-off">Mark step 8 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-9">
+<div class="step-num" aria-hidden="true">9</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 9: </span>Check the layer height</h3>
+<p class="step-action">Find the layer height in the Process box. Compare it with the guide&#x27;s print list.</p>
+<p class="note see"><strong>You should see:</strong> The layer height matches the guide, for example 0.20 mm.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> The vault file is set to 0.12 mm and takes 31 hours. Your vault guide says to change it to 0.20 mm.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:9"><span class="t-off">Mark step 9 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-10">
+<div class="step-num" aria-hidden="true">10</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 10: </span>Click Slice plate</h3>
+<p class="step-action">Click the Slice plate button at the top right.</p>
+<p class="note see"><strong>You should see:</strong> A bar fills. Then the preview shows colored layers of the model.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:10"><span class="t-off">Mark step 10 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-11">
+<div class="step-num" aria-hidden="true">11</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 11: </span>Read the time and grams</h3>
+<p class="step-action">Look at the bottom right of the preview. Find the time and the grams of filament.</p>
+<p class="note see"><strong>You should see:</strong> You see a time such as 3h 40m and a weight such as 100 g.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:11"><span class="t-off">Mark step 11 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-12">
+<div class="step-num" aria-hidden="true">12</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 12: </span>Write them down</h3>
+<p class="step-action">Write down the time and the grams on paper.</p>
+<p class="note see"><strong>You should see:</strong> Your paper has two numbers: the time and the grams.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> PETG often takes 15 to 30 percent longer than PLA. Use the number on the screen.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:12"><span class="t-off">Mark step 12 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-13">
+<div class="step-num" aria-hidden="true">13</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 13: </span>Check the preview</h3>
+<p class="step-action">Drag the slider at the right of the preview from the bottom to the top.</p>
+<p class="note see"><strong>You should see:</strong> The model builds up layer by layer. You see no empty gaps in the middle of the model.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:13"><span class="t-off">Mark step 13 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-14">
+<div class="step-num" aria-hidden="true">14</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 14: </span>Check the plate is clear</h3>
+<p class="step-action">Look into the printer. Check that the build plate is clean and empty.</p>
+<p class="note see"><strong>You should see:</strong> The plate is flat and has nothing on it.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks that the plate is clean, empty and the right type before the first print of each project. About 2 minutes.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:14"><span class="t-off">Mark step 14 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-15">
+<div class="step-num" aria-hidden="true">15</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 15: </span>Click Print plate</h3>
+<p class="step-action">Click the Print plate button at the top right.</p>
+<p class="note see"><strong>You should see:</strong> A window opens with a Send button.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://wiki.bambulab.com/en/h2s/manual/h2s-first-print" target="_blank" rel="noopener noreferrer">Picture: Bambu wiki: H2S first print<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:15"><span class="t-off">Mark step 15 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-16">
+<div class="step-num" aria-hidden="true">16</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 16: </span>Click Send</h3>
+<p class="step-action">Click Send.</p>
+<p class="note see"><strong>You should see:</strong> The printer starts to warm up. Its screen shows heating and then the print name.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad stands next to the printer and watches the print start. About 5 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Keep your hands out of the printer while it works. Hold the door shut.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:16"><span class="t-off">Mark step 16 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-17">
+<div class="step-num" aria-hidden="true">17</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 17: </span>Watch the first layer</h3>
+<p class="step-action">Watch the first layer for 5 minutes.</p>
+<p class="note see"><strong>You should see:</strong> The first layer is flat lines that touch each other. There are no loose loops.</p>
+<p class="note warning"><strong>Warning:</strong> If the plastic makes loops or lifts off the plate, press Stop on the printer screen and call Dad.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:17"><span class="t-off">Mark step 17 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-18">
+<div class="step-num" aria-hidden="true">18</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 18: </span>Write the finish time</h3>
+<p class="step-action">Look at the printer screen. Write down the time left.</p>
+<p class="note see"><strong>You should see:</strong> Your paper shows a time left. The printer prints on its own now.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Long prints can take many hours. Your project guide has a safe stopping point for long prints.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:18"><span class="t-off">Mark step 18 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-19">
+<div class="step-num" aria-hidden="true">19</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 19: </span>Wait for the print to finish</h3>
+<p class="step-action">Wait until the printer says the print is finished.</p>
+<p class="note see"><strong>You should see:</strong> The printer screen shows Finished or Completed. The nozzle moves away from the model.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:19"><span class="t-off">Mark step 19 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-20">
+<div class="step-num" aria-hidden="true">20</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 20: </span>Wait for the plate to cool</h3>
+<p class="step-action">Wait 15 minutes. Do not touch the plate or the nozzle.</p>
+<p class="note see"><strong>You should see:</strong> The bed temperature on the screen is below 40 degrees C, or Dad says it is cool.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad confirms the plate is cool and removes it from the printer. About 3 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> The plate and the nozzle can burn you. Wait until Dad says they are cool.</p>
+<p class="step-meta">About 15 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:20"><span class="t-off">Mark step 20 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-21">
+<div class="step-num" aria-hidden="true">21</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 21: </span>Take the plate out</h3>
+<p class="step-action">Ask Dad to take the plate out of the printer and put it on the table.</p>
+<p class="note see"><strong>You should see:</strong> The plate lies flat on the table with the parts on it.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:21"><span class="t-off">Mark step 21 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-22">
+<div class="step-num" aria-hidden="true">22</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 22: </span>Bend the plate to free the parts</h3>
+<p class="step-action">Hold the plate edges. Bend the plate a little, until parts pop off.</p>
+<p class="note see"><strong>You should see:</strong> The parts come off the plate. If one stays stuck, ask Dad.</p>
+<p class="note warning"><strong>Warning:</strong> Never pry parts with a knife or a screwdriver. Ask Dad if a part stays stuck.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:22"><span class="t-off">Mark step 22 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-23">
+<div class="step-num" aria-hidden="true">23</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 23: </span>Put on safety glasses</h3>
+<p class="step-action">Put on your safety glasses.</p>
+<p class="note see"><strong>You should see:</strong> The glasses cover both eyes.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:23"><span class="t-off">Mark step 23 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-24">
+<div class="step-num" aria-hidden="true">24</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 24: </span>Find the supports</h3>
+<p class="step-action">Look for thin extra pieces or a grid under the part. These are supports.</p>
+<p class="note see"><strong>You should see:</strong> You see thin pieces attached to the part that are not part of the finished shape.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:24"><span class="t-off">Mark step 24 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-25">
+<div class="step-num" aria-hidden="true">25</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 25: </span>Cut the supports</h3>
+<p class="step-action">Take the flush cutters. Cut the support away from you, next to the support&#x27;s base.</p>
+<p class="note see"><strong>You should see:</strong> A support piece falls off. The part is smooth where it was.</p>
+<p class="note warning"><strong>Warning:</strong> Point the cutters away from your face and your fingers. Small pieces fly off.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:25"><span class="t-off">Mark step 25 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-26">
+<div class="step-num" aria-hidden="true">26</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 26: </span>Clean the part</h3>
+<p class="step-action">Check the part for strings of plastic. Cut or pull them off with the cutters.</p>
+<p class="note see"><strong>You should see:</strong> The part has no loose strings.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:26"><span class="t-off">Mark step 26 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-27">
+<div class="step-num" aria-hidden="true">27</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 27: </span>Count the parts</h3>
+<p class="step-action">Count the printed parts. Compare them with the Print list in the project&#x27;s What&#x27;s in the bin section.</p>
+<p class="note see"><strong>You should see:</strong> The number of parts is the same as the Print list.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:27"><span class="t-off">Mark step 27 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-28">
+<div class="step-num" aria-hidden="true">28</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 28: </span>Bag the parts</h3>
+<p class="step-action">Put the parts into the bag the guide names. Close the bag.</p>
+<p class="note see"><strong>You should see:</strong> The bag holds the parts and is closed.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:28"><span class="t-off">Mark step 28 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-29">
+<div class="step-num" aria-hidden="true">29</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 29: </span>Clean up</h3>
+<p class="step-action">Put the cutters and the glasses back in the tool kit. Put the loose pieces in the bin.</p>
+<p class="note see"><strong>You should see:</strong> The table is clear. The tools are in the kit.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-printing:29"><span class="t-off">Mark step 29 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<h2>What a failed print looks like, and what to do</h2>
+<p>Some prints fail. This is normal and nothing is broken. A failed print costs a little plastic.</p>
+<ul><li>Spaghetti: loose loops of plastic where the model should be. Press Stop on the printer screen, then call Dad.</li><li>The model came off the plate and is dragged around by the nozzle. Press Stop and call Dad.</li><li>The first layer does not stick, and lines are loose. Press Stop. Dad cleans the plate and you start the print again.</li><li>The corners of the part curl up. Press Stop. Dad checks the plate type and that the plate is clean.</li><li>Strings and hairs between parts, mostly with PETG. The print can finish. Cut the strings off with the cutters. Tell Dad, because the spool may need drying.</li><li>The printer shows an error message. Write the words down and call Dad.</li><li>After any failure: leave the nozzle and plate to cool. Dad takes the failed plastic off the plate. Never pull plastic off while the nozzle is hot.</li></ul>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><img class="foot-mark" src="../assets/brand/switchyard-icon.svg" alt="" width="40" height="40"><p><span class="sy-id">SWITCHYARD / BUILD / WIRE / CODE</span><br>Made for Eli by Dad.</p></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

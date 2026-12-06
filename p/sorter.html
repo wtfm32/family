@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>M&amp;M color sorter | Switchyard</title>
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site-header print-hide">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/brand/masthead.svg" alt="Switchyard home" width="322" height="72"></a>
+<nav aria-label="Main">
+<a class="navlink" href="../index.html">Home</a>
+<details class="menu"><summary>Projects</summary><ul><li><a href="../p/otto.html">Otto walking robot</a></li><li><a href="../p/vault.html">Secret-knock vault</a></li><li><a href="../p/solder.html">Learn to solder</a></li><li><a href="../p/rover.html">Obstacle rover</a></li><li><a href="../p/arm.html">Robot arm (EEZYbotARM Mk2)</a></li><li><a href="../p/sorter.html">M&amp;M color sorter</a></li><li><a href="../p/claw.html">Claw machine</a></li></ul></details><details class="menu"><summary>Help pages</summary><ul><li><a href="../pages/start.html">Start here</a></li><li><a href="../pages/computer-setup.html">Computer setup</a></li><li><a href="../pages/printing.html">Printing</a></li><li><a href="../pages/tools.html">Tools</a></li><li><a href="../pages/safety.html">Safety</a></li><li><a href="../pages/glossary.html">Glossary</a></li><li><a href="../pages/parent.html">For {adult}</a></li></ul></details>
+</nav>
+</div>
+</header>
+<main id="main" data-guide="sorter">
+<div class="wrap">
+<div class="project-head">
+<div class="proj-eyebrow"><img class="proj-icon" src="../assets/brand/icons/project-10.svg" alt="" width="56" height="56"><p class="sy-id">PROJECT 10 / BUILD + CLASSIFY / BUILD 6 OF 7</p></div>
+<h1>M&amp;M color sorter</h1>
+<p class="tagline">A machine that picks up one M&amp;M at a time, reads its color and drops it into the right cup.</p>
+<p class="lead"><strong>Goal:</strong> By the end of this project, your machine sorts M&amp;Ms into 6 color cups, using color numbers that you measured yourself.</p>
+<h2>You will learn</h2><ul class="learn"><li>How a color sensor turns light into numbers</li><li>How to calibrate a sensor by writing down real readings</li><li>How code compares readings and picks the closest color</li><li>How two servos work together in a sequence</li><li>How to count and log results in the Serial Monitor</li></ul>
+<div class="facts-grid"><div class="fact"><b>Time</b>5 sessions, about 100 minutes each</div><div class="fact"><b>Electronics</b><span class="dots" aria-hidden="true">●●●○○</span> 3 of 5</div><div class="fact"><b>Code</b><span class="dots" aria-hidden="true">●●●○○</span> 3 of 5</div></div>
+<div class="btn-row"><button type="button" class="btn btn-secondary print-hide-js" data-print>Print this guide</button></div>
+<div class="progress print-hide"><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="173" aria-valuenow="0"><span class="bar-fill"></span></div><p class="bar-text">0 of 173 steps done</p><p class="storage-warning" role="status" hidden>Your checkmarks cannot be saved in this browser. They still work until you close this page.</p><button type="button" class="btn btn-secondary print-hide" data-reset>Reset my checkmarks</button></div>
+</div>
+<div class="tablist" role="tablist" aria-label="Guide sections"><button type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true" tabindex="0" data-tab="build">Build</button><button type="button" role="tab" id="tab-wiring" aria-controls="panel-wiring" aria-selected="false" tabindex="-1" data-tab="wiring">Wiring</button><button type="button" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1" data-tab="code">Code</button></div>
+<section class="panel" id="panel-build" role="tabpanel" aria-labelledby="tab-build" data-panel="build"><h2 class="panel-title">Build</h2>
+<h3>What's in the bin</h3>
+<div class="table-wrap"><table><caption>Print list</caption><thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">Material</th><th scope="col">Grams</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>base-for-skittles</td><td>1</td><td>PLA</td><td>26</td><td>File: base-for-skittles.stl. File size 210 x 105 x 30 mm. Grams are an estimate.</td></tr><tr><td>main_disc</td><td>1</td><td>PLA</td><td>16</td><td>File: main_disc.stl. 195 x 150 x 2 mm flat part. Estimate.</td></tr><tr><td>ramp_adapt</td><td>1</td><td>PLA</td><td>1</td><td>File: ramp_adapt.stl. Small part. Estimate.</td></tr><tr><td>feeder_clamp</td><td>1</td><td>PLA</td><td>2</td><td>File: feeder_clamp.stl. Estimate.</td></tr><tr><td>ramp_main</td><td>1</td><td>PLA</td><td>11</td><td>File: ramp_main.stl. Estimate.</td></tr><tr><td>feeder_main</td><td>1</td><td>PLA</td><td>10</td><td>File: feeder_main.stl. Tube 21 x 21 x 100 mm. Test plate. Estimate.</td></tr><tr><td>turning_disc_servo</td><td>1</td><td>PLA</td><td>14</td><td>File: turning_disc_servo.stl. Test plate. Estimate.</td></tr><tr><td>support_main_servo</td><td>1</td><td>PLA</td><td>7</td><td>File: support_main_servo.stl. Holds the FEED servo. Test plate. Estimate.</td></tr><tr><td>support_servo</td><td>1</td><td>PLA</td><td>3</td><td>File: support_servo.stl. Holds the CHUTE servo. Test plate. Estimate.</td></tr><tr><td>support_feeder</td><td>1</td><td>PLA</td><td>10</td><td>File: support_feeder.stl. Estimate.</td></tr><tr><td>support_mainsensor</td><td>1</td><td>PLA</td><td>6</td><td>File: support_mainsensor.stl. Estimate.</td></tr><tr><td>support_main</td><td>1</td><td>PLA</td><td>6</td><td>File: support_main.stl. Estimate.</td></tr><tr><td>support_sensor</td><td>1</td><td>PLA</td><td>5</td><td>File: support_sensor.stl. Estimate.</td></tr></tbody><tfoot><tr><th scope="row" colspan="3">About total (qty x grams)</th><td>117</td><td></td></tr></tfoot></table></div>
+<h3>Your bags</h3><div class="bags">
+<div class="bag"><span class="bag-num"><small>Bag</small>1</span><h4>Measuring and test M&amp;Ms</h4><ul><li>12 &times; Plain M&amp;Ms, clean, 2 of each color (red, orange, yellow, green, blue, brown) (Dad supplies. These stay for eating until they touch a printed part.)</li><li>1 &times; Ruler with millimeter marks (Dad supplies)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>2</span><h4>Servos</h4><ul><li>1 &times; FEED servo (large servo, MG996R size). See Verify (Marked FEED. Already tested. Comes with horns and screws)</li><li>1 &times; CHUTE servo (SG90) (Marked CHUTE. Already tested. Comes with horns and screws)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>3</span><h4>Sorting candy and bowls</h4><ul><li>1 &times; Bowl labeled NOT FOR EATING (Dad supplies)</li><li>1 &times; Bowl labeled FOR EATING (Dad supplies)</li><li>2 &times; Labels and a marker (Dad supplies)</li><li>1 &times; Bag of plain M&amp;Ms (Dad supplies. Buy 2 bags so there is enough for testing.)</li><li>6 &times; Small cups for the 6 colors (if base-for-skittles has fewer than 6 spaces) (Dad supplies. See Verify)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>4</span><h4>Printed parts (Eli fills this bag in session 2)</h4><ul><li>13 &times; All 13 printed parts, each with a tape name (See the print list)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>5</span><h4>Brain</h4><ul><li>1 &times; ELEGOO Nano (Already tested)</li><li>1 &times; USB-A to USB-C cable (From the Nano 3-pack)</li><li>1 &times; Breadboard (From the ELEGOO starter kit)</li><li>16 &times; Jumper wires, male to male, including brown, red, orange and black (From the ELEGOO jumper set)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>6</span><h4>Color sensor</h4><ul><li>1 &times; TCS3200 color sensor board (GY-31 style) (Not covered by the board test. Dad tests it before Christmas)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>7</span><h4>Power</h4><ul><li>1 &times; 5 V 6 A power supply (Shared with the arm and the claw. One project at a time)</li><li>1 &times; DC barrel to screw-terminal adapter (Terminals marked + and -)</li></ul></div>
+</div>
+<h3>Tools you need</h3><ul><li>Small Phillips screwdriver (#0 and #1)</li><li>Small flat screwdriver for the adapter terminals</li><li>Bambu Studio on the computer</li><li>Arduino IDE 2 on the computer</li><li>Masking tape and a marker</li><li>Paper and a pen for the Sorter notes page</li><li>Flush cutters for threads on printed parts (optional)</li><li>Hot glue gun (Dad only)</li></ul>
+<section class="session" id="session-1" aria-labelledby="session-1-h">
+<div class="session-head"><h3 id="session-1-h">Session 1: Measure the M&amp;Ms</h3>
+<p class="meta">About 30 minutes, 16 steps</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=g3i51hdfLaw" target="_blank" rel="noopener noreferrer">Video: HowToMechatronics: Arduino Color Sorter Project<span class="sr"> (opens in a new tab)</span></a></div>
+</div>
+<article class="step" id="step-1">
+<div class="step-num" aria-hidden="true">1</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 1: </span>Find bag 1<span class="chip">Bag 1</span></h4>
+<p class="step-action">Open bag 1. Take out the ruler and the 12 M&amp;Ms.</p>
+<p class="note see"><strong>You should see:</strong> A ruler with millimeter marks. 12 M&amp;Ms: 2 red, 2 orange, 2 yellow, 2 green, 2 blue, 2 brown.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:1"><span class="t-off">Mark step 1 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-2">
+<div class="step-num" aria-hidden="true">2</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 2: </span>Find your notes page</h4>
+<p class="step-action">Take out a sheet of paper and a pen.</p>
+<p class="note see"><strong>You should see:</strong> A sheet of paper and a pen on the table.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:2"><span class="t-off">Mark step 2 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-3">
+<div class="step-num" aria-hidden="true">3</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 3: </span>Title the notes page</h4>
+<p class="step-action">Write Sorter notes at the top of the sheet.</p>
+<p class="note see"><strong>You should see:</strong> The sheet says Sorter notes at the top.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Keep this page for the whole project. You will write many numbers on it.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:3"><span class="t-off">Mark step 3 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-4">
+<div class="step-num" aria-hidden="true">4</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 4: </span>Place one M&amp;M<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place 1 red M&amp;M flat on the table.</p>
+<p class="note see"><strong>You should see:</strong> One red M&amp;M lies flat on the table with the letter m facing up.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:4"><span class="t-off">Mark step 4 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-5">
+<div class="step-num" aria-hidden="true">5</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 5: </span>Place the ruler<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place the ruler on the table with its 0 mark touching the left side of the M&amp;M.</p>
+<p class="note see"><strong>You should see:</strong> The left edge of the M&amp;M touches the 0 mark. The ruler lies flat next to it.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:5"><span class="t-off">Mark step 5 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-6">
+<div class="step-num" aria-hidden="true">6</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 6: </span>Check the width<span class="chip">Bag 1</span></h4>
+<p class="step-action">Check which millimeter mark is under the right side of the M&amp;M.</p>
+<p class="note see"><strong>You should see:</strong> You can read a number of millimeters. Plain M&amp;Ms are all close to the same width.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:6"><span class="t-off">Mark step 6 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-7">
+<div class="step-num" aria-hidden="true">7</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 7: </span>Write down the width</h4>
+<p class="step-action">Write down: M&amp;M width = the number you read, in mm.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page says M&amp;M width and a number.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:7"><span class="t-off">Mark step 7 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-8">
+<div class="step-num" aria-hidden="true">8</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 8: </span>Measure a blue M&amp;M<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place 1 blue M&amp;M against the 0 mark. Check the mark under its right side.</p>
+<p class="note see"><strong>You should see:</strong> The blue number is the same as the red number, or 1 mm different.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> Brown and orange M&amp;Ms can differ by 1 mm from the others. That is normal.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:8"><span class="t-off">Mark step 8 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-9">
+<div class="step-num" aria-hidden="true">9</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 9: </span>Write down the biggest width</h4>
+<p class="step-action">Write down: biggest M&amp;M width = the bigger of your two numbers.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has a line called biggest M&amp;M width.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:9"><span class="t-off">Mark step 9 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-10">
+<div class="step-num" aria-hidden="true">10</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 10: </span>Place a stack<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place 5 M&amp;Ms in a stack on the table, flat, one on top of the other.</p>
+<p class="note see"><strong>You should see:</strong> A stack of 5 M&amp;Ms about as tall as a few coins. It may lean. Hold it with one finger.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:10"><span class="t-off">Mark step 10 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-11">
+<div class="step-num" aria-hidden="true">11</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 11: </span>Check the stack height<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place the ruler on its edge next to the stack. Check the mark at the top of the stack.</p>
+<p class="note see"><strong>You should see:</strong> You can read the height of the stack in millimeters.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:11"><span class="t-off">Mark step 11 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-12">
+<div class="step-num" aria-hidden="true">12</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 12: </span>Write down the thickness</h4>
+<p class="step-action">Write down: M&amp;M thickness = stack height divided by 5.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has a line called M&amp;M thickness with a small number.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> Example: a stack of 35 mm divided by 5 is 7 mm.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:12"><span class="t-off">Mark step 12 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-13">
+<div class="step-num" aria-hidden="true">13</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 13: </span>Measure the feeder tube</h4>
+<p class="step-action">Ask Dad to open feeder_main.stl in Bambu Studio and measure the inside width of the tube.</p>
+<p class="note see"><strong>You should see:</strong> Dad tells you the inside width of the tube in millimeters. The file shows about 15 mm.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad opens print-files/sorter/feeder_main.stl in Bambu Studio, uses the Measure tool across the hole in the tube, and tells Eli the number. About 10 minutes.</p>
+<p class="step-meta">About 10 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:13"><span class="t-off">Mark step 13 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-14">
+<div class="step-num" aria-hidden="true">14</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 14: </span>Write down the tube width</h4>
+<p class="step-action">Write down: tube width = the number Dad told you.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has a line called tube width.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:14"><span class="t-off">Mark step 14 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-15">
+<div class="step-num" aria-hidden="true">15</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 15: </span>Compare the sizes</h4>
+<p class="step-action">Check: biggest M&amp;M width plus 1 is smaller than or equal to tube width.</p>
+<p class="note see"><strong>You should see:</strong> Yes means the M&amp;Ms fit the tube. No means stop and tell Dad.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> If the answer is No, Dad can scale the feeder parts up by 5 percent in Bambu Studio before printing.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:15"><span class="t-off">Mark step 15 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-16">
+<div class="step-num" aria-hidden="true">16</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 16: </span>Put the M&amp;Ms away<span class="chip">Bag 1</span></h4>
+<p class="step-action">Put the 12 M&amp;Ms and the ruler back in bag 1. Close the bag.</p>
+<p class="note see"><strong>You should see:</strong> Bag 1 is closed with 12 M&amp;Ms and the ruler inside.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:16"><span class="t-off">Mark step 16 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<div class="stop" role="note"><span class="stop-label">Safe to stop</span>nothing is built or plugged in. Your notes page has 3 numbers and the answer to the size check.</div>
+</section>
+<section class="session" id="session-2" aria-labelledby="session-2-h">
+<div class="session-head"><h3 id="session-2-h">Session 2: Print the parts</h3>
+<p class="meta">About 120 minutes, 39 steps</p>
+</div>
+<article class="step" id="step-17">
+<div class="step-num" aria-hidden="true">17</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 17: </span>Open Bambu Studio</h4>
+<p class="step-action">Open Bambu Studio on your computer.</p>
+<p class="note see"><strong>You should see:</strong> The Bambu Studio window opens with an empty plate.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:17"><span class="t-off">Mark step 17 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-18">
+<div class="step-num" aria-hidden="true">18</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 18: </span>Open the file window</h4>
+<p class="step-action">Click File, then Import, then Import 3MF/STL/STEP/SVG/OBJ/AMF.</p>
+<p class="note see"><strong>You should see:</strong> A window opens where you can choose files.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:18"><span class="t-off">Mark step 18 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-19">
+<div class="step-num" aria-hidden="true">19</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 19: </span>Choose the test plate files</h4>
+<p class="step-action">Open the folder print-files/sorter. Select these 4 files: support_main_servo, support_servo, feeder_main, turning_disc_servo. Click Open.</p>
+<p class="note see"><strong>You should see:</strong> The 4 parts appear on the plate in Bambu Studio.</p>
+<p class="step-meta">About 4 minutes</p>
+<p class="tip"><strong>Tip:</strong> If Studio asks to load the files as one object with multiple parts, click No.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:19"><span class="t-off">Mark step 19 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-20">
+<div class="step-num" aria-hidden="true">20</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 20: </span>Check the printer name</h4>
+<p class="step-action">Check that the printer name at the top left says Bambu Lab H2S.</p>
+<p class="note see"><strong>You should see:</strong> The printer name says Bambu Lab H2S.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:20"><span class="t-off">Mark step 20 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-21">
+<div class="step-num" aria-hidden="true">21</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 21: </span>Choose the filament</h4>
+<p class="step-action">Click the filament box. Choose Bambu PLA Basic or the PLA that is in the AMS.</p>
+<p class="note see"><strong>You should see:</strong> The filament box says PLA.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:21"><span class="t-off">Mark step 21 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-22">
+<div class="step-num" aria-hidden="true">22</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 22: </span>Choose the print settings</h4>
+<p class="step-action">Click the process box. Choose 0.20mm Standard.</p>
+<p class="note see"><strong>You should see:</strong> The process box says 0.20mm Standard.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:22"><span class="t-off">Mark step 22 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-23">
+<div class="step-num" aria-hidden="true">23</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 23: </span>Arrange the parts</h4>
+<p class="step-action">Click Arrange (or press the A key).</p>
+<p class="note see"><strong>You should see:</strong> The 4 parts sit apart on the plate. None overlap.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:23"><span class="t-off">Mark step 23 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-24">
+<div class="step-num" aria-hidden="true">24</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 24: </span>Slice the plate</h4>
+<p class="step-action">Click Slice plate.</p>
+<p class="note see"><strong>You should see:</strong> A preview opens. It shows the print time and the grams of filament.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:24"><span class="t-off">Mark step 24 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-25">
+<div class="step-num" aria-hidden="true">25</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 25: </span>Write down time and grams</h4>
+<p class="step-action">Write down: test plate time = the time shown. Write down the grams.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has the test plate time and grams.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:25"><span class="t-off">Mark step 25 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-26">
+<div class="step-num" aria-hidden="true">26</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 26: </span>Check the slice</h4>
+<p class="step-action">Ask Dad to look at the preview and say if any part needs supports.</p>
+<p class="note see"><strong>You should see:</strong> Dad says supports are on or off and the plate is ready.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks the first print of this project: part orientation, supports, filament and the clean plate. About 5 minutes.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:26"><span class="t-off">Mark step 26 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-27">
+<div class="step-num" aria-hidden="true">27</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 27: </span>Start the print</h4>
+<p class="step-action">Click Print plate. Choose the AMS slot with PLA. Click Send.</p>
+<p class="note see"><strong>You should see:</strong> The printer starts to heat up. Studio shows the print progress.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad stays at the printer for the first layer. About 5 minutes.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:27"><span class="t-off">Mark step 27 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-28">
+<div class="step-num" aria-hidden="true">28</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 28: </span>Watch the first layer</h4>
+<p class="step-action">Watch the first layer. Check that the lines lie flat on the plate.</p>
+<p class="note see"><strong>You should see:</strong> Thin lines of plastic stick flat to the plate. The first layer has no gaps.</p>
+<p class="note warning"><strong>Warning:</strong> If a line lifts or curls, press Stop in Studio and tell Dad.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:28"><span class="t-off">Mark step 28 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-29">
+<div class="step-num" aria-hidden="true">29</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 29: </span>Leave the printer working</h4>
+<p class="step-action">Leave the printer. Come back when Studio says the print is finished.</p>
+<p class="note see"><strong>You should see:</strong> Studio shows 100 percent and Print finished.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Safe to stop here. The printer works alone. You can do something else.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:29"><span class="t-off">Mark step 29 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-30">
+<div class="step-num" aria-hidden="true">30</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 30: </span>Let the plate cool</h4>
+<p class="step-action">Ask Dad to take the plate out of the printer once it is cool.</p>
+<p class="note see"><strong>You should see:</strong> Dad brings you the cool plate with 4 parts on it.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad removes the plate when it is cool. The plate and nozzle can be hot. About 5 minutes.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:30"><span class="t-off">Mark step 30 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-31">
+<div class="step-num" aria-hidden="true">31</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 31: </span>Take off the parts</h4>
+<p class="step-action">Bend the plate a little. Take the 4 parts off the plate.</p>
+<p class="note see"><strong>You should see:</strong> The 4 parts come off the plate. Each part is whole.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:31"><span class="t-off">Mark step 31 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-32">
+<div class="step-num" aria-hidden="true">32</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 32: </span>Remove loose plastic</h4>
+<p class="step-action">Take off any thin plastic threads or skirt pieces with your fingers.</p>
+<p class="note see"><strong>You should see:</strong> The surfaces of the 4 parts feel smooth.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:32"><span class="t-off">Mark step 32 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-33">
+<div class="step-num" aria-hidden="true">33</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 33: </span>Name the parts</h4>
+<p class="step-action">Place a strip of masking tape on each part. Write the file name on each strip.</p>
+<p class="note see"><strong>You should see:</strong> 4 parts, each with a tape strip: support_main_servo, support_servo, feeder_main, turning_disc_servo.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:33"><span class="t-off">Mark step 33 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-34">
+<div class="step-num" aria-hidden="true">34</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 34: </span>Find bag 2<span class="chip">Bag 2</span></h4>
+<p class="step-action">Open bag 2. Take out the servo marked FEED and the servo marked CHUTE.</p>
+<p class="note see"><strong>You should see:</strong> 2 servos. One is marked FEED and one is marked CHUTE. Each has a 3-wire plug.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:34"><span class="t-off">Mark step 34 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-35">
+<div class="step-num" aria-hidden="true">35</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 35: </span>Test the FEED servo fit<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push the FEED servo into the pocket in support_main_servo.</p>
+<p class="note see"><strong>You should see:</strong> The servo sits in the pocket. Its two ears rest on top of the support. It does not wobble.</p>
+<p class="note warning"><strong>Warning:</strong> If the servo does not fit, do not force it. Tell Dad.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:35"><span class="t-off">Mark step 35 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-36">
+<div class="step-num" aria-hidden="true">36</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 36: </span>Test the CHUTE servo fit<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push the CHUTE servo into the pocket in support_servo.</p>
+<p class="note see"><strong>You should see:</strong> The servo sits in the pocket. Its two ears rest on top of the support. It does not wobble.</p>
+<p class="note warning"><strong>Warning:</strong> If the servo does not fit, do not force it. Tell Dad.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:36"><span class="t-off">Mark step 36 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-37">
+<div class="step-num" aria-hidden="true">37</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 37: </span>Take the servos out<span class="chip">Bag 2</span></h4>
+<p class="step-action">Take both servos out of the supports. Put them back in bag 2.</p>
+<p class="note see"><strong>You should see:</strong> Both servos are in bag 2. The supports are empty.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:37"><span class="t-off">Mark step 37 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-38">
+<div class="step-num" aria-hidden="true">38</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 38: </span>Find bag 3<span class="chip">Bag 3</span></h4>
+<p class="step-action">Open bag 3. Take out the 2 bowls, the 2 labels and the bag of M&amp;Ms.</p>
+<p class="note see"><strong>You should see:</strong> 2 bowls, 2 labels and a bag of plain M&amp;Ms.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:38"><span class="t-off">Mark step 38 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-39">
+<div class="step-num" aria-hidden="true">39</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 39: </span>Label bowl 1<span class="chip">Bag 3</span></h4>
+<p class="step-action">Write NOT FOR EATING on a label. Place the label on bowl 1.</p>
+<p class="note see"><strong>You should see:</strong> Bowl 1 has a label that says NOT FOR EATING.</p>
+<p class="note warning"><strong>Warning:</strong> Candy that touches printed parts is never for eating. Put it only in the NOT FOR EATING bowl.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:39"><span class="t-off">Mark step 39 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-40">
+<div class="step-num" aria-hidden="true">40</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 40: </span>Label bowl 2<span class="chip">Bag 3</span></h4>
+<p class="step-action">Write FOR EATING on a label. Place the label on bowl 2.</p>
+<p class="note see"><strong>You should see:</strong> Bowl 2 has a label that says FOR EATING.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:40"><span class="t-off">Mark step 40 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-41">
+<div class="step-num" aria-hidden="true">41</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 41: </span>Fill the eating bowl<span class="chip">Bag 3</span></h4>
+<p class="step-action">Pour half of the M&amp;Ms into the FOR EATING bowl.</p>
+<p class="note see"><strong>You should see:</strong> The FOR EATING bowl holds M&amp;Ms. This is the only bowl you eat from.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:41"><span class="t-off">Mark step 41 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-42">
+<div class="step-num" aria-hidden="true">42</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 42: </span>Fill the other bowl<span class="chip">Bag 3</span></h4>
+<p class="step-action">Pour the rest of the M&amp;Ms into the NOT FOR EATING bowl.</p>
+<p class="note see"><strong>You should see:</strong> The NOT FOR EATING bowl holds M&amp;Ms. They are only for the machine.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:42"><span class="t-off">Mark step 42 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-43">
+<div class="step-num" aria-hidden="true">43</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 43: </span>Test the feeder tube<span class="chip">Bag 3</span></h4>
+<p class="step-action">Hold feeder_main upright over the NOT FOR EATING bowl. Place 1 M&amp;M in the top of the tube.</p>
+<p class="note see"><strong>You should see:</strong> The M&amp;M slides down the tube and falls out of the bottom into the bowl.</p>
+<p class="note warning"><strong>Warning:</strong> If the M&amp;M gets stuck, do not poke it with anything sharp. Tell Dad.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:43"><span class="t-off">Mark step 43 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-44">
+<div class="step-num" aria-hidden="true">44</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 44: </span>Test the feeder tube again<span class="chip">Bag 3</span></h4>
+<p class="step-action">Place 5 M&amp;Ms in the top of the tube, one after another.</p>
+<p class="note see"><strong>You should see:</strong> Each M&amp;M slides out of the bottom. None get stuck.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:44"><span class="t-off">Mark step 44 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-45">
+<div class="step-num" aria-hidden="true">45</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 45: </span>Check the fit tests</h4>
+<p class="step-action">Check: servo 1 fits, servo 2 fits, M&amp;Ms slide through the tube. Tick this step when all 3 are yes.</p>
+<p class="note see"><strong>You should see:</strong> All 3 fit tests are yes. If any is no, stop and tell Dad.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:45"><span class="t-off">Mark step 45 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-46">
+<div class="step-num" aria-hidden="true">46</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 46: </span>Choose the rest of the files</h4>
+<p class="step-action">Click File, then Import. Select these 9 files in print-files/sorter: base-for-skittles, main_disc, ramp_adapt, feeder_clamp, ramp_main, support_feeder, support_mainsensor, support_main, support_sensor.</p>
+<p class="note see"><strong>You should see:</strong> The 9 parts appear in Studio.</p>
+<p class="note warning"><strong>Warning:</strong> Do not choose Supports_all.stl. It holds the same support parts again.</p>
+<p class="step-meta">About 4 minutes</p>
+<p class="tip"><strong>Tip:</strong> Delete the 4 test-plate parts from the plate first if they are still there.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:46"><span class="t-off">Mark step 46 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-47">
+<div class="step-num" aria-hidden="true">47</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 47: </span>Arrange the rest</h4>
+<p class="step-action">Click Arrange. Check that every part sits on the plate.</p>
+<p class="note see"><strong>You should see:</strong> All 9 parts sit on the plate or on a second plate. None overlap.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad moves any part that sits outside the plate onto a second plate. About 5 minutes.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:47"><span class="t-off">Mark step 47 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-48">
+<div class="step-num" aria-hidden="true">48</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 48: </span>Slice the rest</h4>
+<p class="step-action">Click Slice all plates. Write down the time and grams for each plate.</p>
+<p class="note see"><strong>You should see:</strong> The preview shows the time and grams. Your notes page has each plate time.</p>
+<p class="step-meta">About 4 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:48"><span class="t-off">Mark step 48 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-49">
+<div class="step-num" aria-hidden="true">49</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 49: </span>Check the second slice</h4>
+<p class="step-action">Ask Dad to look at the preview of each plate.</p>
+<p class="note see"><strong>You should see:</strong> Dad says the plates are ready.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks supports, orientation and the clean plate for each plate. About 5 minutes.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:49"><span class="t-off">Mark step 49 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-50">
+<div class="step-num" aria-hidden="true">50</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 50: </span>Start the second print</h4>
+<p class="step-action">Click Print all. Choose the AMS slot with PLA. Click Send.</p>
+<p class="note see"><strong>You should see:</strong> The printer starts. Studio shows the print progress.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:50"><span class="t-off">Mark step 50 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-51">
+<div class="step-num" aria-hidden="true">51</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 51: </span>Leave the printer working again</h4>
+<p class="step-action">Leave the printer. Come back when Studio says the print is finished.</p>
+<p class="note see"><strong>You should see:</strong> Studio shows 100 percent and Print finished.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Safe to stop here. A long print can take more than 6 hours. Do this over several days if you like.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:51"><span class="t-off">Mark step 51 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-52">
+<div class="step-num" aria-hidden="true">52</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 52: </span>Take off the rest of the parts</h4>
+<p class="step-action">Ask Dad for the cool plate. Take the 9 parts off the plate.</p>
+<p class="note see"><strong>You should see:</strong> 9 more parts, each whole.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad removes each plate when it is cool. The plate and nozzle can be hot. About 5 minutes per plate.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:52"><span class="t-off">Mark step 52 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-53">
+<div class="step-num" aria-hidden="true">53</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 53: </span>Name the rest of the parts</h4>
+<p class="step-action">Place a strip of masking tape on each part. Write the file name on each strip.</p>
+<p class="note see"><strong>You should see:</strong> 9 parts, each with a tape strip with its file name.</p>
+<p class="step-meta">About 8 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:53"><span class="t-off">Mark step 53 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-54">
+<div class="step-num" aria-hidden="true">54</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 54: </span>Count the parts</h4>
+<p class="step-action">Place all 13 parts on the table. Check the list in the Parts section of this guide.</p>
+<p class="note see"><strong>You should see:</strong> You count 13 parts. Every file name on the list has one part.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:54"><span class="t-off">Mark step 54 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-55">
+<div class="step-num" aria-hidden="true">55</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 55: </span>Put the parts in bag 4<span class="chip">Bag 4</span></h4>
+<p class="step-action">Put all 13 parts in bag 4. Close the bag.</p>
+<p class="note see"><strong>You should see:</strong> Bag 4 is closed with 13 parts inside.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:55"><span class="t-off">Mark step 55 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<div class="stop" role="note"><span class="stop-label">Safe to stop</span>all 13 parts are in bag 4 with names on tape. The printer is empty. Nothing is plugged in.</div>
+</section>
+<section class="session" id="session-3" aria-labelledby="session-3-h">
+<div class="session-head"><h3 id="session-3-h">Session 3: Wire and test the electronics</h3>
+<p class="meta">About 100 minutes, 53 steps</p>
+</div>
+<article class="step" id="step-56">
+<div class="step-num" aria-hidden="true">56</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 56: </span>Open the electronics bags<span class="chip">Bag 5</span></h4>
+<p class="step-action">Open bag 5. Take out the Nano, the breadboard, the USB cable and the jumper wires.</p>
+<p class="note see"><strong>You should see:</strong> A Nano, a white breadboard, a USB-A to USB-C cable and a bundle of jumper wires.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:56"><span class="t-off">Mark step 56 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-57">
+<div class="step-num" aria-hidden="true">57</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 57: </span>Find the Nano pin names<span class="chip">Bag 5</span></h4>
+<p class="step-action">Check the Nano. Find the pin names D2, D3, D4, D5, D6, D9, D11, 5V and GND.</p>
+<p class="note see"><strong>You should see:</strong> You can read each pin name printed on the board.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> Each pin name is printed near its pin. GND appears more than once.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:57"><span class="t-off">Mark step 57 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-58">
+<div class="step-num" aria-hidden="true">58</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 58: </span>Place the Nano on the breadboard<span class="chip">Bag 5</span></h4>
+<p class="step-action">Push the Nano into the breadboard so it sits across the middle gap. Keep the USB plug past the edge.</p>
+<p class="note see"><strong>You should see:</strong> The Nano sits across the middle gap. Both rows of pins are in the board.</p>
+<p class="note warning"><strong>Warning:</strong> Push on the long edges of the Nano. Do not press on the chip in the middle.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:58"><span class="t-off">Mark step 58 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-59">
+<div class="step-num" aria-hidden="true">59</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 59: </span>Find the red rail<span class="chip">Bag 5</span></h4>
+<p class="step-action">Check the breadboard. Find the long row of holes marked with a red line and +.</p>
+<p class="note see"><strong>You should see:</strong> You find the + row along the edge.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Some rails have a gap in the middle. Use holes on the same side of the gap for every rail wire.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:59"><span class="t-off">Mark step 59 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-60">
+<div class="step-num" aria-hidden="true">60</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 60: </span>Find the blue rail<span class="chip">Bag 5</span></h4>
+<p class="step-action">Check the breadboard. Find the long row of holes marked with a blue line and -.</p>
+<p class="note see"><strong>You should see:</strong> You find the - row along the edge.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:60"><span class="t-off">Mark step 60 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-61">
+<div class="step-num" aria-hidden="true">61</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 61: </span>Find bag 6<span class="chip">Bag 6</span></h4>
+<p class="step-action">Open bag 6. Take out the color sensor board.</p>
+<p class="note see"><strong>You should see:</strong> A small blue board with a round lens, 4 white lights and pin names printed on it.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://howtomechatronics.com/tutorials/arduino/arduino-color-sensing-tutorial-tcs230-tcs3200-color-sensor/" target="_blank" rel="noopener noreferrer">Picture: HowToMechatronics TCS3200 sensor guide<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:61"><span class="t-off">Mark step 61 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-62">
+<div class="step-num" aria-hidden="true">62</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 62: </span>Find the sensor pin names<span class="chip">Bag 6</span></h4>
+<p class="step-action">Check the sensor board. Find the pin names VCC, GND, S0, S1, S2, S3 and OUT.</p>
+<p class="note see"><strong>You should see:</strong> You can read each pin name next to its pin.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://howtomechatronics.com/tutorials/arduino/arduino-color-sensing-tutorial-tcs230-tcs3200-color-sensor/" target="_blank" rel="noopener noreferrer">Picture: HowToMechatronics TCS3200 sensor guide<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> The LED pin stays empty. You do not connect it.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:62"><span class="t-off">Mark step 62 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-63">
+<div class="step-num" aria-hidden="true">63</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 63: </span>Connect sensor VCC<span class="chip">Bag 5</span></h4>
+<p class="step-action">Connect a jumper wire from sensor pin VCC to Nano pin 5V.</p>
+<p class="note see"><strong>You should see:</strong> One end is on VCC and the other end is in the same row as the Nano 5V pin.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D wiring diagram (Printables page, file Electrical diagram.pdf)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:63"><span class="t-off">Mark step 63 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-64">
+<div class="step-num" aria-hidden="true">64</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 64: </span>Connect sensor GND<span class="chip">Bag 5</span></h4>
+<p class="step-action">Connect a jumper wire from sensor pin GND to Nano pin GND.</p>
+<p class="note see"><strong>You should see:</strong> One end is on GND and the other end is in the same row as a Nano GND pin.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D wiring diagram (Printables page, file Electrical diagram.pdf)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:64"><span class="t-off">Mark step 64 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-65">
+<div class="step-num" aria-hidden="true">65</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 65: </span>Connect sensor S0<span class="chip">Bag 5</span></h4>
+<p class="step-action">Connect a jumper wire from sensor pin S0 to Nano pin D2.</p>
+<p class="note see"><strong>You should see:</strong> One end is on S0 and the other end is in the same row as Nano D2.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D wiring diagram (Printables page, file Electrical diagram.pdf)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:65"><span class="t-off">Mark step 65 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-66">
+<div class="step-num" aria-hidden="true">66</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 66: </span>Connect sensor S1<span class="chip">Bag 5</span></h4>
+<p class="step-action">Connect a jumper wire from sensor pin S1 to Nano pin D3.</p>
+<p class="note see"><strong>You should see:</strong> One end is on S1 and the other end is in the same row as Nano D3.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D wiring diagram (Printables page, file Electrical diagram.pdf)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:66"><span class="t-off">Mark step 66 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-67">
+<div class="step-num" aria-hidden="true">67</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 67: </span>Connect sensor S2<span class="chip">Bag 5</span></h4>
+<p class="step-action">Connect a jumper wire from sensor pin S2 to Nano pin D4.</p>
+<p class="note see"><strong>You should see:</strong> One end is on S2 and the other end is in the same row as Nano D4.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D wiring diagram (Printables page, file Electrical diagram.pdf)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:67"><span class="t-off">Mark step 67 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-68">
+<div class="step-num" aria-hidden="true">68</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 68: </span>Connect sensor S3<span class="chip">Bag 5</span></h4>
+<p class="step-action">Connect a jumper wire from sensor pin S3 to Nano pin D5.</p>
+<p class="note see"><strong>You should see:</strong> One end is on S3 and the other end is in the same row as Nano D5.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D wiring diagram (Printables page, file Electrical diagram.pdf)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:68"><span class="t-off">Mark step 68 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-69">
+<div class="step-num" aria-hidden="true">69</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 69: </span>Connect sensor OUT<span class="chip">Bag 5</span></h4>
+<p class="step-action">Connect a jumper wire from sensor pin OUT to Nano pin D6.</p>
+<p class="note see"><strong>You should see:</strong> One end is on OUT and the other end is in the same row as Nano D6.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D wiring diagram (Printables page, file Electrical diagram.pdf)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:69"><span class="t-off">Mark step 69 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-70">
+<div class="step-num" aria-hidden="true">70</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 70: </span>Connect Nano GND to the rail<span class="chip">Bag 5</span></h4>
+<p class="step-action">Connect a jumper wire from a Nano GND pin to the blue - rail.</p>
+<p class="note see"><strong>You should see:</strong> One end is in the Nano GND row. The other end is in the blue - rail.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> This shared ground lets the Nano and the servos agree on what zero volts is.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:70"><span class="t-off">Mark step 70 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-71">
+<div class="step-num" aria-hidden="true">71</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 71: </span>Take out the FEED servo<span class="chip">Bag 2</span></h4>
+<p class="step-action">Open bag 2. Take out the servo marked FEED.</p>
+<p class="note see"><strong>You should see:</strong> One servo with a 3-wire plug in brown, red and orange.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:71"><span class="t-off">Mark step 71 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-72">
+<div class="step-num" aria-hidden="true">72</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 72: </span>Find three jumper wires<span class="chip">Bag 5</span></h4>
+<p class="step-action">Find a brown, a red and an orange jumper wire in bag 5.</p>
+<p class="note see"><strong>You should see:</strong> Three jumper wires in brown, red and orange.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> If a color is missing, use another color. Write on your notes page which color is which.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:72"><span class="t-off">Mark step 72 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-73">
+<div class="step-num" aria-hidden="true">73</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 73: </span>Plug the FEED servo<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push the 3 jumper wires onto the FEED servo plug: brown on the brown wire, red on red, orange on orange.</p>
+<p class="note see"><strong>You should see:</strong> The plug has 3 jumper wires on it. The colors match.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D wiring diagram (Printables page, file Electrical diagram.pdf)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:73"><span class="t-off">Mark step 73 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-74">
+<div class="step-num" aria-hidden="true">74</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 74: </span>Connect FEED brown<span class="chip">Bag 2</span></h4>
+<p class="step-action">Connect the brown jumper wire of the FEED servo to the blue - rail.</p>
+<p class="note see"><strong>You should see:</strong> The brown jumper wire goes into the blue - rail.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:74"><span class="t-off">Mark step 74 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-75">
+<div class="step-num" aria-hidden="true">75</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 75: </span>Connect FEED red<span class="chip">Bag 2</span></h4>
+<p class="step-action">Connect the red jumper wire of the FEED servo to the red + rail.</p>
+<p class="note see"><strong>You should see:</strong> The red jumper wire goes into the red + rail.</p>
+<p class="note warning"><strong>Warning:</strong> Red goes only to the + rail. Never to a Nano pin.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:75"><span class="t-off">Mark step 75 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-76">
+<div class="step-num" aria-hidden="true">76</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 76: </span>Connect FEED orange<span class="chip">Bag 2</span></h4>
+<p class="step-action">Connect the orange jumper wire of the FEED servo to Nano pin D9.</p>
+<p class="note see"><strong>You should see:</strong> The orange jumper wire is in the same row as Nano D9.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:76"><span class="t-off">Mark step 76 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-77">
+<div class="step-num" aria-hidden="true">77</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 77: </span>Take out the CHUTE servo<span class="chip">Bag 2</span></h4>
+<p class="step-action">Take out the servo marked CHUTE from bag 2.</p>
+<p class="note see"><strong>You should see:</strong> One servo with a 3-wire plug in brown, red and orange.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:77"><span class="t-off">Mark step 77 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-78">
+<div class="step-num" aria-hidden="true">78</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 78: </span>Plug the CHUTE servo<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push a brown, a red and an orange jumper wire onto the CHUTE servo plug.</p>
+<p class="note see"><strong>You should see:</strong> The plug has 3 jumper wires on it. The colors match.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:78"><span class="t-off">Mark step 78 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-79">
+<div class="step-num" aria-hidden="true">79</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 79: </span>Connect CHUTE brown<span class="chip">Bag 2</span></h4>
+<p class="step-action">Connect the brown jumper wire of the CHUTE servo to the blue - rail.</p>
+<p class="note see"><strong>You should see:</strong> The brown jumper wire goes into the blue - rail.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:79"><span class="t-off">Mark step 79 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-80">
+<div class="step-num" aria-hidden="true">80</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 80: </span>Connect CHUTE red<span class="chip">Bag 2</span></h4>
+<p class="step-action">Connect the red jumper wire of the CHUTE servo to the red + rail.</p>
+<p class="note see"><strong>You should see:</strong> The red jumper wire goes into the red + rail.</p>
+<p class="note warning"><strong>Warning:</strong> Red goes only to the + rail. Never to a Nano pin.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:80"><span class="t-off">Mark step 80 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-81">
+<div class="step-num" aria-hidden="true">81</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 81: </span>Connect CHUTE orange<span class="chip">Bag 2</span></h4>
+<p class="step-action">Connect the orange jumper wire of the CHUTE servo to Nano pin D11.</p>
+<p class="note see"><strong>You should see:</strong> The orange jumper wire is in the same row as Nano D11.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:81"><span class="t-off">Mark step 81 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-82">
+<div class="step-num" aria-hidden="true">82</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 82: </span>Find bag 7<span class="chip">Bag 7</span></h4>
+<p class="step-action">Open bag 7. Take out the 5 V 6 A power supply and the barrel-to-screw-terminal adapter.</p>
+<p class="note see"><strong>You should see:</strong> A black power supply with a round plug, and a small adapter with two screw terminals marked + and -.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:82"><span class="t-off">Mark step 82 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-83">
+<div class="step-num" aria-hidden="true">83</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 83: </span>Connect the adapter plus<span class="chip">Bag 7</span></h4>
+<p class="step-action">Push the metal end of a red jumper wire into the + hole of the adapter. Screw the terminal tight.</p>
+<p class="note see"><strong>You should see:</strong> The red jumper wire is held tight by the + terminal. It does not pull out.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks that the adapter + terminal is the red wire, and that the supply label matches. About 5 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Do not plug the supply into the wall yet. Do not plug the adapter into the supply yet.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:83"><span class="t-off">Mark step 83 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-84">
+<div class="step-num" aria-hidden="true">84</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 84: </span>Connect the adapter minus<span class="chip">Bag 7</span></h4>
+<p class="step-action">Push the metal end of a black jumper wire into the - hole of the adapter. Screw the terminal tight.</p>
+<p class="note see"><strong>You should see:</strong> The black jumper wire is held tight by the - terminal. It does not pull out.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:84"><span class="t-off">Mark step 84 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-85">
+<div class="step-num" aria-hidden="true">85</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 85: </span>Connect adapter plus to the rail<span class="chip">Bag 7</span></h4>
+<p class="step-action">Connect the red jumper wire from the adapter to the red + rail.</p>
+<p class="note see"><strong>You should see:</strong> The red jumper wire from the adapter goes into the + rail.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:85"><span class="t-off">Mark step 85 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-86">
+<div class="step-num" aria-hidden="true">86</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 86: </span>Connect adapter minus to the rail<span class="chip">Bag 7</span></h4>
+<p class="step-action">Connect the black jumper wire from the adapter to the blue - rail.</p>
+<p class="note see"><strong>You should see:</strong> The black jumper wire from the adapter goes into the - rail.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:86"><span class="t-off">Mark step 86 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-87">
+<div class="step-num" aria-hidden="true">87</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 87: </span>Ask for the wiring check<span class="chip">Bag 5</span></h4>
+<p class="step-action">Ask Dad to check every wire against the Wiring section of this guide.</p>
+<p class="note see"><strong>You should see:</strong> Dad says the wiring is correct.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks the power-supply wiring and every wire: + rail only to adapter + and the red servo wires, - rail only to adapter -, servo brown wires and Nano GND, and no wire from the rail to the Nano 5V pin. About 10 minutes.</p>
+<p class="step-meta">About 10 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:87"><span class="t-off">Mark step 87 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-88">
+<div class="step-num" aria-hidden="true">88</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 88: </span>Plug the Nano into the computer<span class="chip">Bag 5</span></h4>
+<p class="step-action">Plug the USB cable into the Nano. Plug the other end into your computer. Leave the supply unplugged.</p>
+<p class="note see"><strong>You should see:</strong> The small power light on the Nano turns on. The servos do not move.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad watches the first power-up of the Nano. About 2 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> If you smell anything hot or see smoke, unplug the USB cable right away and tell Dad.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:88"><span class="t-off">Mark step 88 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-89">
+<div class="step-num" aria-hidden="true">89</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 89: </span>Find the sensor lights</h4>
+<p class="step-action">Check the color sensor board. Look at the 4 white lights.</p>
+<p class="note see"><strong>You should see:</strong> The 4 white lights on the sensor board are on.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> If they are off, go to Troubleshoot: sensor lights are off.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:89"><span class="t-off">Mark step 89 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-90">
+<div class="step-num" aria-hidden="true">90</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 90: </span>Download the calibration sketch</h4>
+<p class="step-action">Click Download on the Code tab, next to sorter-calibrate.</p>
+<p class="note see"><strong>You should see:</strong> A file named sorter-calibrate.ino appears in your Downloads folder.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:90"><span class="t-off">Mark step 90 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-91">
+<div class="step-num" aria-hidden="true">91</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 91: </span>Open the sketch</h4>
+<p class="step-action">Open sorter-calibrate.ino in Arduino IDE 2.</p>
+<p class="note see"><strong>You should see:</strong> Arduino IDE opens. A box asks about putting the file in a sketch folder.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:91"><span class="t-off">Mark step 91 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-92">
+<div class="step-num" aria-hidden="true">92</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 92: </span>Accept the sketch folder</h4>
+<p class="step-action">Click OK when Arduino asks to put it in a sketch folder.</p>
+<p class="note see"><strong>You should see:</strong> The code shows in the window. The tab says sorter-calibrate.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:92"><span class="t-off">Mark step 92 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-93">
+<div class="step-num" aria-hidden="true">93</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 93: </span>Choose the board</h4>
+<p class="step-action">Click Tools, then Board, then Arduino AVR Boards, then Arduino Nano.</p>
+<p class="note see"><strong>You should see:</strong> The board name at the top says Arduino Nano.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:93"><span class="t-off">Mark step 93 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-94">
+<div class="step-num" aria-hidden="true">94</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 94: </span>Choose the processor</h4>
+<p class="step-action">Click Tools, then Processor, then ATmega328P (Old Bootloader).</p>
+<p class="note see"><strong>You should see:</strong> The Processor menu shows ATmega328P (Old Bootloader).</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:94"><span class="t-off">Mark step 94 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-95">
+<div class="step-num" aria-hidden="true">95</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 95: </span>Choose the port</h4>
+<p class="step-action">Click Tools, then Port. Choose the port with usbserial in its name.</p>
+<p class="note see"><strong>You should see:</strong> A check mark is next to the usbserial port.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:95"><span class="t-off">Mark step 95 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-96">
+<div class="step-num" aria-hidden="true">96</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 96: </span>Upload the sketch</h4>
+<p class="step-action">Click the Upload button, the right arrow at the top left.</p>
+<p class="note see"><strong>You should see:</strong> The bottom of the window says Done uploading.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:96"><span class="t-off">Mark step 96 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-97">
+<div class="step-num" aria-hidden="true">97</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 97: </span>Open the Serial Monitor</h4>
+<p class="step-action">Click the Serial Monitor button, the magnifying glass at the top right.</p>
+<p class="note see"><strong>You should see:</strong> The Serial Monitor panel opens.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:97"><span class="t-off">Mark step 97 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-98">
+<div class="step-num" aria-hidden="true">98</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 98: </span>Set the speed</h4>
+<p class="step-action">Choose 9600 baud in the speed menu. Choose Newline in the line ending menu.</p>
+<p class="note see"><strong>You should see:</strong> The menus say 9600 baud and Newline. The panel says Sorter calibration ready.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:98"><span class="t-off">Mark step 98 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-99">
+<div class="step-num" aria-hidden="true">99</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 99: </span>Test the sensor<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place a red M&amp;M 1 cm in front of the sensor lens. Type r in the Serial Monitor. Press Enter.</p>
+<p class="note see"><strong>You should see:</strong> One line appears: R= and a number, G= and a number, B= and a number.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> Smaller numbers mean more of that color. For a red M&amp;M, R is the smallest number. This M&amp;M is now not for eating.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:99"><span class="t-off">Mark step 99 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-100">
+<div class="step-num" aria-hidden="true">100</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 100: </span>Test a blue M&amp;M<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place a blue M&amp;M 1 cm in front of the sensor lens. Type r. Press Enter.</p>
+<p class="note see"><strong>You should see:</strong> A new line appears. The numbers are different from the red M&amp;M line.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:100"><span class="t-off">Mark step 100 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-101">
+<div class="step-num" aria-hidden="true">101</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 101: </span>Put the test M&amp;Ms away<span class="chip">Bag 3</span></h4>
+<p class="step-action">Put both M&amp;Ms in the NOT FOR EATING bowl.</p>
+<p class="note see"><strong>You should see:</strong> Both M&amp;Ms are in the NOT FOR EATING bowl.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:101"><span class="t-off">Mark step 101 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-102">
+<div class="step-num" aria-hidden="true">102</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 102: </span>Plug the supply into the adapter<span class="chip">Bag 7</span></h4>
+<p class="step-action">Ask Dad to plug the round plug of the supply into the adapter.</p>
+<p class="note see"><strong>You should see:</strong> The round plug sits in the adapter. The supply is not in the wall yet.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks that the supply label says 5 V before plugging it in. About 2 minutes.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:102"><span class="t-off">Mark step 102 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-103">
+<div class="step-num" aria-hidden="true">103</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 103: </span>Plug in the power supply<span class="chip">Bag 7</span></h4>
+<p class="step-action">Ask Dad to plug the supply into the wall.</p>
+<p class="note see"><strong>You should see:</strong> The 4 white lights stay on. Both servos make a small move and stop at 90 degrees.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad plugs in the power supply and watches the first time the servos move under power. About 5 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> If a servo buzzes, gets hot or smoke appears, Dad unplugs the supply from the wall first.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:103"><span class="t-off">Mark step 103 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-104">
+<div class="step-num" aria-hidden="true">104</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 104: </span>Move the FEED servo</h4>
+<p class="step-action">Type f60 in the Serial Monitor. Press Enter.</p>
+<p class="note see"><strong>You should see:</strong> The FEED servo turns. The Serial Monitor says FEED servo is at 60.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:104"><span class="t-off">Mark step 104 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-105">
+<div class="step-num" aria-hidden="true">105</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 105: </span>Move the FEED servo again</h4>
+<p class="step-action">Type f120. Press Enter.</p>
+<p class="note see"><strong>You should see:</strong> The FEED servo turns the other way. The Serial Monitor says FEED servo is at 120.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:105"><span class="t-off">Mark step 105 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-106">
+<div class="step-num" aria-hidden="true">106</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 106: </span>Move the CHUTE servo</h4>
+<p class="step-action">Type c60. Press Enter. Then type c120. Press Enter.</p>
+<p class="note see"><strong>You should see:</strong> The CHUTE servo turns one way, then the other way.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:106"><span class="t-off">Mark step 106 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-107">
+<div class="step-num" aria-hidden="true">107</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 107: </span>Return both servos to 90</h4>
+<p class="step-action">Type f90. Press Enter. Type c90. Press Enter.</p>
+<p class="note see"><strong>You should see:</strong> Both servos turn to 90. The Serial Monitor shows both numbers.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:107"><span class="t-off">Mark step 107 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-108">
+<div class="step-num" aria-hidden="true">108</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 108: </span>Unplug the supply</h4>
+<p class="step-action">Ask Dad to unplug the power supply from the wall. Unplug the USB cable.</p>
+<p class="note see"><strong>You should see:</strong> The sensor lights turn off. Nothing has power.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad unplugs the supply from the wall first. About 1 minute.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:108"><span class="t-off">Mark step 108 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<div class="stop" role="note"><span class="stop-label">Safe to stop</span>everything is wired on the breadboard. The power supply and the USB cable are unplugged. Both servos are tested.</div>
+</section>
+<section class="session" id="session-4" aria-labelledby="session-4-h">
+<div class="session-head"><h3 id="session-4-h">Session 4: Build the machine</h3>
+<p class="meta">About 120 minutes, 23 steps</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=vOLTPEVGzjM" target="_blank" rel="noopener noreferrer">Video: Carlos 3D machine video (4 min 35 s, music only)<span class="sr"> (opens in a new tab)</span></a></div>
+</div>
+<article class="step" id="step-109">
+<div class="step-num" aria-hidden="true">109</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 109: </span>Look at the pictures</h4>
+<p class="step-action">Open the Carlos 3D model page. Look at the photos of the finished machine.</p>
+<p class="note see"><strong>You should see:</strong> You see photos of the finished sorter. Note where the servos and the sensor sit.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D model page on Printables (photos and 3D viewer)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:109"><span class="t-off">Mark step 109 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-110">
+<div class="step-num" aria-hidden="true">110</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 110: </span>Watch the machine run</h4>
+<p class="step-action">Watch the Carlos 3D video of the machine.</p>
+<p class="note see"><strong>You should see:</strong> The machine moves a piece of candy to a sensor, then sends it down a ramp.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=vOLTPEVGzjM" target="_blank" rel="noopener noreferrer">Video: Carlos 3D machine video (4 min 35 s, music only)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:110"><span class="t-off">Mark step 110 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-111">
+<div class="step-num" aria-hidden="true">111</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 111: </span>Lay out the parts<span class="chip">Bag 4</span></h4>
+<p class="step-action">Open bag 4. Place all 13 parts on the table. Read the tape names.</p>
+<p class="note see"><strong>You should see:</strong> 13 parts in front of you. Each has a name on tape.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:111"><span class="t-off">Mark step 111 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-112">
+<div class="step-num" aria-hidden="true">112</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 112: </span>Place the base<span class="chip">Bag 4</span></h4>
+<p class="step-action">Place base-for-skittles on the table.</p>
+<p class="note see"><strong>You should see:</strong> A long flat base. It is about 21 cm long and 10 cm wide.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:112"><span class="t-off">Mark step 112 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-113">
+<div class="step-num" aria-hidden="true">113</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 113: </span>Fit the FEED servo<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push the FEED servo into support_main_servo until its ears rest on the support.</p>
+<p class="note see"><strong>You should see:</strong> The ears lie flat. The servo does not wobble.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:113"><span class="t-off">Mark step 113 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-114">
+<div class="step-num" aria-hidden="true">114</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 114: </span>Fit the CHUTE servo<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push the CHUTE servo into support_servo until its ears rest on the support.</p>
+<p class="note see"><strong>You should see:</strong> The ears lie flat. The servo does not wobble.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:114"><span class="t-off">Mark step 114 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-115">
+<div class="step-num" aria-hidden="true">115</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 115: </span>Fit the sensor<span class="chip">Bag 6</span></h4>
+<p class="step-action">Place the color sensor board on the sensor support, as in the photos on the Printables page.</p>
+<p class="note see"><strong>You should see:</strong> The board sits on its support. The lens points at the spot where the candy stops.</p>
+<p class="note warning"><strong>Warning:</strong> Do not touch the lens with your fingers.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Picture: Carlos 3D model page on Printables (photos and 3D viewer)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 4 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:115"><span class="t-off">Mark step 115 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-116">
+<div class="step-num" aria-hidden="true">116</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 116: </span>Dry fit the feeder<span class="chip">Bag 4</span></h4>
+<p class="step-action">Place feeder_main upright on support_feeder. Do not glue it yet.</p>
+<p class="note see"><strong>You should see:</strong> The tube stands straight on its support.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:116"><span class="t-off">Mark step 116 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-117">
+<div class="step-num" aria-hidden="true">117</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 117: </span>Dry fit the ramp<span class="chip">Bag 4</span></h4>
+<p class="step-action">Place ramp_adapt on ramp_main. Do not glue it yet.</p>
+<p class="note see"><strong>You should see:</strong> The two ramp parts sit together. The pieces are the same width.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:117"><span class="t-off">Mark step 117 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-118">
+<div class="step-num" aria-hidden="true">118</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 118: </span>Compare with the video</h4>
+<p class="step-action">Watch the Carlos 3D video again. Check where each part sits next to the base.</p>
+<p class="note see"><strong>You should see:</strong> Your parts sit in the same places as the machine in the video.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=vOLTPEVGzjM" target="_blank" rel="noopener noreferrer">Video: Carlos 3D machine video (4 min 35 s, music only)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:118"><span class="t-off">Mark step 118 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-119">
+<div class="step-num" aria-hidden="true">119</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 119: </span>Ask for the dry fit check</h4>
+<p class="step-action">Ask Dad to check your dry fit.</p>
+<p class="note see"><strong>You should see:</strong> Dad says the parts sit in the right places.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad compares the dry fit with the video and the Printables model photos. About 10 minutes.</p>
+<p class="step-meta">About 10 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:119"><span class="t-off">Mark step 119 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-120">
+<div class="step-num" aria-hidden="true">120</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 120: </span>Ask for gluing</h4>
+<p class="step-action">Ask Dad to hot glue each joint you point to.</p>
+<p class="note see"><strong>You should see:</strong> Each joint is held tight. The glue is cool.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad hot glues the joints Eli points to, one at a time. The glue gun is hot. About 20 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> The glue gun and the hot glue burn skin. Only Dad touches them.</p>
+<p class="step-meta">About 20 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:120"><span class="t-off">Mark step 120 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-121">
+<div class="step-num" aria-hidden="true">121</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 121: </span>Plug in the power</h4>
+<p class="step-action">Ask Dad to plug the USB cable into the Nano. Then ask for the supply to be plugged in.</p>
+<p class="note see"><strong>You should see:</strong> Both servos move to 90 degrees. The sensor lights turn on.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad plugs in USB first, then the supply, and watches the servos move on the finished machine. About 5 minutes.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:121"><span class="t-off">Mark step 121 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-122">
+<div class="step-num" aria-hidden="true">122</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 122: </span>Center the FEED servo</h4>
+<p class="step-action">Type f92 in the Serial Monitor. Press Enter.</p>
+<p class="note see"><strong>You should see:</strong> The FEED servo turns to 92. The Serial Monitor says FEED servo is at 92.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:122"><span class="t-off">Mark step 122 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-123">
+<div class="step-num" aria-hidden="true">123</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 123: </span>Find the FEED horn<span class="chip">Bag 2</span></h4>
+<p class="step-action">Take out a white plastic horn from the FEED servo bag in bag 2.</p>
+<p class="note see"><strong>You should see:</strong> One white plastic horn that fits the servo shaft.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:123"><span class="t-off">Mark step 123 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-124">
+<div class="step-num" aria-hidden="true">124</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 124: </span>Push on the FEED horn<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push the horn onto the FEED servo shaft.</p>
+<p class="note see"><strong>You should see:</strong> The horn sits flat on the shaft.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:124"><span class="t-off">Mark step 124 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-125">
+<div class="step-num" aria-hidden="true">125</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 125: </span>Place the turning disc<span class="chip">Bag 4</span></h4>
+<p class="step-action">Place turning_disc_servo on the horn so its candy pocket sits under the sensor.</p>
+<p class="note see"><strong>You should see:</strong> The pocket of the turning disc sits right under the sensor lens.</p>
+<p class="step-meta">About 4 minutes</p>
+<p class="tip"><strong>Tip:</strong> If the pocket sits in the wrong place, pull the horn off. Push it on again one tooth over.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:125"><span class="t-off">Mark step 125 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-126">
+<div class="step-num" aria-hidden="true">126</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 126: </span>Fix the turning disc</h4>
+<p class="step-action">Ask Dad to fix the turning disc to the horn.</p>
+<p class="note see"><strong>You should see:</strong> The turning disc does not wobble on the horn.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad fixes the turning disc to the horn with the horn screws or hot glue. About 10 minutes. The glue gun is hot.</p>
+<p class="step-meta">About 10 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:126"><span class="t-off">Mark step 126 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-127">
+<div class="step-num" aria-hidden="true">127</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 127: </span>Center the CHUTE servo</h4>
+<p class="step-action">Type c90 in the Serial Monitor. Press Enter.</p>
+<p class="note see"><strong>You should see:</strong> The CHUTE servo turns to 90. The Serial Monitor says CHUTE servo is at 90.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:127"><span class="t-off">Mark step 127 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-128">
+<div class="step-num" aria-hidden="true">128</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 128: </span>Push on the CHUTE horn<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push a white plastic horn from the CHUTE servo bag onto the CHUTE servo shaft.</p>
+<p class="note see"><strong>You should see:</strong> The horn sits flat on the shaft.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:128"><span class="t-off">Mark step 128 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-129">
+<div class="step-num" aria-hidden="true">129</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 129: </span>Place the chute<span class="chip">Bag 4</span></h4>
+<p class="step-action">Place ramp_adapt with ramp_main on the CHUTE horn so the ramp points at the middle cup.</p>
+<p class="note see"><strong>You should see:</strong> The ramp points at the middle cup and does not wobble.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad fixes the chute to the horn with the horn screw or hot glue. About 10 minutes. The glue gun is hot.</p>
+<p class="step-meta">About 4 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:129"><span class="t-off">Mark step 129 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-130">
+<div class="step-num" aria-hidden="true">130</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 130: </span>Move the FEED servo slowly</h4>
+<p class="step-action">Type f165. Press Enter. Watch the turning disc and the tube.</p>
+<p class="note see"><strong>You should see:</strong> The turning disc moves under the tube without hitting anything.</p>
+<p class="note warning"><strong>Warning:</strong> If a part scrapes or the servo buzzes, type f92 and tell Dad.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:130"><span class="t-off">Mark step 130 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-131">
+<div class="step-num" aria-hidden="true">131</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 131: </span>Unplug everything</h4>
+<p class="step-action">Ask Dad to unplug the supply from the wall. Unplug the USB cable.</p>
+<p class="note see"><strong>You should see:</strong> The sensor lights turn off. Nothing has power.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad unplugs the supply from the wall first. About 1 minute.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:131"><span class="t-off">Mark step 131 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<div class="stop" role="note"><span class="stop-label">Safe to stop</span>the machine is built and glued. The supply and the USB cable are unplugged. No candy is in the feeder.</div>
+</section>
+<section class="session" id="session-5" aria-labelledby="session-5-h">
+<div class="session-head"><h3 id="session-5-h">Session 5: Calibrate and sort</h3>
+<p class="meta">About 120 minutes, 42 steps</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=g3i51hdfLaw" target="_blank" rel="noopener noreferrer">Video: HowToMechatronics: Arduino Color Sorter Project<span class="sr"> (opens in a new tab)</span></a></div>
+</div>
+<article class="step" id="step-132">
+<div class="step-num" aria-hidden="true">132</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 132: </span>Start the power</h4>
+<p class="step-action">Ask Dad to plug in USB, then the supply. Open the Serial Monitor at 9600 baud.</p>
+<p class="note see"><strong>You should see:</strong> Both servos go to 90 degrees. The monitor says Sorter calibration ready.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad plugs in USB first, then the supply. About 3 minutes.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:132"><span class="t-off">Mark step 132 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-133">
+<div class="step-num" aria-hidden="true">133</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 133: </span>Find the pickup angle</h4>
+<p class="step-action">Type f165. Press Enter. Check where the pocket of the turning disc is.</p>
+<p class="note see"><strong>You should see:</strong> The pocket sits right under the feeder tube.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> If it does not, type f160, then f170, until it does.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:133"><span class="t-off">Mark step 133 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-134">
+<div class="step-num" aria-hidden="true">134</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 134: </span>Write down the pickup angle</h4>
+<p class="step-action">Write down: FEED_PICKUP_ANGLE = the number that worked.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has FEED_PICKUP_ANGLE and a number.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:134"><span class="t-off">Mark step 134 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-135">
+<div class="step-num" aria-hidden="true">135</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 135: </span>Find the sensor angle</h4>
+<p class="step-action">Type f92. Press Enter. Check where the pocket of the turning disc is.</p>
+<p class="note see"><strong>You should see:</strong> The pocket sits right under the sensor lens.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> If it does not, change the number by 2 or 3 at a time.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:135"><span class="t-off">Mark step 135 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-136">
+<div class="step-num" aria-hidden="true">136</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 136: </span>Write down the sensor angle</h4>
+<p class="step-action">Write down: FEED_SENSOR_ANGLE = the number that worked.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has FEED_SENSOR_ANGLE and a number.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:136"><span class="t-off">Mark step 136 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-137">
+<div class="step-num" aria-hidden="true">137</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 137: </span>Find the drop angle</h4>
+<p class="step-action">Type f12. Press Enter. Check where the pocket of the turning disc is.</p>
+<p class="note see"><strong>You should see:</strong> The pocket sits over the chute opening.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:137"><span class="t-off">Mark step 137 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-138">
+<div class="step-num" aria-hidden="true">138</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 138: </span>Write down the drop angle</h4>
+<p class="step-action">Write down: FEED_DROP_ANGLE = the number that worked.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has FEED_DROP_ANGLE and a number.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:138"><span class="t-off">Mark step 138 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-139">
+<div class="step-num" aria-hidden="true">139</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 139: </span>Find the first cup angle</h4>
+<p class="step-action">Type c14. Press Enter. Check where the end of the chute points.</p>
+<p class="note see"><strong>You should see:</strong> The chute points at the first cup.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:139"><span class="t-off">Mark step 139 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-140">
+<div class="step-num" aria-hidden="true">140</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 140: </span>Write down cup 1</h4>
+<p class="step-action">Write down: cup 1 angle = the number that worked.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has cup 1 angle and a number.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:140"><span class="t-off">Mark step 140 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-141">
+<div class="step-num" aria-hidden="true">141</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 141: </span>Find the next cup angles</h4>
+<p class="step-action">Type a bigger number, for example c44. Press Enter. Check where the chute points.</p>
+<p class="note see"><strong>You should see:</strong> The chute points at the next cup.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> Cups are in order from 1 to 6. Each cup is about 25 to 30 degrees from the one before.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:141"><span class="t-off">Mark step 141 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-142">
+<div class="step-num" aria-hidden="true">142</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 142: </span>Write down cups 2 to 6</h4>
+<p class="step-action">Write down the angle for cups 2, 3, 4, 5 and 6 on your notes page.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has 6 cup angles in a list.</p>
+<p class="step-meta">About 10 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:142"><span class="t-off">Mark step 142 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-143">
+<div class="step-num" aria-hidden="true">143</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 143: </span>Choose the colors for the cups</h4>
+<p class="step-action">Write down: cup 1 Red, cup 2 Orange, cup 3 Yellow, cup 4 Green, cup 5 Blue, cup 6 Brown.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has a color next to each of the 6 cups.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:143"><span class="t-off">Mark step 143 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-144">
+<div class="step-num" aria-hidden="true">144</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 144: </span>Type f92</h4>
+<p class="step-action">Type f92. Press Enter. Use your sensor angle instead if it was different.</p>
+<p class="note see"><strong>You should see:</strong> The turning disc pocket sits under the sensor.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:144"><span class="t-off">Mark step 144 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-145">
+<div class="step-num" aria-hidden="true">145</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 145: </span>Read a red M&amp;M<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place a red M&amp;M in the pocket under the sensor. Type r 5 times, pressing Enter each time. Write down the 5 lines.</p>
+<p class="note see"><strong>You should see:</strong> 5 lines of R, G and B numbers. The numbers are close to each other.</p>
+<p class="note warning"><strong>Warning:</strong> This M&amp;M touched a printed part. Put it in the NOT FOR EATING bowl afterward.</p>
+<p class="step-meta">About 5 minutes</p>
+<p class="tip"><strong>Tip:</strong> Place the M&amp;M the same way every time. Keep the room lights the same for every color.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:145"><span class="t-off">Mark step 145 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-146">
+<div class="step-num" aria-hidden="true">146</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 146: </span>Read an orange M&amp;M<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place an orange M&amp;M in the pocket. Type r 5 times. Write down the 5 lines.</p>
+<p class="note see"><strong>You should see:</strong> 5 lines of numbers. They differ from the red lines.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:146"><span class="t-off">Mark step 146 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-147">
+<div class="step-num" aria-hidden="true">147</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 147: </span>Read a yellow M&amp;M<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place a yellow M&amp;M in the pocket. Type r 5 times. Write down the 5 lines.</p>
+<p class="note see"><strong>You should see:</strong> 5 lines of numbers. They differ from the red and orange lines.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:147"><span class="t-off">Mark step 147 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-148">
+<div class="step-num" aria-hidden="true">148</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 148: </span>Read a green M&amp;M<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place a green M&amp;M in the pocket. Type r 5 times. Write down the 5 lines.</p>
+<p class="note see"><strong>You should see:</strong> 5 lines of numbers. They differ from the lines before.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:148"><span class="t-off">Mark step 148 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-149">
+<div class="step-num" aria-hidden="true">149</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 149: </span>Read a blue M&amp;M<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place a blue M&amp;M in the pocket. Type r 5 times. Write down the 5 lines.</p>
+<p class="note see"><strong>You should see:</strong> 5 lines of numbers. The B number is the smallest.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:149"><span class="t-off">Mark step 149 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-150">
+<div class="step-num" aria-hidden="true">150</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 150: </span>Read a brown M&amp;M<span class="chip">Bag 1</span></h4>
+<p class="step-action">Place a brown M&amp;M in the pocket. Type r 5 times. Write down the 5 lines.</p>
+<p class="note see"><strong>You should see:</strong> 5 lines of numbers. They differ from the lines before.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:150"><span class="t-off">Mark step 150 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-151">
+<div class="step-num" aria-hidden="true">151</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 151: </span>Put the M&amp;Ms in the bowl<span class="chip">Bag 3</span></h4>
+<p class="step-action">Take all 6 M&amp;Ms out of the pocket. Put them in the NOT FOR EATING bowl.</p>
+<p class="note see"><strong>You should see:</strong> The pocket is empty. The 6 M&amp;Ms are in the NOT FOR EATING bowl.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:151"><span class="t-off">Mark step 151 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-152">
+<div class="step-num" aria-hidden="true">152</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 152: </span>Find the middle numbers</h4>
+<p class="step-action">For each color, write down the middle R, G and B: smallest plus biggest, divided by 2.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has 3 numbers for each of the 6 colors, 18 numbers in all.</p>
+<p class="step-meta">About 15 minutes</p>
+<p class="tip"><strong>Tip:</strong> Example: R readings 40, 42 and 44. Smallest 40 plus biggest 44 is 84. Divided by 2 is 42.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:152"><span class="t-off">Mark step 152 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-153">
+<div class="step-num" aria-hidden="true">153</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 153: </span>Check the colors are different</h4>
+<p class="step-action">Check: each color&#x27;s 3 numbers are different from every other color&#x27;s.</p>
+<p class="note see"><strong>You should see:</strong> No two colors have all 3 numbers within 5 of each other. If two do, tell Dad.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> Red and orange, and orange and brown, are the hardest pair for the sensor.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:153"><span class="t-off">Mark step 153 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-154">
+<div class="step-num" aria-hidden="true">154</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 154: </span>Download the sorter sketch</h4>
+<p class="step-action">Click Download on the Code tab, next to color-sorter.</p>
+<p class="note see"><strong>You should see:</strong> A file named color-sorter.ino appears in your Downloads folder.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:154"><span class="t-off">Mark step 154 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-155">
+<div class="step-num" aria-hidden="true">155</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 155: </span>Open the sorter sketch</h4>
+<p class="step-action">Open color-sorter.ino in Arduino IDE 2. Click OK when Arduino asks to put it in a sketch folder.</p>
+<p class="note see"><strong>You should see:</strong> The code shows in the window. The tab says color-sorter.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:155"><span class="t-off">Mark step 155 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-156">
+<div class="step-num" aria-hidden="true">156</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 156: </span>Find the edit section</h4>
+<p class="step-action">Scroll to the section called ONE PLACE TO EDIT.</p>
+<p class="note see"><strong>You should see:</strong> You see the lines FEED_PICKUP_ANGLE, FEED_SENSOR_ANGLE and FEED_DROP_ANGLE.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:156"><span class="t-off">Mark step 156 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-157">
+<div class="step-num" aria-hidden="true">157</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 157: </span>Type the feed angles</h4>
+<p class="step-action">Type your 3 feed angles after the equal signs. Keep the semicolon at the end of each line.</p>
+<p class="note see"><strong>You should see:</strong> The 3 lines show your numbers.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:157"><span class="t-off">Mark step 157 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-158">
+<div class="step-num" aria-hidden="true">158</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 158: </span>Type the cup angles</h4>
+<p class="step-action">Type your 6 cup angles inside the curly brackets of CHUTE_ANGLE, with commas between them.</p>
+<p class="note see"><strong>You should see:</strong> One line with 6 numbers in a row, in the order Red to Brown.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:158"><span class="t-off">Mark step 158 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-159">
+<div class="step-num" aria-hidden="true">159</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 159: </span>Type the unknown angle</h4>
+<p class="step-action">Type the angle of your last cup after CHUTE_UNKNOWN_ANGLE.</p>
+<p class="note see"><strong>You should see:</strong> The line shows the same number as cup 6.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:159"><span class="t-off">Mark step 159 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-160">
+<div class="step-num" aria-hidden="true">160</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 160: </span>Type the red numbers</h4>
+<p class="step-action">Type your 6 red numbers inside the curly brackets of REF_RED, from Red to Brown.</p>
+<p class="note see"><strong>You should see:</strong> One line with 6 numbers separated by commas.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:160"><span class="t-off">Mark step 160 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-161">
+<div class="step-num" aria-hidden="true">161</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 161: </span>Type the green numbers</h4>
+<p class="step-action">Type your 6 green numbers inside the curly brackets of REF_GREEN, from Red to Brown.</p>
+<p class="note see"><strong>You should see:</strong> One line with 6 numbers separated by commas.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:161"><span class="t-off">Mark step 161 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-162">
+<div class="step-num" aria-hidden="true">162</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 162: </span>Type the blue numbers</h4>
+<p class="step-action">Type your 6 blue numbers inside the curly brackets of REF_BLUE, from Red to Brown.</p>
+<p class="note see"><strong>You should see:</strong> One line with 6 numbers separated by commas.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:162"><span class="t-off">Mark step 162 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-163">
+<div class="step-num" aria-hidden="true">163</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 163: </span>Turn on your numbers</h4>
+<p class="step-action">Change false to true on the line NUMBERS_ARE_MINE.</p>
+<p class="note see"><strong>You should see:</strong> The line says NUMBERS_ARE_MINE = true.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:163"><span class="t-off">Mark step 163 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-164">
+<div class="step-num" aria-hidden="true">164</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 164: </span>Upload the sorter sketch</h4>
+<p class="step-action">Click the Upload button, the right arrow at the top left.</p>
+<p class="note see"><strong>You should see:</strong> The bottom of the window says Done uploading.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:164"><span class="t-off">Mark step 164 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-165">
+<div class="step-num" aria-hidden="true">165</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 165: </span>Open the Serial Monitor again</h4>
+<p class="step-action">Click the Serial Monitor button. Choose 9600 baud.</p>
+<p class="note see"><strong>You should see:</strong> The monitor says M&amp;M color sorter ready.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> The servos start to move. Keep your hands away from the turning disc.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:165"><span class="t-off">Mark step 165 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-166">
+<div class="step-num" aria-hidden="true">166</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 166: </span>Fill the feeder<span class="chip">Bag 3</span></h4>
+<p class="step-action">Place 6 M&amp;Ms from the NOT FOR EATING bowl in the top of the feeder tube, one of each color.</p>
+<p class="note see"><strong>You should see:</strong> 6 M&amp;Ms sit stacked in the tube.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad watches the first automatic run of the sorter. About 10 minutes.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:166"><span class="t-off">Mark step 166 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-167">
+<div class="step-num" aria-hidden="true">167</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 167: </span>Watch the first M&amp;M</h4>
+<p class="step-action">Watch the turning disc pick up the first M&amp;M and carry it to the sensor.</p>
+<p class="note see"><strong>You should see:</strong> The pocket holds one M&amp;M. It stops under the sensor.</p>
+<p class="note warning"><strong>Warning:</strong> If a part scrapes or the servo buzzes, ask Dad to unplug the supply from the wall.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:167"><span class="t-off">Mark step 167 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-168">
+<div class="step-num" aria-hidden="true">168</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 168: </span>Check the Serial Monitor</h4>
+<p class="step-action">Check the Serial Monitor line for the first M&amp;M.</p>
+<p class="note see"><strong>You should see:</strong> A line shows R, G and B numbers and a color name after the arrow.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:168"><span class="t-off">Mark step 168 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-169">
+<div class="step-num" aria-hidden="true">169</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 169: </span>Watch it sort</h4>
+<p class="step-action">Watch the next 5 M&amp;Ms go through the sorter.</p>
+<p class="note see"><strong>You should see:</strong> Each M&amp;M drops into a cup. The Serial Monitor shows a Totals line after each one.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:169"><span class="t-off">Mark step 169 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-170">
+<div class="step-num" aria-hidden="true">170</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 170: </span>Check the cups</h4>
+<p class="step-action">Check the color of the M&amp;M in each cup.</p>
+<p class="note see"><strong>You should see:</strong> Each cup holds only one color, or most M&amp;Ms are in the right cups.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:170"><span class="t-off">Mark step 170 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-171">
+<div class="step-num" aria-hidden="true">171</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 171: </span>Write down the result</h4>
+<p class="step-action">Write down: M&amp;Ms sorted = 6. Wrong = the number in the wrong cup.</p>
+<p class="note see"><strong>You should see:</strong> Your notes page has the sorted count and the wrong count.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:171"><span class="t-off">Mark step 171 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-172">
+<div class="step-num" aria-hidden="true">172</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 172: </span>Stop the machine</h4>
+<p class="step-action">Ask Dad to unplug the supply from the wall. Unplug the USB cable.</p>
+<p class="note see"><strong>You should see:</strong> The servos stop. The sensor lights turn off.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad unplugs the supply from the wall first. About 1 minute.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:172"><span class="t-off">Mark step 172 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-173">
+<div class="step-num" aria-hidden="true">173</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 173: </span>Empty the cups<span class="chip">Bag 3</span></h4>
+<p class="step-action">Take all M&amp;Ms out of the cups and the feeder. Put them in the NOT FOR EATING bowl.</p>
+<p class="note see"><strong>You should see:</strong> All cups and the feeder tube are empty. The NOT FOR EATING bowl holds the used M&amp;Ms.</p>
+<p class="note warning"><strong>Warning:</strong> Do not eat any M&amp;M that touched the machine. Only eat from the FOR EATING bowl.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:sorter:173"><span class="t-off">Mark step 173 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<div class="stop" role="note"><span class="stop-label">Safe to stop</span>the supply and the USB cable are unplugged. The cups and feeder are empty. Your notes page has all your numbers.</div>
+</section></section>
+<section class="panel" id="panel-wiring" role="tabpanel" aria-labelledby="tab-wiring" data-panel="wiring"><h2 class="panel-title">Wiring</h2>
+<h3>Power</h3><p>The Nano gets power from the USB cable (this also lets you use the Serial Monitor). Both servos get 5 V from the 5 V 6 A supply through the barrel-to-screw-terminal adapter to the breadboard rails. The color sensor takes 5 V from the Nano 5V pin. The Nano GND is connected to the - rail so everything shares one ground.</p>
+<div class="table-wrap"><table><caption>Connections</caption><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Wire</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Sensor VCC</td><td>Nano 5V</td><td>Jumper wire</td><td>Sensor power comes from the Nano</td></tr><tr><td>Sensor GND</td><td>Nano GND</td><td>Jumper wire</td><td></td></tr><tr><td>Sensor S0</td><td>Nano D2</td><td>Jumper wire</td><td>Pin from Carlos 3D wiring diagram and code</td></tr><tr><td>Sensor S1</td><td>Nano D3</td><td>Jumper wire</td><td>Pin from Carlos 3D wiring diagram and code</td></tr><tr><td>Sensor S2</td><td>Nano D4</td><td>Jumper wire</td><td>Pin from Carlos 3D wiring diagram and code</td></tr><tr><td>Sensor S3</td><td>Nano D5</td><td>Jumper wire</td><td>Pin from Carlos 3D wiring diagram and code</td></tr><tr><td>Sensor OUT</td><td>Nano D6</td><td>Jumper wire</td><td>Pin from Carlos 3D wiring diagram and code</td></tr><tr><td>Sensor LED pin</td><td>Nothing</td><td>None</td><td>Leave empty. See Troubleshoot if the white lights are off</td></tr><tr><td>FEED servo brown wire</td><td>Breadboard - rail</td><td>Servo plug: brown to - rail</td><td></td></tr><tr><td>FEED servo red wire</td><td>Breadboard + rail</td><td>Servo plug: red to + rail</td><td>Never to a Nano pin</td></tr><tr><td>FEED servo orange wire</td><td>Nano D9</td><td>Servo plug: orange to D9</td><td>Signal. Pin from Carlos 3D wiring diagram and code</td></tr><tr><td>CHUTE servo brown wire</td><td>Breadboard - rail</td><td>Servo plug: brown to - rail</td><td></td></tr><tr><td>CHUTE servo red wire</td><td>Breadboard + rail</td><td>Servo plug: red to + rail</td><td>Never to a Nano pin</td></tr><tr><td>CHUTE servo orange wire</td><td>Nano D11</td><td>Servo plug: orange to D11</td><td>Signal. Pin from Carlos 3D wiring diagram and code</td></tr><tr><td>Nano GND</td><td>Breadboard - rail</td><td>Jumper wire</td><td>Shared ground</td></tr><tr><td>Adapter + terminal</td><td>Breadboard + rail</td><td>Red jumper wire</td><td>5 V from the supply</td></tr><tr><td>Adapter - terminal</td><td>Breadboard - rail</td><td>Black jumper wire</td><td></td></tr></tbody></table></div>
+<h3>Notes</h3><ul><li>Never connect the + rail to the Nano 5V pin. The Nano already gets power from USB.</li><li>Plug in the USB cable first. Plug the power supply into the wall last. Unplug the supply from the wall first.</li><li>Keep every rail wire on the same side of any gap in the middle of a rail.</li><li>Change a wire only when the supply and the USB cable are both unplugged.</li></ul></section>
+<section class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" data-panel="code"><h2 class="panel-title">Code</h2>
+<p class="note adult"><strong>Board:</strong> Arduino Nano, Processor: ATmega328P (Old Bootloader)</p>
+<h3>Libraries</h3><div class="table-wrap"><table><caption>Libraries to install</caption><thead><tr><th scope="col">Name</th><th scope="col">How to install</th><th scope="col">License</th></tr></thead><tbody><tr><td>Servo</td><td>Already included with Arduino IDE 2. Nothing to install.</td><td>LGPL</td></tr></tbody></table></div>
+<h3>Sketches</h3>
+<div class="sketch"><h4>Sorter calibration</h4><p>Moves both servos to 90 degrees. You type r to read the sensor, f and a number to move the FEED servo, c and a number to move the CHUTE servo.</p><p class="meta">File: sorter-calibrate.ino</p><div class="btn-row"><a class="btn btn-download" href="../code/sorter/sorter-calibrate/sorter-calibrate.ino" download>Download sorter-calibrate.ino</a><button type="button" class="btn btn-secondary btn-copy" data-copy="code-sorter-0">Copy the code</button><span class="copy-status" role="status"></span></div><details><summary>Show the full code</summary><pre><code id="code-sorter-0">/*
+  Written for Switchyard: M&amp;M color sorter, calibration sketch.
+
+  What this sketch does:
+    1. Moves both servos to 90 degrees when the Nano starts.
+    2. Waits for letters you type in the Serial Monitor.
+         r      Read the color sensor and print the raw numbers.
+         f90    Move the FEED servo to 90 degrees (type any number from 0 to 180).
+         c90    Move the CHUTE servo to 90 degrees (type any number from 0 to 180).
+         h      Show this list again.
+    3. You write the numbers down. The sorter sketch uses your numbers.
+
+  Serial Monitor settings: speed 9600 baud, line ending &quot;Newline&quot;.
+
+  Credit: the way this sketch reads the TCS3200 sensor (switch the filter with
+  S2 and S3, measure the pulse with pulseIn, use 20 percent scaling) follows the
+  approach in the HowToMechatronics Arduino Color Sorter project by Dejan
+  Nedelkovski. The pin layout matches the wiring diagram of the Carlos 3D
+  &quot;Color Sorting Machine&quot; on Printables. All code here was written fresh.
+*/
+
+#include &lt;Servo.h&gt;
+
+// ---------- Pins (Nano) ----------
+const int PIN_S0 = 2;            // Sensor S0
+const int PIN_S1 = 3;            // Sensor S1
+const int PIN_S2 = 4;            // Sensor S2
+const int PIN_S3 = 5;            // Sensor S3
+const int PIN_SENSOR_OUT = 6;    // Sensor OUT
+const int PIN_FEED_SERVO = 9;    // Top servo, carries each M&amp;M to the sensor
+const int PIN_CHUTE_SERVO = 11;  // Bottom servo, aims the chute at a cup
+
+// ---------- Settings ----------
+const int START_ANGLE = 90;                         // Both servos start here
+const int MOVE_STEP_DELAY_MS = 15;                  // Wait after each 1 degree step. Bigger is slower.
+const int SENSOR_SETTLE_MS = 30;                    // Wait after switching the color filter
+const int READS_PER_CHANNEL = 5;                    // Average this many readings
+const unsigned long PULSE_TIMEOUT_US = 30000UL;     // Give up on a reading after 30 ms
+
+Servo feedServo;
+Servo chuteServo;
+int feedAngle = START_ANGLE;    // Where the feed servo is now
+int chuteAngle = START_ANGLE;   // Where the chute servo is now
+
+// Move a servo to a new angle, 1 degree at a time, so it moves smoothly.
+void moveSlowly(Servo &amp;servo, int &amp;currentAngle, int targetAngle) {
+  targetAngle = constrain(targetAngle, 0, 180);
+  while (currentAngle != targetAngle) {
+    if (currentAngle &lt; targetAngle) {
+      currentAngle++;
+    } else {
+      currentAngle--;
+    }
+    servo.write(currentAngle);
+    delay(MOVE_STEP_DELAY_MS);
+  }
+}
+
+// Read one color channel. A smaller number means MORE of that color.
+// S2 and S3 choose the filter: red = LOW LOW, blue = LOW HIGH, green = HIGH HIGH.
+int readChannel(int s2Level, int s3Level) {
+  digitalWrite(PIN_S2, s2Level);
+  digitalWrite(PIN_S3, s3Level);
+  delay(SENSOR_SETTLE_MS);
+
+  unsigned long total = 0;
+  for (int i = 0; i &lt; READS_PER_CHANNEL; i++) {
+    unsigned long pulse = pulseIn(PIN_SENSOR_OUT, LOW, PULSE_TIMEOUT_US);
+    if (pulse == 0) {
+      pulse = PULSE_TIMEOUT_US;   // No pulse arrived: use the largest number
+    }
+    total += pulse;
+  }
+  return (int)(total / READS_PER_CHANNEL);
+}
+
+void printHelp() {
+  Serial.println(F(&quot;Commands: r = read color, f90 = move FEED servo, c90 = move CHUTE servo, h = help&quot;));
+}
+
+void setup() {
+  pinMode(PIN_S0, OUTPUT);
+  pinMode(PIN_S1, OUTPUT);
+  pinMode(PIN_S2, OUTPUT);
+  pinMode(PIN_S3, OUTPUT);
+  pinMode(PIN_SENSOR_OUT, INPUT);
+
+  // 20 percent scaling: S0 HIGH, S1 LOW
+  digitalWrite(PIN_S0, HIGH);
+  digitalWrite(PIN_S1, LOW);
+
+  // Write the start angle first, then attach, so the servos go straight to 90.
+  feedServo.write(START_ANGLE);
+  chuteServo.write(START_ANGLE);
+  feedServo.attach(PIN_FEED_SERVO);
+  chuteServo.attach(PIN_CHUTE_SERVO);
+
+  Serial.begin(9600);
+  Serial.setTimeout(100);
+  Serial.println(F(&quot;Sorter calibration ready. Both servos are at 90 degrees.&quot;));
+  printHelp();
+}
+
+void loop() {
+  if (Serial.available() == 0) {
+    return;
+  }
+
+  char command = Serial.read();
+
+  if (command == &#x27;r&#x27;) {
+    int red = readChannel(LOW, LOW);
+    int green = readChannel(HIGH, HIGH);
+    int blue = readChannel(LOW, HIGH);
+    Serial.print(F(&quot;R=&quot;));
+    Serial.print(red);
+    Serial.print(F(&quot;  G=&quot;));
+    Serial.print(green);
+    Serial.print(F(&quot;  B=&quot;));
+    Serial.println(blue);
+  } else if (command == &#x27;f&#x27;) {
+    int angle = Serial.parseInt();
+    moveSlowly(feedServo, feedAngle, angle);
+    Serial.print(F(&quot;FEED servo is at &quot;));
+    Serial.println(feedAngle);
+  } else if (command == &#x27;c&#x27;) {
+    int angle = Serial.parseInt();
+    moveSlowly(chuteServo, chuteAngle, angle);
+    Serial.print(F(&quot;CHUTE servo is at &quot;));
+    Serial.println(chuteAngle);
+  } else if (command == &#x27;h&#x27;) {
+    printHelp();
+  }
+  // Any other character (like the Newline) is ignored.
+}
+</code></pre></details></div>
+<div class="sketch"><h4>M&amp;M color sorter</h4><p>Picks up an M&amp;M, reads its color, compares it with your numbers for 6 colors, sends it to a cup and shows the totals in the Serial Monitor.</p><p class="meta">File: color-sorter.ino</p><div class="btn-row"><a class="btn btn-download" href="../code/sorter/color-sorter/color-sorter.ino" download>Download color-sorter.ino</a><button type="button" class="btn btn-secondary btn-copy" data-copy="code-sorter-1">Copy the code</button><span class="copy-status" role="status"></span></div><details><summary>Show the full code</summary><pre><code id="code-sorter-1">/*
+  Written for Switchyard: M&amp;M color sorter.
+
+  What this sketch does, over and over:
+    1. The FEED servo picks up one M&amp;M.
+    2. The FEED servo carries it to the color sensor.
+    3. The sensor reads red, green and blue numbers.
+    4. The sketch compares those numbers with YOUR numbers for 6 colors.
+    5. The CHUTE servo turns to the cup for that color.
+    6. The FEED servo moves on and the M&amp;M drops into the chute.
+    7. The Serial Monitor shows what it saw and how many of each color so far.
+
+  Before you run this sketch:
+    A. Run sorter-calibrate and write down the sensor numbers for each color.
+    B. Type your numbers into the ONE PLACE TO EDIT section below.
+    C. Change NUMBERS_ARE_MINE from false to true.
+
+  Serial Monitor settings: speed 9600 baud.
+
+  Credit: the way this sketch reads the TCS3200 sensor and moves two servos to
+  sort candy follows the approach in the HowToMechatronics Arduino Color Sorter
+  project by Dejan Nedelkovski. The pin layout matches the wiring diagram of the
+  Carlos 3D &quot;Color Sorting Machine&quot; on Printables. All code here was written fresh.
+*/
+
+#include &lt;Servo.h&gt;
+
+// ---------- Pins (Nano) ----------
+const int PIN_S0 = 2;            // Sensor S0
+const int PIN_S1 = 3;            // Sensor S1
+const int PIN_S2 = 4;            // Sensor S2
+const int PIN_S3 = 5;            // Sensor S3
+const int PIN_SENSOR_OUT = 6;    // Sensor OUT
+const int PIN_FEED_SERVO = 9;    // Top servo, carries each M&amp;M to the sensor
+const int PIN_CHUTE_SERVO = 11;  // Bottom servo, aims the chute at a cup
+
+// =====================================================================
+// ONE PLACE TO EDIT: your numbers
+// =====================================================================
+
+// Change this to true after you type in your own numbers below.
+const bool NUMBERS_ARE_MINE = false;
+
+// Feed servo angles. These start as the numbers in the Carlos 3D code.
+// Your machine can need different numbers. Find yours with sorter-calibrate.
+const int FEED_PICKUP_ANGLE = 165;   // Where the servo picks up an M&amp;M
+const int FEED_SENSOR_ANGLE = 92;    // Where the M&amp;M sits under the sensor
+const int FEED_DROP_ANGLE = 12;      // Where the M&amp;M falls into the chute
+
+// Number of colors the sorter knows.
+const int NUM_COLORS = 6;
+
+// Color names, in this order: 0 Red, 1 Orange, 2 Yellow, 3 Green, 4 Blue, 5 Brown.
+// Chute servo angle for each color&#x27;s cup. These are only starting guesses.
+const int CHUTE_ANGLE[NUM_COLORS] = {14, 44, 74, 104, 134, 164};
+
+// Chute angle for an M&amp;M the sorter does not recognize.
+// It starts at the same angle as the last color. Change it if you have a spare cup.
+const int CHUTE_UNKNOWN_ANGLE = 164;
+
+// Your sensor numbers for each color, from sorter-calibrate (the middle of your readings).
+// Same order as above: Red, Orange, Yellow, Green, Blue, Brown.
+const int REF_RED[NUM_COLORS]   = {0, 0, 0, 0, 0, 0};
+const int REF_GREEN[NUM_COLORS] = {0, 0, 0, 0, 0, 0};
+const int REF_BLUE[NUM_COLORS]  = {0, 0, 0, 0, 0, 0};
+
+// How far a reading may be from your numbers and still count.
+// Bigger = fewer &quot;unknown&quot; M&amp;Ms but more wrong ones. Smaller = the opposite.
+const int MAX_DISTANCE = 40;
+
+// =====================================================================
+// End of the section you edit. The rest runs the machine.
+// =====================================================================
+
+const char* const COLOR_NAME[NUM_COLORS] = {&quot;Red&quot;, &quot;Orange&quot;, &quot;Yellow&quot;, &quot;Green&quot;, &quot;Blue&quot;, &quot;Brown&quot;};
+
+const int MOVE_STEP_DELAY_MS = 15;               // Wait after each 1 degree step. Bigger is slower.
+const int PICKUP_WAIT_MS = 700;                  // Wait for an M&amp;M to drop into the feed servo pocket
+const int SENSOR_WAIT_MS = 800;                  // Wait for the M&amp;M to stop moving under the sensor
+const int CHUTE_WAIT_MS = 500;                   // Wait for the chute servo to arrive
+const int DROP_WAIT_MS = 700;                    // Wait for the M&amp;M to fall
+const int SENSOR_SETTLE_MS = 30;                 // Wait after switching the color filter
+const int READS_PER_CHANNEL = 5;                 // Average this many readings
+const unsigned long PULSE_TIMEOUT_US = 30000UL;  // Give up on a reading after 30 ms
+
+Servo feedServo;
+Servo chuteServo;
+int feedAngle = FEED_PICKUP_ANGLE;      // Where the feed servo is now
+int chuteAngle = CHUTE_UNKNOWN_ANGLE;   // Where the chute servo is now
+int colorCount[NUM_COLORS];             // How many of each color so far
+int unknownCount = 0;                   // How many were not recognized
+
+// Move a servo to a new angle, 1 degree at a time, so it moves smoothly.
+void moveSlowly(Servo &amp;servo, int &amp;currentAngle, int targetAngle) {
+  targetAngle = constrain(targetAngle, 0, 180);
+  while (currentAngle != targetAngle) {
+    if (currentAngle &lt; targetAngle) {
+      currentAngle++;
+    } else {
+      currentAngle--;
+    }
+    servo.write(currentAngle);
+    delay(MOVE_STEP_DELAY_MS);
+  }
+}
+
+// Read one color channel. A smaller number means MORE of that color.
+// S2 and S3 choose the filter: red = LOW LOW, blue = LOW HIGH, green = HIGH HIGH.
+int readChannel(int s2Level, int s3Level) {
+  digitalWrite(PIN_S2, s2Level);
+  digitalWrite(PIN_S3, s3Level);
+  delay(SENSOR_SETTLE_MS);
+
+  unsigned long total = 0;
+  for (int i = 0; i &lt; READS_PER_CHANNEL; i++) {
+    unsigned long pulse = pulseIn(PIN_SENSOR_OUT, LOW, PULSE_TIMEOUT_US);
+    if (pulse == 0) {
+      pulse = PULSE_TIMEOUT_US;   // No pulse arrived: use the largest number
+    }
+    total += pulse;
+  }
+  return (int)(total / READS_PER_CHANNEL);
+}
+
+// Make a positive number out of any number.
+int positive(int value) {
+  if (value &lt; 0) {
+    return -value;
+  }
+  return value;
+}
+
+// Compare a reading with your numbers. Return the color number (0 to 5),
+// or -1 when no color is close enough.
+int pickColor(int red, int green, int blue) {
+  int bestColor = -1;
+  int bestDistance = 32000;
+  for (int i = 0; i &lt; NUM_COLORS; i++) {
+    // Distance = how far the three numbers are from your three numbers, added up.
+    int distance = positive(red - REF_RED[i]) + positive(green - REF_GREEN[i]) + positive(blue - REF_BLUE[i]);
+    if (distance &lt; bestDistance) {
+      bestDistance = distance;
+      bestColor = i;
+    }
+  }
+  if (bestDistance &gt; MAX_DISTANCE) {
+    return -1;
+  }
+  return bestColor;
+}
+
+void printTally() {
+  Serial.print(F(&quot;Totals:&quot;));
+  for (int i = 0; i &lt; NUM_COLORS; i++) {
+    Serial.print(F(&quot;  &quot;));
+    Serial.print(COLOR_NAME[i]);
+    Serial.print(F(&quot; &quot;));
+    Serial.print(colorCount[i]);
+  }
+  Serial.print(F(&quot;  Unknown &quot;));
+  Serial.println(unknownCount);
+}
+
+void setup() {
+  pinMode(PIN_S0, OUTPUT);
+  pinMode(PIN_S1, OUTPUT);
+  pinMode(PIN_S2, OUTPUT);
+  pinMode(PIN_S3, OUTPUT);
+  pinMode(PIN_SENSOR_OUT, INPUT);
+
+  // 20 percent scaling: S0 HIGH, S1 LOW
+  digitalWrite(PIN_S0, HIGH);
+  digitalWrite(PIN_S1, LOW);
+
+  // Write the start angles first, then attach, so the servos go straight there.
+  feedServo.write(FEED_PICKUP_ANGLE);
+  chuteServo.write(CHUTE_UNKNOWN_ANGLE);
+  feedServo.attach(PIN_FEED_SERVO);
+  chuteServo.attach(PIN_CHUTE_SERVO);
+
+  for (int i = 0; i &lt; NUM_COLORS; i++) {
+    colorCount[i] = 0;
+  }
+
+  Serial.begin(9600);
+  Serial.println(F(&quot;M&amp;M color sorter ready.&quot;));
+  if (!NUMBERS_ARE_MINE) {
+    Serial.println(F(&quot;NUMBERS_ARE_MINE is false. Only reading colors. Nothing will be sorted.&quot;));
+  }
+}
+
+void loop() {
+  // 1. Pick up one M&amp;M.
+  moveSlowly(feedServo, feedAngle, FEED_PICKUP_ANGLE);
+  delay(PICKUP_WAIT_MS);
+
+  // 2. Carry it to the sensor.
+  moveSlowly(feedServo, feedAngle, FEED_SENSOR_ANGLE);
+  delay(SENSOR_WAIT_MS);
+
+  // 3. Read red, green and blue.
+  int red = readChannel(LOW, LOW);
+  int green = readChannel(HIGH, HIGH);
+  int blue = readChannel(LOW, HIGH);
+  Serial.print(F(&quot;R=&quot;));
+  Serial.print(red);
+  Serial.print(F(&quot;  G=&quot;));
+  Serial.print(green);
+  Serial.print(F(&quot;  B=&quot;));
+  Serial.print(blue);
+
+  // 4. Decide the color.
+  int color = -1;
+  if (NUMBERS_ARE_MINE) {
+    color = pickColor(red, green, blue);
+  }
+
+  // 5. Turn the chute to that color&#x27;s cup.
+  if (color &gt;= 0) {
+    Serial.print(F(&quot;  -&gt;  &quot;));
+    Serial.println(COLOR_NAME[color]);
+    moveSlowly(chuteServo, chuteAngle, CHUTE_ANGLE[color]);
+    colorCount[color]++;
+  } else {
+    Serial.println(F(&quot;  -&gt;  Unknown&quot;));
+    moveSlowly(chuteServo, chuteAngle, CHUTE_UNKNOWN_ANGLE);
+    unknownCount++;
+  }
+  delay(CHUTE_WAIT_MS);
+
+  // 6. Move the M&amp;M on so it drops into the chute.
+  moveSlowly(feedServo, feedAngle, FEED_DROP_ANGLE);
+  delay(DROP_WAIT_MS);
+
+  // 7. Show the totals.
+  printTally();
+}
+</code></pre></details></div>
+<h3>Upload steps</h3><ol><li>Click Download on the Code tab, next to the sketch you want.</li><li>Open the file in Arduino IDE 2.</li><li>Click OK when Arduino asks to put it in a sketch folder.</li><li>Click Tools, then Board, then Arduino AVR Boards, then Arduino Nano.</li><li>Click Tools, then Processor, then ATmega328P (Old Bootloader).</li><li>Click Tools, then Port, then the port with usbserial in its name.</li><li>Click the Upload button.</li><li>Open the Serial Monitor at 9600 baud.</li></ol>
+<h3>Code from other people</h3><ul><li><a href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Carlos 3D original code (ColorSorting_CODE.ino on the Printables page)<span class="sr"> (opens in a new tab)</span></a> (License: CC BY-NC-SA)</li><li><a href="https://howtomechatronics.com/projects/arduino-color-sorter-project/" target="_blank" rel="noopener noreferrer">HowToMechatronics Arduino Color Sorter Project (original code in the article)<span class="sr"> (opens in a new tab)</span></a> (License: Author&#x27;s article)</li></ul>
+<h3>Check it works</h3><div class="table-wrap"><table><caption>Tests</caption><thead><tr><th scope="col">Test</th><th scope="col">Pass</th><th scope="col">Fail</th></tr></thead><tbody><tr><td>Both servos move when you type f60, f120, c60 and c120</td><td>Each servo turns to the angle and the Serial Monitor repeats the angle</td><td>A servo does not move, buzzes or the Nano restarts</td></tr><tr><td>The sensor numbers change with the color of the M&amp;M</td><td>Red and blue M&amp;Ms give different R, G and B numbers</td><td>All numbers are 30000 or the same for every color</td></tr><tr><td>The machine picks up 1 M&amp;M at a time for 10 turns</td><td>Exactly 1 M&amp;M reaches the sensor each turn</td><td>2 M&amp;Ms arrive together or none arrive</td></tr><tr><td>Sort 12 M&amp;Ms, 2 of each color</td><td>At least 10 of 12 land in the right cup</td><td>More than 2 land in a wrong cup</td></tr><tr><td>The Totals line adds up</td><td>The 6 color counts and Unknown add up to the number of M&amp;Ms you put in</td><td>The total is different from the number you put in</td></tr></tbody></table></div>
+<h3>If you see this, do this</h3><div class="table-wrap"><table><caption>Troubleshooting</caption><thead><tr><th scope="col">If you see</th><th scope="col">Do this</th></tr></thead><tbody><tr><td>Upload fails with not in sync or programmer is not responding</td><td>Click Tools, then Processor. Choose the other ATmega328P option. Click Upload again.</td></tr><tr><td>The Serial Monitor shows strange symbols</td><td>Choose 9600 baud in the speed menu.</td></tr><tr><td>Typing r does nothing</td><td>Choose Newline in the line ending menu. Check that the Serial Monitor is at 9600 baud.</td></tr><tr><td>Sensor lights are off</td><td>Unplug USB and the supply. Check sensor VCC goes to Nano 5V and sensor GND goes to Nano GND. If the lights stay off, ask Dad to connect the sensor LED pin to Nano 5V.</td></tr><tr><td>The sensor reads R=30000 G=30000 B=30000</td><td>Unplug USB and the supply. Check wires S0 to D2, S1 to D3, S2 to D4, S3 to D5 and OUT to D6. Push each wire in again.</td></tr><tr><td>The sensor numbers are about the same for every color</td><td>Place the M&amp;M closer to the lens, about 1 cm away. Keep the room lights the same each time.</td></tr><tr><td>A servo buzzes and does not move</td><td>Type f90 or c90. Unplug the supply from the wall. Check that the turning disc is not stuck on a printed part.</td></tr><tr><td>The Nano restarts when a servo moves</td><td>Unplug the supply from the wall. Check that the red servo wires go to the + rail and the Nano GND wire goes to the - rail. Plug in the supply again.</td></tr><tr><td>A servo moves to the wrong place or the wrong way</td><td>Type the number again. Change your angle by 5 degrees in the sketch and upload again.</td></tr><tr><td>An M&amp;M gets stuck in the feeder tube</td><td>Unplug the supply from the wall. Tap the tube gently. Tell Dad if it stays stuck.</td></tr><tr><td>2 M&amp;Ms drop together</td><td>Ask Dad to check the pocket depth against your M&amp;M thickness. Write down both numbers.</td></tr><tr><td>Many M&amp;Ms show Unknown</td><td>Change MAX_DISTANCE in the sketch to a bigger number, such as 60. Upload again.</td></tr><tr><td>Many M&amp;Ms go to the wrong cup</td><td>Change MAX_DISTANCE to a smaller number, such as 25. Read the colors again with sorter-calibrate. Upload again.</td></tr><tr><td>Brown and orange get mixed up</td><td>Read 5 more brown and 5 more orange M&amp;Ms. Write down the middle numbers again. Upload again.</td></tr></tbody></table></div>
+<h3>Make it yours</h3>
+<div class="card"><h4>A seventh cup for Unknown</h4><p>Make the machine put unrecognized M&amp;Ms in their own cup.</p><details><summary>Show a hint</summary><p>Find CHUTE_UNKNOWN_ANGLE. Use sorter-calibrate to find an angle for a new cup.</p></details></div>
+<div class="card"><h4>Faster sorter</h4><p>Make the machine sort one M&amp;M in under 8 seconds without any wrong ones.</p><details><summary>Show a hint</summary><p>Find the lines that start with const int and end with _WAIT_MS. Make the numbers smaller, one at a time.</p></details></div>
+<div class="card"><h4>Stop after 30</h4><p>Make the machine stop after it sorts 30 M&amp;Ms and print Done.</p><details><summary>Show a hint</summary><p>Add a counter variable. Add 1 each turn. Use an if with a while (true) loop to stop.</p></details></div>
+<div class="card"><h4>Sort something else</h4><p>Sort another small candy by color. Write down new numbers.</p><details><summary>Show a hint</summary><p>Run sorter-calibrate again. Check that the candy fits the tube first.</p></details></div>
+<h3>Show it off</h3><ul><li>Put the machine on a table near a power outlet. Put the 6 cups in order.</li><li>Ask Dad to plug in the USB cable and then the power supply.</li><li>Put 12 M&amp;Ms in the feeder tube. Tell your audience the order of the colors.</li><li>Show the Serial Monitor Totals line while the machine sorts.</li><li>Remind everyone that these M&amp;Ms are not for eating. Share candy from the FOR EATING bowl.</li></ul></section>
+<section><h2>Words to know</h2><dl class="glossary"><dt>Color sensor</dt><dd>A small board that measures how much red, green and blue light bounces off an object. This project uses a TCS3200.</dd><dt>Raw reading</dt><dd>A number straight from the sensor before the code decides a color. A smaller number means more of that color.</dd><dt>Calibrate</dt><dd>Measure real readings from your own machine, then write them in the code so it matches your machine.</dd><dt>Serial Monitor</dt><dd>A window in Arduino IDE that shows messages from the Nano and lets you type letters to the Nano.</dd><dt>FEED servo</dt><dd>The top servo. Its turning disc carries each M&amp;M from the tube to the sensor and then to the chute.</dd><dt>CHUTE servo</dt><dd>The bottom servo. It turns the chute so the M&amp;M falls into the right cup.</dd><dt>Breadboard rail</dt><dd>A long row of connected holes along the edge of a breadboard, used for power (+) or ground (-).</dd><dt>Distance (in the sketch)</dt><dd>How far a reading is from your numbers for a color. The smallest distance wins unless it is bigger than MAX_DISTANCE.</dd></dl></section>
+<section><h2>Sources and licenses</h2><ul><li><a href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">Color Sorting Machine | Arduino Controlled by Carlos 3D (Printables 31861)<span class="sr"> (opens in a new tab)</span></a>. License: CC BY-NC-SA, Printed parts, wiring diagram, original code. Remix of the HowToMechatronics sorter.</li><li><a href="https://howtomechatronics.com/projects/arduino-color-sorter-project/" target="_blank" rel="noopener noreferrer">Arduino Color Sorter Project by Dejan Nedelkovski (HowToMechatronics)<span class="sr"> (opens in a new tab)</span></a>. License: Article and code by the author, How the sorter works. Approach used for our own sketches. We do not copy the code.</li><li><a href="https://www.youtube.com/watch?v=g3i51hdfLaw" target="_blank" rel="noopener noreferrer">HowToMechatronics video: Arduino Color Sorter Project<span class="sr"> (opens in a new tab)</span></a>. License: YouTube standard license, Video of how it works</li><li><a href="https://www.youtube.com/watch?v=vOLTPEVGzjM" target="_blank" rel="noopener noreferrer">Carlos 3D video: 3D Printed Color Sorting Machine<span class="sr"> (opens in a new tab)</span></a>. License: YouTube standard license, The machine you build, running (4 min 35 s, music only)</li><li><a href="https://howtomechatronics.com/tutorials/arduino/arduino-color-sensing-tutorial-tcs230-tcs3200-color-sensor/" target="_blank" rel="noopener noreferrer">HowToMechatronics: TCS3200 color sensor guide<span class="sr"> (opens in a new tab)</span></a>. License: Article by the author, How the color sensor works</li></ul></section>
+<details class="notes-for-adult"><summary>Notes for Dad</summary><h3>Before you start</h3><div class="table-wrap"><table><caption>Prep tasks</caption><thead><tr><th scope="col">Task</th><th scope="col">Detail</th><th scope="col">Minutes</th></tr></thead><tbody><tr><td>Download the print files</td><td>Open <a class="url" href="https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled" target="_blank" rel="noopener noreferrer">https://www.printables.com/model/31861-color-sorting-machine-arduino-controlled</a> in a browser. Click the Files tab. Download these 13 STL files into Downloads/Eli-Maker-Lab/print-files/sorter/: base-for-skittles, main_disc, ramp_adapt, feeder_clamp, ramp_main, feeder_main, turning_disc_servo, support_main_servo, support_servo, support_feeder, support_mainsensor, support_main, support_sensor. Do not use Supports_all.stl (it repeats the six support parts).</td><td>10</td></tr><tr><td>Check the FEED servo size against the printed support</td><td>The cart lists 2 SG90 servos for this project. The file support_main_servo.stl has a pocket about 20 mm wide, which fits a large servo (MG996R size), and the designer&#x27;s code header lists one SG90 and one MG995. Open support_main_servo.stl in Bambu Studio, measure the pocket, and compare it with the servos. If it is the large size, use the spare MG996R from the arm&#x27;s 4-pack for FEED and an SG90 for CHUTE. Mark the servos FEED and CHUTE in bag 2.</td><td>20</td></tr><tr><td>Buy candy, bowls and a ruler</td><td>Buy 2 bags of plain M&amp;Ms. Find 2 bowls, 2 labels and a ruler with millimeter marks. Put them in bags 1 and 3. Bag 1 holds 12 clean M&amp;Ms, 2 of each color.</td><td>15</td></tr><tr><td>Test the color sensor</td><td>The board test does not cover the TCS3200. Wire the sensor, Nano and breadboard as in the Wiring section, upload sorter-calibrate, type r with a red and a blue M&amp;M in front of the lens, and check that the numbers change. Check that the 4 white lights turn on.</td><td>20</td></tr><tr><td>Optional: test-print support_main_servo</td><td>Print support_main_servo.stl alone in PLA (about 1 hour) and try the FEED servo in it before Christmas. This is the part most likely not to fit.</td><td>60</td></tr><tr><td>Optional: dry-fit the machine once</td><td>Carlos 3D&#x27;s page has no written assembly steps (only the video). Print all parts once, dry-fit them, and note the order of the joints and the glue spots. Then update session 4 of this guide.</td><td>120</td></tr><tr><td>Find 6 small cups</td><td>The base-for-skittles file is 210 x 105 x 30 mm. The designer&#x27;s code sorts 5 colors, so the base may have only 5 spaces. Find 6 small cups that fit under the ramp. Put them in bag 3.</td><td>10</td></tr><tr><td>Set the power supply aside for this project</td><td>The 5 V 6 A supply and the screw-terminal adapter are shared. Put them in bag 7 when Eli reaches this project and check that the adapter terminals are marked + and -.</td><td>5</td></tr></tbody></table></div><h3>Not yet checked on real hardware</h3><div class="table-wrap"><table><caption>To verify</caption><thead><tr><th scope="col">Item</th><th scope="col">Why</th><th scope="col">How</th></tr></thead><tbody><tr><td>Which servos the design needs</td><td>The cart lists 2 SG90. Carlos 3D&#x27;s code header lists one SG90 and one MG995, and the support_main_servo.stl pocket is about 20 mm wide. A pocket that wide fits a large servo. Not confirmed with a real print.</td><td>Measure the pocket in Bambu Studio. If it is 20 mm wide, use the spare MG996R as the FEED servo. The arm needs 3 of the 4 MG996R in the cart.</td></tr><tr><td>Assembly order, joints and fasteners</td><td>The Printables page has no written assembly guide. Comments on the page say there is only the video, and the video has music only. Screw sizes and glue spots are not documented.</td><td>Print and dry-fit the machine once. Write the order of the joints and the glue spots. Update session 4. Session 4 steps are written from the part names and the video.</td></tr><tr><td>Which support holds which part</td><td>File names like support_main, support_mainsensor, support_sensor and support_feeder are not described by the designer. Session 4 names the support for each servo from the file names.</td><td>Dry-fit the parts and compare with the photos on the Printables page.</td></tr><tr><td>Number of cup exits on the ramp</td><td>The designer&#x27;s code sorts 5 colors (Skittles). M&amp;Ms need 6. The ramp_main part may have only 5 exits.</td><td>Dry-fit ramp_main. Count the exits. If there are 5, set CHUTE_UNKNOWN_ANGLE and Brown to the same exit, or ask Claude for a change.</td></tr><tr><td>Which parts go on which horn</td><td>Session 4 puts turning_disc_servo on the FEED horn and ramp_adapt with ramp_main on the CHUTE horn. This is read from the file names, the part sizes (ramp_adapt is the same width as ramp_main) and the designer&#x27;s code. It is not confirmed.</td><td>Dry-fit the parts and compare with the video and the Printables photos.</td></tr><tr><td>The candy pocket exists in turning_disc_servo</td><td>Session 4 and 5 talk about a candy pocket in the turning disc. This is assumed from how the designer&#x27;s code moves one candy to three positions.</td><td>Look at the printed turning_disc_servo. Fix the words in the steps if there is no pocket.</td></tr><tr><td>Candy pocket depth against M&amp;M thickness</td><td>The design was made for Skittles. M&amp;Ms are a different shape.</td><td>Print the test plate. Place an M&amp;M in the pocket of turning_disc_servo. Check that exactly one fits.</td></tr><tr><td>Feeder tube inside width</td><td>The tube measures about 15 mm inside in the STL file (read from the model). An M&amp;M should fit but may jam.</td><td>Run the tube test in session 2 with 5 M&amp;Ms.</td></tr><tr><td>Starting servo angles</td><td>The numbers 165, 92, 12 for the FEED servo and 14 to 164 for the chute come from Carlos 3D&#x27;s code. Your machine can be different.</td><td>Session 5 finds your own numbers with sorter-calibrate.</td></tr><tr><td>Print settings and supports</td><td>The Printables page gives no print settings, time or grams. Grams here are estimates from the volume of each STL file. Time is not known.</td><td>Bambu Studio shows the real time and grams. Dad checks the preview for parts that need supports.</td></tr><tr><td>Supports_all.stl repeats the six support parts</td><td>The volume of Supports_all.stl equals the six support parts added up. Not checked by eye.</td><td>Open Supports_all.stl and the six support files in Bambu Studio and compare.</td></tr><tr><td>Sensor white lights</td><td>On some TCS3200 boards the LED pin must be connected for the lights to turn on. The designer&#x27;s wiring leaves it empty.</td><td>Check that the 4 white lights turn on in the sensor test. If not, connect the LED pin to 5V.</td></tr><tr><td>Sensor board pin layout</td><td>The pin names and the order on the board in your bag may differ from the designer&#x27;s picture.</td><td>Read the names printed on the board. Do not go by the position in the picture.</td></tr><tr><td>Breadboard rails and the Nano</td><td>Some breadboards have rails with a gap in the middle. A Nano on the breadboard leaves few free holes next to each pin.</td><td>Check with a real build. Use the jumper wires from the ELEGOO set.</td></tr><tr><td>Jumper wire in the screw terminal</td><td>The thin metal end of a jumper wire may not be held tight by the adapter terminal.</td><td>Pull on each wire after tightening. If it comes out, strip a short piece of wire and use that.</td></tr><tr><td>Jumper wire colors</td><td>Brown, red, orange and black jumper wires are expected in the ELEGOO set. Not confirmed.</td><td>Check the colors in the set. Use other colors and write them on the notes page if needed.</td></tr><tr><td>Servo behavior when it starts</td><td>The sketches write the start angle before attaching, so the servos should go straight there. Not tested on hardware.</td><td>Watch the first power-up. Be ready to unplug the supply from the wall.</td></tr><tr><td>Sketches were not compiled or run</td><td>Only a syntax check with a stub on a Mac. No Arduino compile and no hardware test.</td><td>Upload both sketches to a real Nano and test before Christmas.</td></tr><tr><td>Sensor readings for a red M&amp;M</td><td>The note that R is the smallest number for a red M&amp;M is expected from how the sensor works. Not measured.</td><td>Check in the sensor test. Update the text if it is different.</td></tr><tr><td>Menu names in Bambu Studio</td><td>The menu names and the profile name 0.20mm Standard are written from memory of Bambu Studio, not checked against the installed version.</td><td>Check with the installed Bambu Studio and fix the words in session 2.</td></tr><tr><td>Print file page links</td><td>The Printables page returns a bot check to scripts. The page was confirmed through its public API and a web search, not opened in a browser.</td><td>Open the Printables link in a browser and check that it loads.</td></tr></tbody></table></div></details>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><img class="foot-mark" src="../assets/brand/switchyard-icon.svg" alt="" width="40" height="40"><p><span class="sy-id">SWITCHYARD / BUILD / WIRE / CODE</span><br>Made for Eli by Dad.</p></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

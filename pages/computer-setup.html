@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Computer setup | Switchyard</title>
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site-header print-hide">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/brand/masthead.svg" alt="Switchyard home" width="322" height="72"></a>
+<nav aria-label="Main">
+<a class="navlink" href="../index.html">Home</a>
+<details class="menu"><summary>Projects</summary><ul><li><a href="../p/otto.html">Otto walking robot</a></li><li><a href="../p/vault.html">Secret-knock vault</a></li><li><a href="../p/solder.html">Learn to solder</a></li><li><a href="../p/rover.html">Obstacle rover</a></li><li><a href="../p/arm.html">Robot arm (EEZYbotARM Mk2)</a></li><li><a href="../p/sorter.html">M&amp;M color sorter</a></li><li><a href="../p/claw.html">Claw machine</a></li></ul></details><details class="menu"><summary>Help pages</summary><ul><li><a href="../pages/start.html">Start here</a></li><li><a href="../pages/computer-setup.html">Computer setup</a></li><li><a href="../pages/printing.html">Printing</a></li><li><a href="../pages/tools.html">Tools</a></li><li><a href="../pages/safety.html">Safety</a></li><li><a href="../pages/glossary.html">Glossary</a></li><li><a href="../pages/parent.html">For {adult}</a></li></ul></details>
+</nav>
+</div>
+</header>
+<main id="main" data-guide="common-computer-setup">
+<div class="wrap">
+<div class="project-head"><h1>Computer setup</h1><p class="lead">Do this once, on the Mac, with Dad nearby. You install the Arduino IDE, point it at your Nano, upload the Blink example and open the Serial Monitor. After this, every project can upload code.</p><div class="progress print-hide"><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><span class="bar-fill"></span></div><p class="bar-text">0 of 40 steps done</p><p class="storage-warning" role="status" hidden>Your checkmarks cannot be saved in this browser. They still work until you close this page.</p><button type="button" class="btn btn-secondary print-hide" data-reset>Reset my checkmarks</button></div></div><h2>Before you start</h2>
+<p>Time: about 60 minutes. Stopping point: the Nano is unplugged and in its bag, and Arduino IDE is installed.</p><p>You need: the Mac, a Nano, a USB-A to USB-C cable that carries data (the one that came with the Nano), and a USB-C to USB-A adapter if the Mac has only USB-C ports.</p>
+<ul><li>Official Arduino guide to downloading and installing IDE 2: <a class="url" href="https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/" target="_blank" rel="noopener noreferrer">https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/</a></li><li>Official Arduino guide to uploading a sketch: <a class="url" href="https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-uploading-a-sketch/" target="_blank" rel="noopener noreferrer">https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-uploading-a-sketch/</a></li><li>Official Arduino guide to the Serial Monitor: <a class="url" href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-monitor/" target="_blank" rel="noopener noreferrer">https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-monitor/</a></li><li>Official Arduino Blink example: <a class="url" href="https://docs.arduino.cc/built-in-examples/basics/Blink/" target="_blank" rel="noopener noreferrer">https://docs.arduino.cc/built-in-examples/basics/Blink/</a></li><li>Beginner video: <a class="url" href="https://www.youtube.com/watch?v=nQlj1Njrfxo" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=nQlj1Njrfxo</a></li></ul>
+<h2>Install Arduino IDE 2, set up the Nano, upload Blink</h2>
+
+
+<article class="step" id="step-1">
+<div class="step-num" aria-hidden="true">1</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 1: </span>Open the Arduino download page</h3>
+<p class="step-action">Open this page in your browser: <a class="url" href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer">https://www.arduino.cc/en/software</a></p>
+<p class="note see"><strong>You should see:</strong> The Arduino software page opens. It has download buttons for Windows, macOS and Linux.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/" target="_blank" rel="noopener noreferrer">Picture: Arduino docs: Downloading and installing IDE 2<span class="sr"> (opens in a new tab)</span></a><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=nQlj1Njrfxo" target="_blank" rel="noopener noreferrer">Video: Arduino for Beginners: IDE, LED Blink and Serial Monitor (video; it shows an Uno, your Nano uses the board steps on this page)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:1"><span class="t-off">Mark step 1 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-2">
+<div class="step-num" aria-hidden="true">2</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 2: </span>Ask which Mac you have</h3>
+<p class="step-action">Ask Dad if this Mac has an Apple chip or an Intel chip.</p>
+<p class="note see"><strong>You should see:</strong> Dad tells you Apple chip or Intel chip. Write the answer on paper.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> Dad can find it in the Apple menu under About This Mac.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:2"><span class="t-off">Mark step 2 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-3">
+<div class="step-num" aria-hidden="true">3</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 3: </span>Click the macOS download</h3>
+<p class="step-action">Click the macOS download button that matches your chip.</p>
+<p class="note see"><strong>You should see:</strong> A popup may ask for a donation. A download starts after you choose to download without donating.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:3"><span class="t-off">Mark step 3 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-4">
+<div class="step-num" aria-hidden="true">4</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 4: </span>Wait for the download</h3>
+<p class="step-action">Wait until the download finishes. It is a large file.</p>
+<p class="note see"><strong>You should see:</strong> The browser shows the file in Downloads, with a name that starts with arduino-ide.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:4"><span class="t-off">Mark step 4 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-5">
+<div class="step-num" aria-hidden="true">5</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 5: </span>Open the downloaded file</h3>
+<p class="step-action">Open the Downloads folder and double-click the Arduino IDE file.</p>
+<p class="note see"><strong>You should see:</strong> A window opens, or the Arduino IDE app opens, depending on the file type.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:5"><span class="t-off">Mark step 5 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-6">
+<div class="step-num" aria-hidden="true">6</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 6: </span>Move Arduino IDE to Applications</h3>
+<p class="step-action">Drag the Arduino IDE icon onto the Applications folder icon, if you see both icons.</p>
+<p class="note see"><strong>You should see:</strong> The Arduino IDE icon copies into your Applications folder.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:6"><span class="t-off">Mark step 6 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-7">
+<div class="step-num" aria-hidden="true">7</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 7: </span>Open Arduino IDE</h3>
+<p class="step-action">Open the Applications folder and double-click Arduino IDE.</p>
+<p class="note see"><strong>You should see:</strong> The Arduino IDE window opens. A first-time message may ask if you are sure you want to open it.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad reads any message on the screen, clicks Open and types the computer password if it asks. About 2 minutes.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:7"><span class="t-off">Mark step 7 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-8">
+<div class="step-num" aria-hidden="true">8</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 8: </span>Wait for the first start</h3>
+<p class="step-action">Wait while Arduino IDE finishes its first start.</p>
+<p class="note see"><strong>You should see:</strong> The window shows a code area with two lines: void setup and void loop. Nothing is red.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:8"><span class="t-off">Mark step 8 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-9">
+<div class="step-num" aria-hidden="true">9</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 9: </span>Take out the Nano</h3>
+<p class="step-action">Take out one Nano and one USB-A to USB-C cable from your Nano pack.</p>
+<p class="note see"><strong>You should see:</strong> You hold a small blue board with pins and a cable with a small flat plug on one end.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:9"><span class="t-off">Mark step 9 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-10">
+<div class="step-num" aria-hidden="true">10</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 10: </span>Plug the cable into the Nano</h3>
+<p class="step-action">Plug the small end of the cable into the Nano&#x27;s USB socket.</p>
+<p class="note see"><strong>You should see:</strong> The plug clicks in. The Nano has no other wires on it.</p>
+<p class="note warning"><strong>Warning:</strong> Plug in the Nano with nothing else attached to it.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:10"><span class="t-off">Mark step 10 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-11">
+<div class="step-num" aria-hidden="true">11</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 11: </span>Plug the cable into the computer</h3>
+<p class="step-action">Plug the large end of the cable into a USB port on your computer.</p>
+<p class="note see"><strong>You should see:</strong> A small light on the Nano turns on. If your computer has only USB-C ports, use the USB-C to USB-A adapter.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:11"><span class="t-off">Mark step 11 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-12">
+<div class="step-num" aria-hidden="true">12</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 12: </span>Open the Board menu</h3>
+<p class="step-action">In Arduino IDE, click Tools, then Board, then Arduino AVR Boards.</p>
+<p class="note see"><strong>You should see:</strong> A list of boards opens. One of them is Arduino Nano.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-uploading-a-sketch/" target="_blank" rel="noopener noreferrer">Picture: Arduino docs: Uploading a sketch<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:12"><span class="t-off">Mark step 12 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-13">
+<div class="step-num" aria-hidden="true">13</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 13: </span>Choose the Nano</h3>
+<p class="step-action">Click Arduino Nano in the list.</p>
+<p class="note see"><strong>You should see:</strong> The Tools menu now says Board: Arduino Nano.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:13"><span class="t-off">Mark step 13 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-14">
+<div class="step-num" aria-hidden="true">14</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 14: </span>Open the Processor menu</h3>
+<p class="step-action">Click Tools, then Processor.</p>
+<p class="note see"><strong>You should see:</strong> A short list opens with ATmega328P and ATmega328P (Old Bootloader).</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:14"><span class="t-off">Mark step 14 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-15">
+<div class="step-num" aria-hidden="true">15</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 15: </span>Choose the Old Bootloader</h3>
+<p class="step-action">Click ATmega328P (Old Bootloader).</p>
+<p class="note see"><strong>You should see:</strong> The Tools menu says Processor: ATmega328P (Old Bootloader).</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Your ELEGOO Nano needs this choice. The other choice often gives the error not in sync.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:15"><span class="t-off">Mark step 15 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-16">
+<div class="step-num" aria-hidden="true">16</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 16: </span>Open the Port menu</h3>
+<p class="step-action">Click Tools, then Port.</p>
+<p class="note see"><strong>You should see:</strong> A list opens. One item has the word usbserial in its name.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:16"><span class="t-off">Mark step 16 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-17">
+<div class="step-num" aria-hidden="true">17</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 17: </span>Choose the usbserial port</h3>
+<p class="step-action">Click the port that has usbserial in its name.</p>
+<p class="note see"><strong>You should see:</strong> A check mark appears next to that port. The bottom right of the window shows Arduino Nano on that port.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> No usbserial port? Go to the CH340 driver steps below.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:17"><span class="t-off">Mark step 17 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-18">
+<div class="step-num" aria-hidden="true">18</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 18: </span>Open the Blink example</h3>
+<p class="step-action">Click File, then Examples, then 01.Basics, then Blink.</p>
+<p class="note see"><strong>You should see:</strong> A new window opens with code that starts with a comment about turning an LED on and off.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://docs.arduino.cc/built-in-examples/basics/Blink/" target="_blank" rel="noopener noreferrer">Picture: Arduino docs: Blink example<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:18"><span class="t-off">Mark step 18 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-19">
+<div class="step-num" aria-hidden="true">19</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 19: </span>Click Upload</h3>
+<p class="step-action">Click the Upload button. It is the round button with a right arrow, at the top left.</p>
+<p class="note see"><strong>You should see:</strong> The bottom of the window says Compiling, then Uploading, then Done uploading.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-uploading-a-sketch/" target="_blank" rel="noopener noreferrer">Picture: Arduino docs: Uploading a sketch<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:19"><span class="t-off">Mark step 19 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-20">
+<div class="step-num" aria-hidden="true">20</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 20: </span>Look at the Nano</h3>
+<p class="step-action">Look at the small orange light on the Nano marked L.</p>
+<p class="note see"><strong>You should see:</strong> The orange light turns on for 1 second, then off for 1 second, over and over.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:20"><span class="t-off">Mark step 20 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-21">
+<div class="step-num" aria-hidden="true">21</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 21: </span>Find the delay lines</h3>
+<p class="step-action">In the Blink window, find the two lines that say delay(1000).</p>
+<p class="note see"><strong>You should see:</strong> You see delay(1000) twice. Each one means wait 1000 thousandths of a second, which is 1 second.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:21"><span class="t-off">Mark step 21 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-22">
+<div class="step-num" aria-hidden="true">22</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 22: </span>Change one number</h3>
+<p class="step-action">Click after the first 1000. Delete it and type 200.</p>
+<p class="note see"><strong>You should see:</strong> The first line reads delay(200). The second line still reads delay(1000).</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:22"><span class="t-off">Mark step 22 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-23">
+<div class="step-num" aria-hidden="true">23</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 23: </span>Upload the change</h3>
+<p class="step-action">Click the Upload button again.</p>
+<p class="note see"><strong>You should see:</strong> The bottom says Done uploading. The orange light now stays on for a short time and off for 1 second.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> Try 200 in both lines. The light blinks fast.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:23"><span class="t-off">Mark step 23 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-24">
+<div class="step-num" aria-hidden="true">24</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 24: </span>Open the Serial example</h3>
+<p class="step-action">Click File, then Examples, then 01.Basics, then AnalogReadSerial.</p>
+<p class="note see"><strong>You should see:</strong> A new window opens. The code has the line Serial.begin(9600).</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> 9600 is the speed. The Serial Monitor must use the same speed.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:24"><span class="t-off">Mark step 24 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-25">
+<div class="step-num" aria-hidden="true">25</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 25: </span>Upload the Serial example</h3>
+<p class="step-action">Click the Upload button.</p>
+<p class="note see"><strong>You should see:</strong> The bottom says Done uploading.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:25"><span class="t-off">Mark step 25 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-26">
+<div class="step-num" aria-hidden="true">26</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 26: </span>Open the Serial Monitor</h3>
+<p class="step-action">Click the Serial Monitor button. It is the magnifying glass at the top right.</p>
+<p class="note see"><strong>You should see:</strong> A panel opens at the bottom. It may show numbers or strange symbols.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-monitor/" target="_blank" rel="noopener noreferrer">Picture: Arduino docs: Serial Monitor<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:26"><span class="t-off">Mark step 26 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-27">
+<div class="step-num" aria-hidden="true">27</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 27: </span>Set the speed to 9600</h3>
+<p class="step-action">Find the speed dropdown at the bottom right of the panel. Choose 9600 baud.</p>
+<p class="note see"><strong>You should see:</strong> The panel shows a column of numbers between 0 and 1023. A new number appears every moment.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Strange symbols mean the speed is wrong. Choose 9600 baud.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:27"><span class="t-off">Mark step 27 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-28">
+<div class="step-num" aria-hidden="true">28</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 28: </span>Touch the A0 pin</h3>
+<p class="step-action">Touch one finger to the pin marked A0 on the Nano.</p>
+<p class="note see"><strong>You should see:</strong> The numbers in the Serial Monitor jump to different values.</p>
+<p class="note warning"><strong>Warning:</strong> Touch only the pin marked A0, and keep the Nano on the table.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:28"><span class="t-off">Mark step 28 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-29">
+<div class="step-num" aria-hidden="true">29</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 29: </span>Close the Serial Monitor</h3>
+<p class="step-action">Click the X on the Serial Monitor tab.</p>
+<p class="note see"><strong>You should see:</strong> The panel closes. The code window is visible again.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:29"><span class="t-off">Mark step 29 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-30">
+<div class="step-num" aria-hidden="true">30</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 30: </span>Unplug the Nano</h3>
+<p class="step-action">Unplug the cable from the computer, then from the Nano.</p>
+<p class="note see"><strong>You should see:</strong> The small light on the Nano goes off. The Nano goes back in its bag.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:30"><span class="t-off">Mark step 30 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<h2>If there is no usbserial port: the CH340 driver</h2>
+<p>Your ELEGOO Nano talks to the computer through a chip called CH340. Newer Macs often work with no driver. If the Port menu has no usbserial port, try these steps in order.</p>
+
+<article class="step" id="step-31">
+<div class="step-num" aria-hidden="true">31</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 31: </span>Try a different cable</h3>
+<p class="step-action">Unplug the cable. Plug in a different USB-A to USB-C cable that came with a Nano.</p>
+<p class="note see"><strong>You should see:</strong> The small light on the Nano turns on. Some cables only charge and carry no data.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:31"><span class="t-off">Mark step 31 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-32">
+<div class="step-num" aria-hidden="true">32</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 32: </span>Check the Port menu again</h3>
+<p class="step-action">Click Tools, then Port.</p>
+<p class="note see"><strong>You should see:</strong> One item has the word usbserial in its name. If it does, go back to the Port steps above.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:32"><span class="t-off">Mark step 32 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-33">
+<div class="step-num" aria-hidden="true">33</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 33: </span>Open the SparkFun driver guide</h3>
+<p class="step-action">Open this page: <a class="url" href="https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all" target="_blank" rel="noopener noreferrer">https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all</a></p>
+<p class="note see"><strong>You should see:</strong> The page is titled How to Install CH340 Drivers. It has a section for Mac.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all" target="_blank" rel="noopener noreferrer">Picture: SparkFun: How to Install CH340 Drivers<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:33"><span class="t-off">Mark step 33 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-34">
+<div class="step-num" aria-hidden="true">34</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 34: </span>Install the driver</h3>
+<p class="step-action">Ask Dad to follow the Mac section of the SparkFun guide.</p>
+<p class="note see"><strong>You should see:</strong> Dad installs the driver and types the computer password. The guide may say to restart the Mac.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad does the whole driver install and password steps. About 15 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Do not plug the Nano in while Dad installs the driver, if the SparkFun guide says to wait.</p>
+<p class="step-meta">About 15 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:34"><span class="t-off">Mark step 34 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-35">
+<div class="step-num" aria-hidden="true">35</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 35: </span>Plug in the Nano again</h3>
+<p class="step-action">Unplug the Nano. Plug it in again, then open Tools, then Port.</p>
+<p class="note see"><strong>You should see:</strong> An item with the word usbserial appears in the Port list.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:35"><span class="t-off">Mark step 35 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<h2>Use a sketch from this website</h2>
+<p>Every sketch on the website has a Download button on the project&#x27;s Code tab. Use the same steps every time.</p>
+
+<article class="step" id="step-36">
+<div class="step-num" aria-hidden="true">36</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 36: </span>Click Download</h3>
+<p class="step-action">On the project&#x27;s Code tab, click the Download button next to the sketch.</p>
+<p class="note see"><strong>You should see:</strong> A file that ends in .ino goes into your Downloads folder.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:36"><span class="t-off">Mark step 36 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-37">
+<div class="step-num" aria-hidden="true">37</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 37: </span>Open the file</h3>
+<p class="step-action">Open Arduino IDE 2. Click File, then Open, and choose the .ino file in Downloads.</p>
+<p class="note see"><strong>You should see:</strong> Arduino IDE opens a window with the sketch code.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:37"><span class="t-off">Mark step 37 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-38">
+<div class="step-num" aria-hidden="true">38</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 38: </span>Click OK</h3>
+<p class="step-action">Click OK when Arduino asks to put the file in a sketch folder.</p>
+<p class="note see"><strong>You should see:</strong> The sketch opens in a new window. The tab has the sketch name.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Arduino needs every sketch to live in a folder with the same name. OK makes that folder for you.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:38"><span class="t-off">Mark step 38 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-39">
+<div class="step-num" aria-hidden="true">39</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 39: </span>Check Board and Port</h3>
+<p class="step-action">Click Tools. Check that Board, Processor and Port are the same as in the steps above.</p>
+<p class="note see"><strong>You should see:</strong> Board says Arduino Nano. Processor says ATmega328P (Old Bootloader). Port says usbserial.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> The rover uses an Arduino Uno. Its guide says to choose Arduino Uno and skip the Processor line.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:39"><span class="t-off">Mark step 39 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-40">
+<div class="step-num" aria-hidden="true">40</div>
+<div class="step-main">
+<h3 class="step-title"><span class="sr">Step 40: </span>Click Upload</h3>
+<p class="step-action">Click the Upload button.</p>
+<p class="note see"><strong>You should see:</strong> The bottom says Done uploading.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:common-computer-setup:40"><span class="t-off">Mark step 40 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<h2>If you see this, do this</h2>
+
+<ul><li>Error says not in sync or programmer is not responding: click Tools, then Processor, and choose the other ATmega328P choice. Upload again.</li><li>Serial Monitor shows strange symbols: set the speed dropdown to 9600 baud.</li><li>The Port menu is greyed out: unplug the cable and plug it in again.</li><li>Upload fails with a permission or port error: unplug the Nano, close the Serial Monitor, plug it in again and choose the port again.</li><li>The Nano light never turns on: try another cable, then ask Dad.</li></ul>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><img class="foot-mark" src="../assets/brand/switchyard-icon.svg" alt="" width="40" height="40"><p><span class="sy-id">SWITCHYARD / BUILD / WIRE / CODE</span><br>Made for Eli by Dad.</p></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

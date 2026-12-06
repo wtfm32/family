@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Obstacle rover | Switchyard</title>
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site-header print-hide">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/brand/masthead.svg" alt="Switchyard home" width="322" height="72"></a>
+<nav aria-label="Main">
+<a class="navlink" href="../index.html">Home</a>
+<details class="menu"><summary>Projects</summary><ul><li><a href="../p/otto.html">Otto walking robot</a></li><li><a href="../p/vault.html">Secret-knock vault</a></li><li><a href="../p/solder.html">Learn to solder</a></li><li><a href="../p/rover.html">Obstacle rover</a></li><li><a href="../p/arm.html">Robot arm (EEZYbotARM Mk2)</a></li><li><a href="../p/sorter.html">M&amp;M color sorter</a></li><li><a href="../p/claw.html">Claw machine</a></li></ul></details><details class="menu"><summary>Help pages</summary><ul><li><a href="../pages/start.html">Start here</a></li><li><a href="../pages/computer-setup.html">Computer setup</a></li><li><a href="../pages/printing.html">Printing</a></li><li><a href="../pages/tools.html">Tools</a></li><li><a href="../pages/safety.html">Safety</a></li><li><a href="../pages/glossary.html">Glossary</a></li><li><a href="../pages/parent.html">For {adult}</a></li></ul></details>
+</nav>
+</div>
+</header>
+<main id="main" data-guide="rover">
+<div class="wrap">
+<div class="project-head">
+<div class="proj-eyebrow"><img class="proj-icon" src="../assets/brand/icons/project-02.svg" alt="" width="56" height="56"><p class="sy-id">PROJECT 02 / BUILD + DRIVE / BUILD 4 OF 7</p></div>
+<h1>Obstacle rover</h1>
+<p class="tagline">A 4-wheel car that drives, stops before a wall, looks left and right, and turns to the side with more room.</p>
+<p class="lead"><strong>Goal:</strong> By the end of this project, your rover drives across the floor, stops before it hits a box, looks both ways and turns toward the clearer side.</p>
+<h2>You will learn</h2><ul class="learn"><li>How a motor shield lets a small board run 4 motors</li><li>How an ultrasonic sensor measures distance with sound</li><li>How a servo turns the sensor left and right</li><li>How code makes a decision: drive, stop, look, turn</li></ul>
+<div class="facts-grid"><div class="fact"><b>Time</b>4 sessions, about 120 minutes each</div><div class="fact"><b>Electronics</b><span class="dots" aria-hidden="true">●●●○○</span> 3 of 5</div><div class="fact"><b>Code</b><span class="dots" aria-hidden="true">●●●○○</span> 3 of 5</div></div>
+<div class="btn-row"><button type="button" class="btn btn-secondary print-hide-js" data-print>Print this guide</button></div>
+<div class="progress print-hide"><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="154" aria-valuenow="0"><span class="bar-fill"></span></div><p class="bar-text">0 of 154 steps done</p><p class="storage-warning" role="status" hidden>Your checkmarks cannot be saved in this browser. They still work until you close this page.</p><button type="button" class="btn btn-secondary print-hide" data-reset>Reset my checkmarks</button></div>
+</div>
+<div class="tablist" role="tablist" aria-label="Guide sections"><button type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true" tabindex="0" data-tab="build">Build</button><button type="button" role="tab" id="tab-wiring" aria-controls="panel-wiring" aria-selected="false" tabindex="-1" data-tab="wiring">Wiring</button><button type="button" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1" data-tab="code">Code</button></div>
+<section class="panel" id="panel-build" role="tabpanel" aria-labelledby="tab-build" data-panel="build"><h2 class="panel-title">Build</h2>
+<h3>What's in the bin</h3>
+<div class="table-wrap"><table><caption>Print list</caption><thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">Material</th><th scope="col">Grams</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>Bottom plate group (3MF plate 1)</td><td>1</td><td>PETG</td><td>77</td><td>Designer&#x27;s PLA figure: 77 g, about 2.3 hours on the H2S profile. PETG takes 15 to 30 percent longer.</td></tr><tr><td>Top plate group (3MF plate 2)</td><td>1</td><td>PETG</td><td>63</td><td>Designer&#x27;s PLA figure: 63 g, about 1.8 hours on the H2S profile.</td></tr><tr><td>HC-SR04 sensor mount</td><td>1</td><td>PETG</td><td>None</td><td>Small part from Printables model 84061. Bambu Studio shows the grams.</td></tr></tbody><tfoot><tr><th scope="row" colspan="3">About total (qty x grams)</th><td>140</td><td></td></tr></tfoot></table></div>
+<h3>Your bags</h3><div class="bags">
+<div class="bag"><span class="bag-num"><small>Bag</small>1</span><h4>Body hardware</h4><ul><li>6 &times; Brass standoff, M3, female-female, 30 mm (NOT in the Amazon cart. Dad buys these.)</li><li>12 &times; M3 socket-head screw, short (from the Sutemribor kit) (12 for the standoffs. Length: see verify list.)</li><li>8 &times; M3 screw for the motors (from the Sutemribor kit) (2 per motor. Length: see verify list.)</li><li>12 &times; M3 nut (from the Sutemribor kit) (8 spare for motor blocks with nut pockets. 4 for the Uno.)</li><li>4 &times; M3 screw for the Uno (from the Sutemribor kit) (Length: see verify list.)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>2</span><h4>Motors and wheels</h4><ul><li>4 &times; TT gear motor, yellow, pre-wired (Tested by Dad with the motor test sketch)</li><li>4 &times; Wheel (Comes in the motor set)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>3</span><h4>Brain</h4><ul><li>1 &times; ELEGOO Uno (From the starter kit. Already tested.)</li><li>1 &times; USB cable, Type A to Type B (From the starter kit)</li><li>1 &times; L293D motor shield (Adafruit Motor Shield V1 style. Tested by Dad.)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>4</span><h4>Power</h4><ul><li>1 &times; 6 x AA battery holder with switch and round plug</li><li>6 &times; AA NiMH rechargeable battery (Charged by Dad before session 3)</li><li>2 &times; Zip tie, small (NOT in the Amazon cart. Dad buys these.)</li></ul></div>
+<div class="bag"><span class="bag-num"><small>Bag</small>5</span><h4>Sensor</h4><ul><li>1 &times; SG90 servo with horn and small screws (Already tested)</li><li>1 &times; HC-SR04 ultrasonic sensor</li><li>1 &times; Printed sensor mount (Printed in session 1)</li><li>4 &times; Jumper wire, female to male (From the ELEGOO jumper pack)</li></ul></div>
+</div>
+<h3>Tools you need</h3><ul><li>Safety glasses</li><li>2.5 mm hex key (for M3 socket-head screws)</li><li>Small Phillips screwdriver #0 (servo screws and terminal screws, whichever fits)</li><li>Small Phillips screwdriver #1</li><li>Hakko flush cutters (Dad uses them)</li><li>Hakko wire stripper</li><li>Needle-nose pliers</li><li>Masking tape and a marker</li><li>An upside-down storage bin to hold the rover with its wheels in the air</li><li>A ruler</li><li>A computer with Arduino IDE 2 and a USB-A port</li></ul>
+<section class="session" id="session-1" aria-labelledby="session-1-h">
+<div class="session-head"><h3 id="session-1-h">Session 1: Print the parts</h3>
+<p class="meta">About 90 minutes, 25 steps</p>
+</div>
+<article class="step" id="step-1">
+<div class="step-num" aria-hidden="true">1</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 1: </span>Open Bambu Studio</h4>
+<p class="step-action">Open Bambu Studio on the computer.</p>
+<p class="note see"><strong>You should see:</strong> The Bambu Studio window opens.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://wiki.bambulab.com/en/bambu-studio/quick-start" target="_blank" rel="noopener noreferrer">Picture: Bambu Studio Quick Start (Bambu Lab Wiki)<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:1"><span class="t-off">Mark step 1 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-2">
+<div class="step-num" aria-hidden="true">2</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 2: </span>Open the rover file</h4>
+<p class="step-action">Click File, then Open Project. Choose the rover 3MF file in Downloads/Eli-Maker-Lab/print-files/rover/.</p>
+<p class="note see"><strong>You should see:</strong> Bambu Studio shows the rover parts on the plate. Two plate tabs are at the bottom of the screen.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> If the file is not there, tell Dad. He downloads it from MakerWorld.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:2"><span class="t-off">Mark step 2 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-3">
+<div class="step-num" aria-hidden="true">3</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 3: </span>Check the printer</h4>
+<p class="step-action">Check that the printer name at the top left says Bambu Lab H2S.</p>
+<p class="note see"><strong>You should see:</strong> The printer name says H2S. The nozzle size says 0.4.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:3"><span class="t-off">Mark step 3 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-4">
+<div class="step-num" aria-hidden="true">4</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 4: </span>Choose PETG</h4>
+<p class="step-action">Click the filament box on the left. Choose Generic PETG, or the profile for your PETG spool.</p>
+<p class="note see"><strong>You should see:</strong> The filament box says PETG.</p>
+<p class="note warning"><strong>Warning:</strong> The file starts as PLA. Change it to PETG before you slice, or the plates may not stick or may not release.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:4"><span class="t-off">Mark step 4 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-5">
+<div class="step-num" aria-hidden="true">5</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 5: </span>Check the plate type</h4>
+<p class="step-action">Check that the plate type at the top says Textured PEI Plate.</p>
+<p class="note see"><strong>You should see:</strong> The plate type says Textured PEI.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> PETG can fuse to a smooth plate. If the plate is smooth, ask Dad for the glue stick.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:5"><span class="t-off">Mark step 5 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-6">
+<div class="step-num" aria-hidden="true">6</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 6: </span>Slice plate 1</h4>
+<p class="step-action">Click the Plate 1 tab. Click Slice plate.</p>
+<p class="note see"><strong>You should see:</strong> A time and a weight in grams appear at the bottom right.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:6"><span class="t-off">Mark step 6 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-7">
+<div class="step-num" aria-hidden="true">7</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 7: </span>Write down the numbers</h4>
+<p class="step-action">Write down the print time and the grams for plate 1.</p>
+<p class="note see"><strong>You should see:</strong> Two numbers on paper. Expect about 3 hours and about 80 grams.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> The designer&#x27;s PLA file says 77 grams. PETG takes 15 to 30 percent longer.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:7"><span class="t-off">Mark step 7 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-8">
+<div class="step-num" aria-hidden="true">8</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 8: </span>Check the printer before the first print</h4>
+<p class="step-action">Ask Dad to check the printer. Wait for his OK.</p>
+<p class="note see"><strong>You should see:</strong> Dad says OK. The plate is clean and the PETG spool is loaded.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks the first print: the plate is clean, the PETG spool is loaded, and the slice settings look right. About 5 minutes.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:8"><span class="t-off">Mark step 8 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-9">
+<div class="step-num" aria-hidden="true">9</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 9: </span>Start plate 1</h4>
+<p class="step-action">Click Print plate. Click Send.</p>
+<p class="note see"><strong>You should see:</strong> The H2S heats up. Then it starts to draw the first layer.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:9"><span class="t-off">Mark step 9 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-10">
+<div class="step-num" aria-hidden="true">10</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 10: </span>Watch the first layer</h4>
+<p class="step-action">Watch the first layer for 5 minutes.</p>
+<p class="note see"><strong>You should see:</strong> The first layer is a flat, smooth line of plastic stuck to the plate. It does not curl up.</p>
+<p class="step-meta">About 5 minutes</p>
+<p class="tip"><strong>Tip:</strong> If the plastic curls or drags, press Stop and tell Dad.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:10"><span class="t-off">Mark step 10 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-11">
+<div class="step-num" aria-hidden="true">11</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 11: </span>Wait for plate 1</h4>
+<p class="step-action">Wait until the printer says Print complete.</p>
+<p class="note see"><strong>You should see:</strong> The screen says Print complete. The plate is still warm.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> This takes about 3 hours. You can stop here and come back. Nothing needs you while it prints.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:11"><span class="t-off">Mark step 11 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-12">
+<div class="step-num" aria-hidden="true">12</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 12: </span>Take out plate 1</h4>
+<p class="step-action">Wait until the plate is cool. Take the plate out of the printer.</p>
+<p class="note see"><strong>You should see:</strong> The plate is cool to touch. The parts are stuck to it.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:12"><span class="t-off">Mark step 12 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-13">
+<div class="step-num" aria-hidden="true">13</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 13: </span>Free the parts</h4>
+<p class="step-action">Bend the plate a little. Take the parts off the plate.</p>
+<p class="note see"><strong>You should see:</strong> The parts pop off the plate.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:13"><span class="t-off">Mark step 13 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-14">
+<div class="step-num" aria-hidden="true">14</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 14: </span>Check for supports</h4>
+<p class="step-action">Check each part for thin extra plastic. This is support material.</p>
+<p class="note see"><strong>You should see:</strong> Either you find thin extra plastic, or the parts are clean.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:14"><span class="t-off">Mark step 14 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-15">
+<div class="step-num" aria-hidden="true">15</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 15: </span>Remove supports</h4>
+<p class="step-action">Pull off any support material with the needle-nose pliers.</p>
+<p class="note see"><strong>You should see:</strong> The parts have no thin extra plastic left. The edges are smooth.</p>
+<p class="note warning"><strong>Warning:</strong> Wear the safety glasses. Plastic bits can fly off when you pull.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:15"><span class="t-off">Mark step 15 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-16">
+<div class="step-num" aria-hidden="true">16</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 16: </span>Open plate 2</h4>
+<p class="step-action">Click the Plate 2 tab. Click Slice plate.</p>
+<p class="note see"><strong>You should see:</strong> A time and a weight in grams appear. Expect about 2.5 hours and about 65 grams.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:16"><span class="t-off">Mark step 16 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-17">
+<div class="step-num" aria-hidden="true">17</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 17: </span>Start plate 2</h4>
+<p class="step-action">Put the plate back in the printer. Click Print plate. Click Send.</p>
+<p class="note see"><strong>You should see:</strong> The H2S heats up and starts the first layer.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:17"><span class="t-off">Mark step 17 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-18">
+<div class="step-num" aria-hidden="true">18</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 18: </span>Wait for plate 2</h4>
+<p class="step-action">Wait until the printer says Print complete.</p>
+<p class="note see"><strong>You should see:</strong> The screen says Print complete.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> This takes about 2.5 hours. You can stop here and come back.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:18"><span class="t-off">Mark step 18 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-19">
+<div class="step-num" aria-hidden="true">19</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 19: </span>Take out plate 2</h4>
+<p class="step-action">Wait until the plate is cool. Take the plate out. Bend it. Take the parts off.</p>
+<p class="note see"><strong>You should see:</strong> The parts come off the plate.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:19"><span class="t-off">Mark step 19 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-20">
+<div class="step-num" aria-hidden="true">20</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 20: </span>Remove supports from plate 2</h4>
+<p class="step-action">Check the parts for thin extra plastic. Pull off any with the pliers.</p>
+<p class="note see"><strong>You should see:</strong> The parts have no thin extra plastic left.</p>
+<p class="note warning"><strong>Warning:</strong> Wear the safety glasses. Plastic bits can fly off when you pull.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:20"><span class="t-off">Mark step 20 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-21">
+<div class="step-num" aria-hidden="true">21</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 21: </span>Import the sensor mount</h4>
+<p class="step-action">Click File, then Import, then Import 3D file. Choose the sensor mount STL in print-files/rover/.</p>
+<p class="note see"><strong>You should see:</strong> A small part appears on the plate.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> This part holds the HC-SR04 sensor on the servo. It is small.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:21"><span class="t-off">Mark step 21 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-22">
+<div class="step-num" aria-hidden="true">22</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 22: </span>Slice and start the sensor mount</h4>
+<p class="step-action">Click Slice plate. Check that the filament says PETG. Click Print plate.</p>
+<p class="note see"><strong>You should see:</strong> The H2S starts to print the small part.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:22"><span class="t-off">Mark step 22 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-23">
+<div class="step-num" aria-hidden="true">23</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 23: </span>Take out the sensor mount</h4>
+<p class="step-action">Wait until Print complete and the plate is cool. Take the plate out. Take the part off.</p>
+<p class="note see"><strong>You should see:</strong> You hold 1 small part with no thin extra plastic.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:23"><span class="t-off">Mark step 23 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-24">
+<div class="step-num" aria-hidden="true">24</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 24: </span>Count the parts</h4>
+<p class="step-action">Count the printed parts: 2 big plates and 1 small sensor mount.</p>
+<p class="note see"><strong>You should see:</strong> 3 printed parts on the table. One big plate has 4 small blocks on it.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> The plate with the 4 blocks is the bottom plate. The plate with the big window is the top plate.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:24"><span class="t-off">Mark step 24 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-25">
+<div class="step-num" aria-hidden="true">25</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 25: </span>Put the parts in the bin</h4>
+<p class="step-action">Place the 3 printed parts in the gallon zip bag labeled Rover prints.</p>
+<p class="note see"><strong>You should see:</strong> The print bag holds the 3 printed parts.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:25"><span class="t-off">Mark step 25 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<div class="stop" role="note"><span class="stop-label">Safe to stop</span>the 3 printed parts are in the gallon print bag next to the rover bin and the printer is idle. You can also stop while a print runs. Nothing needs you.</div>
+</section>
+<section class="session" id="session-2" aria-labelledby="session-2-h">
+<div class="session-head"><h3 id="session-2-h">Session 2: Build the body, motors and wheels</h3>
+<p class="meta">About 120 minutes, 39 steps</p>
+</div>
+<article class="step" id="step-26">
+<div class="step-num" aria-hidden="true">26</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 26: </span>Find the plates</h4>
+<p class="step-action">Take out the bottom plate (it has 4 small blocks) and the top plate (it has a big window).</p>
+<p class="note see"><strong>You should see:</strong> Two flat plates. One has 4 blocks. One has a big window.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-01-30_757e7bee7b033.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: bottom plate and top plate with standoffs<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:26"><span class="t-off">Mark step 26 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-27">
+<div class="step-num" aria-hidden="true">27</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 27: </span>Pick the front</h4>
+<p class="step-action">Write FRONT on a piece of masking tape. Stick it on one end of the bottom plate.</p>
+<p class="note see"><strong>You should see:</strong> A tape flag that says FRONT is on one end of the bottom plate.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> Front is the end that will face forward. Left and right are the sides you see when you look toward the front.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:27"><span class="t-off">Mark step 27 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-28">
+<div class="step-num" aria-hidden="true">28</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 28: </span>Find the standoffs<span class="chip">Bag 1</span></h4>
+<p class="step-action">Take out the 6 brass standoffs and the short M3 screws from bag 1.</p>
+<p class="note see"><strong>You should see:</strong> 6 brass tubes with a thread inside each end. A pile of short M3 screws.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> Standoffs are metal tubes that hold the two plates apart.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:28"><span class="t-off">Mark step 28 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-29">
+<div class="step-num" aria-hidden="true">29</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 29: </span>Find the standoff holes</h4>
+<p class="step-action">Find the 6 small holes around the edge of the bottom plate.</p>
+<p class="note see"><strong>You should see:</strong> 6 small round holes. They match the 6 standoffs.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-01-30_757e7bee7b033.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: bottom plate and top plate with standoffs<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:29"><span class="t-off">Mark step 29 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-30">
+<div class="step-num" aria-hidden="true">30</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 30: </span>Push a screw through<span class="chip">Bag 1</span></h4>
+<p class="step-action">Push 1 short M3 screw up through 1 standoff hole, from below.</p>
+<p class="note see"><strong>You should see:</strong> The screw end sticks out of the top face of the plate.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:30"><span class="t-off">Mark step 30 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-31">
+<div class="step-num" aria-hidden="true">31</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 31: </span>Screw on a standoff<span class="chip">Bag 1</span></h4>
+<p class="step-action">Screw 1 standoff onto that screw, by hand.</p>
+<p class="note see"><strong>You should see:</strong> The standoff stands up straight on the plate and does not wobble.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:31"><span class="t-off">Mark step 31 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-32">
+<div class="step-num" aria-hidden="true">32</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 32: </span>Repeat for 5 more<span class="chip">Bag 1</span></h4>
+<p class="step-action">Repeat the last two steps for the other 5 standoff holes.</p>
+<p class="note see"><strong>You should see:</strong> 6 standoffs stand up around the edge of the bottom plate.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-01-30_757e7bee7b033.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: bottom plate and top plate with standoffs<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 8 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:32"><span class="t-off">Mark step 32 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-33">
+<div class="step-num" aria-hidden="true">33</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 33: </span>Tighten the screws</h4>
+<p class="step-action">Turn the bottom plate over. Tighten each of the 6 screws with the 2.5 mm hex key.</p>
+<p class="note see"><strong>You should see:</strong> Every screw is snug. No standoff turns when you push it.</p>
+<p class="note warning"><strong>Warning:</strong> Stop turning when the screw feels snug. Too much force can crack the plastic.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:33"><span class="t-off">Mark step 33 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-34">
+<div class="step-num" aria-hidden="true">34</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 34: </span>Turn the plate back</h4>
+<p class="step-action">Turn the bottom plate right side up.</p>
+<p class="note see"><strong>You should see:</strong> The 4 blocks and the 6 standoffs point up.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:34"><span class="t-off">Mark step 34 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-35">
+<div class="step-num" aria-hidden="true">35</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 35: </span>Find the motors<span class="chip">Bag 2</span></h4>
+<p class="step-action">Take out the 4 yellow motors and the 4 wheels from bag 2.</p>
+<p class="note see"><strong>You should see:</strong> 4 yellow motors, each with 2 wires. 4 black wheels.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-02-04_d4db9f4d90731.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: 4 motors on the bottom plate<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:35"><span class="t-off">Mark step 35 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-36">
+<div class="step-num" aria-hidden="true">36</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 36: </span>Find the motor holes<span class="chip">Bag 2</span></h4>
+<p class="step-action">Find the 2 round holes through the side of the first motor&#x27;s gearbox.</p>
+<p class="note see"><strong>You should see:</strong> 2 round holes through the gearbox. Each hole is 3 mm wide.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> The holes are 3 mm wide. M3 screws fit them.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:36"><span class="t-off">Mark step 36 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-37">
+<div class="step-num" aria-hidden="true">37</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 37: </span>Place the first motor<span class="chip">Bag 2</span></h4>
+<p class="step-action">Place the first motor against a block on the front-left of the bottom plate. The yellow gearbox axle points out to the left.</p>
+<p class="note see"><strong>You should see:</strong> The motor sits against the block. Its 2 holes line up with the block.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-02-04_d4db9f4d90731.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: 4 motors on the bottom plate<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> Look at the designer photo. Wheels sit outside the plate edge. The motor wires point to the middle.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:37"><span class="t-off">Mark step 37 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-38">
+<div class="step-num" aria-hidden="true">38</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 38: </span>Check for a nut pocket</h4>
+<p class="step-action">Check the block for a hexagon-shaped pocket.</p>
+<p class="note see"><strong>You should see:</strong> Either you see a hexagon pocket in the block, or the block has plain holes.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> If you see a hexagon pocket, push an M3 nut into it before the next step.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:38"><span class="t-off">Mark step 38 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-39">
+<div class="step-num" aria-hidden="true">39</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 39: </span>Screw in the first motor screw<span class="chip">Bag 1</span></h4>
+<p class="step-action">Push 1 M3 screw through the top motor hole and into the block. Turn it with the hex key.</p>
+<p class="note see"><strong>You should see:</strong> The motor does not slide when you push it.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:39"><span class="t-off">Mark step 39 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-40">
+<div class="step-num" aria-hidden="true">40</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 40: </span>Screw in the second motor screw<span class="chip">Bag 1</span></h4>
+<p class="step-action">Push the second M3 screw through the other motor hole and into the block. Turn it with the hex key.</p>
+<p class="note see"><strong>You should see:</strong> The motor sits tight against the block. Both screws are snug.</p>
+<p class="note warning"><strong>Warning:</strong> Stop turning when the screw feels snug. Too much force can crack the block.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:40"><span class="t-off">Mark step 40 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-41">
+<div class="step-num" aria-hidden="true">41</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 41: </span>Label the first motor</h4>
+<p class="step-action">Write M1 on masking tape. Stick it on the wires of this front-left motor.</p>
+<p class="note see"><strong>You should see:</strong> A tape flag that says M1 is on the wires of the front-left motor.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:41"><span class="t-off">Mark step 41 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-42">
+<div class="step-num" aria-hidden="true">42</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 42: </span>Place the rear-left motor<span class="chip">Bag 2</span></h4>
+<p class="step-action">Place the second motor against the rear-left block. The yellow gearbox axle points out to the left.</p>
+<p class="note see"><strong>You should see:</strong> The motor sits against the block. Its 2 holes line up.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:42"><span class="t-off">Mark step 42 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-43">
+<div class="step-num" aria-hidden="true">43</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 43: </span>Screw in the rear-left motor<span class="chip">Bag 1</span></h4>
+<p class="step-action">Push 2 M3 screws through the motor holes and into the block. Tighten both with the hex key.</p>
+<p class="note see"><strong>You should see:</strong> The motor sits tight. Both screws are snug.</p>
+<p class="step-meta">About 4 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:43"><span class="t-off">Mark step 43 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-44">
+<div class="step-num" aria-hidden="true">44</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 44: </span>Label the rear-left motor</h4>
+<p class="step-action">Write M2 on masking tape. Stick it on the wires of this rear-left motor.</p>
+<p class="note see"><strong>You should see:</strong> A tape flag that says M2 is on the rear-left motor wires.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:44"><span class="t-off">Mark step 44 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-45">
+<div class="step-num" aria-hidden="true">45</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 45: </span>Place the front-right motor<span class="chip">Bag 2</span></h4>
+<p class="step-action">Place the third motor against the front-right block. The yellow gearbox axle points out to the right.</p>
+<p class="note see"><strong>You should see:</strong> The motor sits against the block. Its 2 holes line up.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:45"><span class="t-off">Mark step 45 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-46">
+<div class="step-num" aria-hidden="true">46</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 46: </span>Screw in the front-right motor<span class="chip">Bag 1</span></h4>
+<p class="step-action">Push 2 M3 screws through the motor holes and into the block. Tighten both with the hex key.</p>
+<p class="note see"><strong>You should see:</strong> The motor sits tight. Both screws are snug.</p>
+<p class="step-meta">About 4 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:46"><span class="t-off">Mark step 46 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-47">
+<div class="step-num" aria-hidden="true">47</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 47: </span>Label the front-right motor</h4>
+<p class="step-action">Write M3 on masking tape. Stick it on the wires of this front-right motor.</p>
+<p class="note see"><strong>You should see:</strong> A tape flag that says M3 is on the front-right motor wires.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:47"><span class="t-off">Mark step 47 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-48">
+<div class="step-num" aria-hidden="true">48</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 48: </span>Place the rear-right motor<span class="chip">Bag 2</span></h4>
+<p class="step-action">Place the fourth motor against the rear-right block. The yellow gearbox axle points out to the right.</p>
+<p class="note see"><strong>You should see:</strong> The motor sits against the block. Its 2 holes line up.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:48"><span class="t-off">Mark step 48 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-49">
+<div class="step-num" aria-hidden="true">49</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 49: </span>Screw in the rear-right motor<span class="chip">Bag 1</span></h4>
+<p class="step-action">Push 2 M3 screws through the motor holes and into the block. Tighten both with the hex key.</p>
+<p class="note see"><strong>You should see:</strong> The motor sits tight. Both screws are snug.</p>
+<p class="step-meta">About 4 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:49"><span class="t-off">Mark step 49 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-50">
+<div class="step-num" aria-hidden="true">50</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 50: </span>Label the rear-right motor</h4>
+<p class="step-action">Write M4 on masking tape. Stick it on the wires of this rear-right motor.</p>
+<p class="note see"><strong>You should see:</strong> A tape flag that says M4 is on the rear-right motor wires.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:50"><span class="t-off">Mark step 50 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-51">
+<div class="step-num" aria-hidden="true">51</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 51: </span>Check all four motors</h4>
+<p class="step-action">Check that all 4 motors are tight. Push each one with a finger.</p>
+<p class="note see"><strong>You should see:</strong> No motor slides or wobbles. 4 tape flags: M1, M2, M3, M4.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-02-04_d4db9f4d90731.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: 4 motors on the bottom plate<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:51"><span class="t-off">Mark step 51 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-52">
+<div class="step-num" aria-hidden="true">52</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 52: </span>Push on the first wheel<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push 1 wheel onto the axle of the M1 motor until it stops.</p>
+<p class="note see"><strong>You should see:</strong> The wheel sits on the axle and spins when you flick it.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:52"><span class="t-off">Mark step 52 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-53">
+<div class="step-num" aria-hidden="true">53</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 53: </span>Push on the other wheels<span class="chip">Bag 2</span></h4>
+<p class="step-action">Push a wheel onto the outside axle end of each of the other 3 motors.</p>
+<p class="note see"><strong>You should see:</strong> A wheel sits on the outside axle end of each of the 4 motors.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:53"><span class="t-off">Mark step 53 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-54">
+<div class="step-num" aria-hidden="true">54</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 54: </span>Check the wheel count</h4>
+<p class="step-action">Count the wheels on the rover.</p>
+<p class="note see"><strong>You should see:</strong> You count 4 wheels. Each motor has 1 wheel on the outside axle end.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Each motor has two axle ends. Put the wheel on the end that points outside the plate. The other end points to the middle and stays bare.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:54"><span class="t-off">Mark step 54 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-55">
+<div class="step-num" aria-hidden="true">55</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 55: </span>Place the top plate</h4>
+<p class="step-action">Place the top plate on the 6 standoffs. The servo slot goes at the end marked FRONT.</p>
+<p class="note see"><strong>You should see:</strong> The top plate sits on all 6 standoffs. The 6 holes line up with the standoffs.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-01-30_757e7bee7b033.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: bottom plate and top plate with standoffs<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> Feed the motor wires up through the slots so they are not squeezed between the plates.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:55"><span class="t-off">Mark step 55 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-56">
+<div class="step-num" aria-hidden="true">56</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 56: </span>Screw the top plate on<span class="chip">Bag 1</span></h4>
+<p class="step-action">Push a short M3 screw through a top plate hole into a standoff. Turn it with the hex key.</p>
+<p class="note see"><strong>You should see:</strong> The screw goes into the standoff and the plate does not slide.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:56"><span class="t-off">Mark step 56 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-57">
+<div class="step-num" aria-hidden="true">57</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 57: </span>Repeat for 5 more<span class="chip">Bag 1</span></h4>
+<p class="step-action">Repeat the last step for the other 5 standoffs. Then tighten all 6 screws.</p>
+<p class="note see"><strong>You should see:</strong> The top plate is tight on all 6 standoffs and does not rock.</p>
+<p class="step-meta">About 8 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:57"><span class="t-off">Mark step 57 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-58">
+<div class="step-num" aria-hidden="true">58</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 58: </span>Check the body</h4>
+<p class="step-action">Check that the rover sits flat and all 4 wheels touch the table.</p>
+<p class="note see"><strong>You should see:</strong> All 4 wheels touch the table. The rover does not rock.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-02-04_b86402b46e274.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: finished rover from above<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:58"><span class="t-off">Mark step 58 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-59">
+<div class="step-num" aria-hidden="true">59</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 59: </span>Find the Uno<span class="chip">Bag 3</span></h4>
+<p class="step-action">Take out the Uno and the 4 M3 screws and 4 M3 nuts for the Uno from bag 3 and bag 1.</p>
+<p class="note see"><strong>You should see:</strong> 1 blue Uno board. 4 screws. 4 nuts.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:59"><span class="t-off">Mark step 59 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-60">
+<div class="step-num" aria-hidden="true">60</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 60: </span>Cover the USB metal<span class="chip">Bag 3</span></h4>
+<p class="step-action">Place a piece of masking tape over the top of the Uno&#x27;s metal USB box.</p>
+<p class="note see"><strong>You should see:</strong> The silver USB box is covered by tape.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> The shield pins sit close to the metal box. Tape stops them from touching it.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:60"><span class="t-off">Mark step 60 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-61">
+<div class="step-num" aria-hidden="true">61</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 61: </span>Place the Uno<span class="chip">Bag 3</span></h4>
+<p class="step-action">Place the Uno on the top plate by the big window. Its 4 holes line up with 4 holes in the plate.</p>
+<p class="note see"><strong>You should see:</strong> The Uno lies flat on the plate. The USB port and power jack face the plate edge.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-02-04_b86402b46e274.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: finished rover from above<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> Look at the designer photo. If the 4 holes do not line up, tell Dad.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:61"><span class="t-off">Mark step 61 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-62">
+<div class="step-num" aria-hidden="true">62</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 62: </span>Push the Uno screws through<span class="chip">Bag 1</span></h4>
+<p class="step-action">Push 4 M3 screws up through the plate and the 4 Uno holes, from below.</p>
+<p class="note see"><strong>You should see:</strong> 4 screw ends stick up through the Uno.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:62"><span class="t-off">Mark step 62 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-63">
+<div class="step-num" aria-hidden="true">63</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 63: </span>Screw on the Uno nuts<span class="chip">Bag 1</span></h4>
+<p class="step-action">Screw an M3 nut onto each of the 4 screws. Hold the screw head from below.</p>
+<p class="note see"><strong>You should see:</strong> 4 nuts sit on the Uno. The Uno does not slide.</p>
+<p class="note warning"><strong>Warning:</strong> Turn the nuts until snug. Do not squeeze hard. A cracked Uno board does not work.</p>
+<p class="step-meta">About 4 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:63"><span class="t-off">Mark step 63 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-64">
+<div class="step-num" aria-hidden="true">64</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 64: </span>Check the Uno</h4>
+<p class="step-action">Check that no metal screw touches the bottom of the Uno except at its 4 holes.</p>
+<p class="note see"><strong>You should see:</strong> The Uno sits flat. It does not rock when you press its corners.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:64"><span class="t-off">Mark step 64 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<div class="stop" role="note"><span class="stop-label">Safe to stop</span>the body is built, the 4 wheels are on, and the Uno is bolted on. Nothing is plugged in. No batteries are in.</div>
+</section>
+<section class="session" id="session-3" aria-labelledby="session-3-h">
+<div class="session-head"><h3 id="session-3-h">Session 3: Wire the motors and test the wheels</h3>
+<p class="meta">About 120 minutes, 46 steps</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=nUas-A0THDo" target="_blank" rel="noopener noreferrer">Video: Similar build (different car body): Uno, L293D shield, servo sensor, 4 motors<span class="sr"> (opens in a new tab)</span></a></div>
+</div>
+<article class="step" id="step-65">
+<div class="step-num" aria-hidden="true">65</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 65: </span>Find the shield<span class="chip">Bag 3</span></h4>
+<p class="step-action">Take out the L293D motor shield from bag 3.</p>
+<p class="note see"><strong>You should see:</strong> A blue or red board with green screw terminals and rows of pins on top.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-01-30_9a3fd00179aad.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: parts laid out with a motor and a shield<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Yours may look a little different from the designer photo.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:65"><span class="t-off">Mark step 65 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-66">
+<div class="step-num" aria-hidden="true">66</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 66: </span>Find the PWR jumper<span class="chip">Bag 3</span></h4>
+<p class="step-action">Find the small plastic jumper cap on the shield. It sits on 2 pins near the power terminal.</p>
+<p class="note see"><strong>You should see:</strong> A small plastic cap on 2 pins. The label near it says PWR.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://learn.adafruit.com/adafruit-motor-shield/power-requirements" target="_blank" rel="noopener noreferrer">Picture: Adafruit Motor Shield guide: Power Usage<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> Leave this jumper on. It lets the battery on the Uno power the motors too. If your label differs, ask Dad.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:66"><span class="t-off">Mark step 66 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-67">
+<div class="step-num" aria-hidden="true">67</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 67: </span>Check the jumper</h4>
+<p class="step-action">Check that the jumper cap covers both pins.</p>
+<p class="note see"><strong>You should see:</strong> The cap sits on both pins. It does not tilt.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> If the cap is missing, stop and tell Dad.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:67"><span class="t-off">Mark step 67 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-68">
+<div class="step-num" aria-hidden="true">68</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 68: </span>Push the shield onto the Uno<span class="chip">Bag 3</span></h4>
+<p class="step-action">Line up all the shield pins with the Uno sockets. Push the shield straight down.</p>
+<p class="note see"><strong>You should see:</strong> The shield sits flat on the Uno. No pin is bent.</p>
+<p class="note warning"><strong>Warning:</strong> Stop if a pin does not slide in. Pull the shield up and ask Dad to straighten the pin.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:68"><span class="t-off">Mark step 68 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-69">
+<div class="step-num" aria-hidden="true">69</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 69: </span>Check the USB tape</h4>
+<p class="step-action">Check that no shield pin touches the metal USB box. The tape sits between them.</p>
+<p class="note see"><strong>You should see:</strong> A layer of tape separates the shield pins from the silver USB box.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:69"><span class="t-off">Mark step 69 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-70">
+<div class="step-num" aria-hidden="true">70</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 70: </span>Cut off the connectors</h4>
+<p class="step-action">Ask Dad to cut any plastic connector off all 8 motor wires. Wait for his OK.</p>
+<p class="note see"><strong>You should see:</strong> None of the 8 wire ends has a plastic connector.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad cuts the plastic connectors off the 8 motor wires with the flush cutters and checks the cuts are clean. About 5 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Wear the safety glasses. Cut pieces can fly off.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:70"><span class="t-off">Mark step 70 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-71">
+<div class="step-num" aria-hidden="true">71</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 71: </span>Strip the first wire</h4>
+<p class="step-action">Put 1 motor wire in the wire stripper, 6 mm from the end. Squeeze and pull.</p>
+<p class="note see"><strong>You should see:</strong> The plastic comes off. About 6 mm of copper shows.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> Use the smallest hole in the stripper that cuts only the plastic.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:71"><span class="t-off">Mark step 71 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-72">
+<div class="step-num" aria-hidden="true">72</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 72: </span>Strip the other wires</h4>
+<p class="step-action">Strip 6 mm from the other 7 motor wires the same way.</p>
+<p class="note see"><strong>You should see:</strong> All 8 wires have 6 mm of bare copper.</p>
+<p class="step-meta">About 8 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:72"><span class="t-off">Mark step 72 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-73">
+<div class="step-num" aria-hidden="true">73</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 73: </span>Twist the copper</h4>
+<p class="step-action">Twist the copper strands of each wire between your finger and thumb.</p>
+<p class="note see"><strong>You should see:</strong> Each copper end is one tight twist with no loose strands.</p>
+<p class="step-meta">About 4 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:73"><span class="t-off">Mark step 73 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-74">
+<div class="step-num" aria-hidden="true">74</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 74: </span>Find the M1 terminals</h4>
+<p class="step-action">Find the green terminal block marked M1 and M2 on the shield.</p>
+<p class="note see"><strong>You should see:</strong> A green block with screw tops. The label M1 is near 2 of the screws.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://learn.adafruit.com/adafruit-motor-shield/using-dc-motors" target="_blank" rel="noopener noreferrer">Picture: Adafruit Motor Shield guide: Using DC Motors<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> The terminal marked GND is not used for the 4 motors. Leave it empty.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:74"><span class="t-off">Mark step 74 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-75">
+<div class="step-num" aria-hidden="true">75</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 75: </span>Push the M1 wires up</h4>
+<p class="step-action">Push the 2 wires with the M1 tape up through the nearest slot in the top plate.</p>
+<p class="note see"><strong>You should see:</strong> The 2 wires come out on top of the top plate. The bare ends reach the shield.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:75"><span class="t-off">Mark step 75 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-76">
+<div class="step-num" aria-hidden="true">76</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 76: </span>Loosen the first M1 screw</h4>
+<p class="step-action">Turn the first M1 terminal screw 3 turns to the left with the small screwdriver.</p>
+<p class="note see"><strong>You should see:</strong> The metal clamp inside the terminal opens.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:76"><span class="t-off">Mark step 76 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-77">
+<div class="step-num" aria-hidden="true">77</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 77: </span>Push in the first M1 wire</h4>
+<p class="step-action">Push 1 M1 wire into the open terminal hole until the plastic touches the block.</p>
+<p class="note see"><strong>You should see:</strong> The bare copper is inside the hole. No copper shows outside.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:77"><span class="t-off">Mark step 77 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-78">
+<div class="step-num" aria-hidden="true">78</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 78: </span>Tighten the first M1 screw</h4>
+<p class="step-action">Turn the terminal screw to the right until it is snug.</p>
+<p class="note see"><strong>You should see:</strong> The wire is held tight in the terminal.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:78"><span class="t-off">Mark step 78 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-79">
+<div class="step-num" aria-hidden="true">79</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 79: </span>Connect the second M1 wire</h4>
+<p class="step-action">Do the same with the other M1 wire and the second M1 terminal.</p>
+<p class="note see"><strong>You should see:</strong> Both M1 wires are held in the 2 M1 terminals.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:79"><span class="t-off">Mark step 79 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-80">
+<div class="step-num" aria-hidden="true">80</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 80: </span>Tug the M1 wires</h4>
+<p class="step-action">Tug each M1 wire gently.</p>
+<p class="note see"><strong>You should see:</strong> Neither wire comes out.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> If a wire comes out, loosen the screw. Push the wire in again and tighten it.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:80"><span class="t-off">Mark step 80 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-81">
+<div class="step-num" aria-hidden="true">81</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 81: </span>Connect motor M2</h4>
+<p class="step-action">Connect the 2 wires with the M2 tape to the 2 M2 terminals. Do the same 5 steps as for M1.</p>
+<p class="note see"><strong>You should see:</strong> Both M2 wires are held tight. A gentle tug does not pull them out.</p>
+<p class="step-meta">About 8 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:81"><span class="t-off">Mark step 81 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-82">
+<div class="step-num" aria-hidden="true">82</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 82: </span>Connect motor M3</h4>
+<p class="step-action">Find the terminal block marked M3 and M4. Push the M3 wires up through the nearest slot. Connect them to the 2 M3 terminals.</p>
+<p class="note see"><strong>You should see:</strong> Both M3 wires are held tight. A gentle tug does not pull them out.</p>
+<p class="step-meta">About 8 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:82"><span class="t-off">Mark step 82 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-83">
+<div class="step-num" aria-hidden="true">83</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 83: </span>Connect motor M4</h4>
+<p class="step-action">Push the M4 wires up through the nearest slot. Connect them to the 2 M4 terminals.</p>
+<p class="note see"><strong>You should see:</strong> Both M4 wires are held tight. A gentle tug does not pull them out.</p>
+<p class="step-meta">About 8 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:83"><span class="t-off">Mark step 83 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-84">
+<div class="step-num" aria-hidden="true">84</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 84: </span>Check the terminals</h4>
+<p class="step-action">Check all 8 terminal screws. Check that no copper strand touches another terminal.</p>
+<p class="note see"><strong>You should see:</strong> All 8 wires are tight. No stray copper. The GND terminals are empty.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:84"><span class="t-off">Mark step 84 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-85">
+<div class="step-num" aria-hidden="true">85</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 85: </span>Find the battery holder<span class="chip">Bag 4</span></h4>
+<p class="step-action">Take out the 6-battery holder with the switch from bag 4.</p>
+<p class="note see"><strong>You should see:</strong> A black holder with a red and a black wire, a switch and a round plug.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:85"><span class="t-off">Mark step 85 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-86">
+<div class="step-num" aria-hidden="true">86</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 86: </span>Put in the batteries<span class="chip">Bag 4</span></h4>
+<p class="step-action">Check that the holder switch is OFF. Place 6 charged AA NiMH batteries in the holder. Match each + and - mark.</p>
+<p class="note see"><strong>You should see:</strong> 6 batteries sit in the holder. Every + end matches a + mark.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks that all 6 batteries face the right way and the switch is OFF. About 3 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Use NiMH rechargeable batteries only. Keep the switch OFF.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:86"><span class="t-off">Mark step 86 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-87">
+<div class="step-num" aria-hidden="true">87</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 87: </span>Fix the holder<span class="chip">Bag 4</span></h4>
+<p class="step-action">Place the holder on the rear of the top plate. Fasten it with the 2 zip ties from bag 4 through the plate slots.</p>
+<p class="note see"><strong>You should see:</strong> The holder does not slide when you push it.</p>
+<p class="step-meta">About 5 minutes</p>
+<p class="tip"><strong>Tip:</strong> If the holder does not fit behind the Uno, tell Dad. He finds another spot.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:87"><span class="t-off">Mark step 87 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-88">
+<div class="step-num" aria-hidden="true">88</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 88: </span>Plug in the battery<span class="chip">Bag 4</span></h4>
+<p class="step-action">Check that the holder switch is OFF. Plug the round plug into the Uno power jack.</p>
+<p class="note see"><strong>You should see:</strong> The plug sits in the jack. The switch is still OFF.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks the whole power wiring before the first power-up: batteries, plug, shield jumper, and all 4 motor connections. About 5 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Keep the switch OFF while you plug in. Never plug or unplug with the switch ON.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:88"><span class="t-off">Mark step 88 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-89">
+<div class="step-num" aria-hidden="true">89</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 89: </span>Open the Library Manager</h4>
+<p class="step-action">Open Arduino IDE 2. Click the Library Manager icon on the left side. Type Adafruit Motor Shield library in the search box.</p>
+<p class="note see"><strong>You should see:</strong> A list shows Adafruit Motor Shield library, made by Adafruit.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-installing-a-library/" target="_blank" rel="noopener noreferrer">Picture: Arduino: installing a library in IDE 2<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:89"><span class="t-off">Mark step 89 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-90">
+<div class="step-num" aria-hidden="true">90</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 90: </span>Install the library</h4>
+<p class="step-action">Click Install on Adafruit Motor Shield library. Do not pick the V2 library.</p>
+<p class="note see"><strong>You should see:</strong> The line changes to INSTALLED.</p>
+<p class="note warning"><strong>Warning:</strong> Pick the library for the V1 shield, named Adafruit Motor Shield library. The V2 library will not work with this shield.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://learn.adafruit.com/adafruit-motor-shield/library-install" target="_blank" rel="noopener noreferrer">Picture: Adafruit Motor Shield guide: Library Install<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:90"><span class="t-off">Mark step 90 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-91">
+<div class="step-num" aria-hidden="true">91</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 91: </span>Download the motor test</h4>
+<p class="step-action">Click Download on the Code tab for rover-motor-test.</p>
+<p class="note see"><strong>You should see:</strong> A file named rover-motor-test.ino is in your Downloads folder.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:91"><span class="t-off">Mark step 91 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-92">
+<div class="step-num" aria-hidden="true">92</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 92: </span>Open the motor test</h4>
+<p class="step-action">Open rover-motor-test.ino in Arduino IDE 2. Click OK when Arduino asks to put it in a sketch folder.</p>
+<p class="note see"><strong>You should see:</strong> The code opens. The first line says Rover motor test.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:92"><span class="t-off">Mark step 92 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-93">
+<div class="step-num" aria-hidden="true">93</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 93: </span>Choose the board</h4>
+<p class="step-action">Click Tools, then Board, then Arduino AVR Boards, then Arduino Uno.</p>
+<p class="note see"><strong>You should see:</strong> The board name at the top says Arduino Uno.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:93"><span class="t-off">Mark step 93 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-94">
+<div class="step-num" aria-hidden="true">94</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 94: </span>Plug in the USB cable</h4>
+<p class="step-action">Check that the holder switch is OFF. Plug the USB cable into the Uno and into the computer.</p>
+<p class="note see"><strong>You should see:</strong> A light on the Uno turns on.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:94"><span class="t-off">Mark step 94 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-95">
+<div class="step-num" aria-hidden="true">95</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 95: </span>Choose the port</h4>
+<p class="step-action">Click Tools, then Port. Pick the port that appeared when you plugged in the Uno.</p>
+<p class="note see"><strong>You should see:</strong> A check mark sits next to the port you picked.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:95"><span class="t-off">Mark step 95 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-96">
+<div class="step-num" aria-hidden="true">96</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 96: </span>Upload the motor test</h4>
+<p class="step-action">Click the Upload button (the right arrow, top left).</p>
+<p class="note see"><strong>You should see:</strong> The bottom of the window says Done uploading.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:96"><span class="t-off">Mark step 96 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-97">
+<div class="step-num" aria-hidden="true">97</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 97: </span>Open the Serial Monitor</h4>
+<p class="step-action">Click the Serial Monitor button (the magnifying glass, top right). Set the speed to 9600 baud.</p>
+<p class="note see"><strong>You should see:</strong> The monitor says Rover motor test. Starting in 5 seconds.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:97"><span class="t-off">Mark step 97 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-98">
+<div class="step-num" aria-hidden="true">98</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 98: </span>Watch the text, not the wheels</h4>
+<p class="step-action">Watch the Serial Monitor for 20 seconds.</p>
+<p class="note see"><strong>You should see:</strong> Lines like Left front (M1) wheel: forward appear. The wheels do not spin because the battery switch is OFF.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> The USB cable alone cannot power the motors. This is the safe way to check the code.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:98"><span class="t-off">Mark step 98 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-99">
+<div class="step-num" aria-hidden="true">99</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 99: </span>Put the rover on the bin</h4>
+<p class="step-action">Place an upside-down storage bin on the table. Place the rover on top so no wheel touches anything.</p>
+<p class="note see"><strong>You should see:</strong> The rover rests on the bin. All 4 wheels hang in the air.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> If the rover is wider than the bin and tips, ask Dad to hold it.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:99"><span class="t-off">Mark step 99 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-100">
+<div class="step-num" aria-hidden="true">100</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 100: </span>Switch on the battery<span class="chip">Bag 4</span></h4>
+<p class="step-action">Hold the rover with one hand. Switch the holder ON.</p>
+<p class="note see"><strong>You should see:</strong> A green light turns on at the shield. The Uno light stays on.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks that the wheels hang free, then stands by the switch for the first time anything moves under power. About 10 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Switch the holder OFF right away if you smell hot plastic, see smoke, or a wire gets hot.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:100"><span class="t-off">Mark step 100 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-101">
+<div class="step-num" aria-hidden="true">101</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 101: </span>Restart the test</h4>
+<p class="step-action">Click the Serial Monitor button to close it. Click it again to open it. Set the speed to 9600 baud.</p>
+<p class="note see"><strong>You should see:</strong> The monitor says Rover motor test. Starting in 5 seconds. Then the wheel lines start.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> Opening the Serial Monitor restarts the Uno. The test starts again from the beginning.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:101"><span class="t-off">Mark step 101 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-102">
+<div class="step-num" aria-hidden="true">102</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 102: </span>Watch the M1 wheel</h4>
+<p class="step-action">Watch the front-left wheel when the Serial Monitor says Left front (M1) wheel: forward.</p>
+<p class="note see"><strong>You should see:</strong> Only the front-left wheel spins. The top of the wheel moves toward the front.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:102"><span class="t-off">Mark step 102 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-103">
+<div class="step-num" aria-hidden="true">103</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 103: </span>Watch the M2 wheel</h4>
+<p class="step-action">Watch the rear-left wheel when the Serial Monitor says Left rear (M2) wheel: forward.</p>
+<p class="note see"><strong>You should see:</strong> Only the rear-left wheel spins. The top of the wheel moves toward the front.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:103"><span class="t-off">Mark step 103 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-104">
+<div class="step-num" aria-hidden="true">104</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 104: </span>Watch the M3 wheel</h4>
+<p class="step-action">Watch the front-right wheel when the Serial Monitor says Right front (M3) wheel: forward.</p>
+<p class="note see"><strong>You should see:</strong> Only the front-right wheel spins. The top of the wheel moves toward the front.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:104"><span class="t-off">Mark step 104 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-105">
+<div class="step-num" aria-hidden="true">105</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 105: </span>Watch the M4 wheel</h4>
+<p class="step-action">Watch the rear-right wheel when the Serial Monitor says Right rear (M4) wheel: forward.</p>
+<p class="note see"><strong>You should see:</strong> Only the rear-right wheel spins. The top of the wheel moves toward the front.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:105"><span class="t-off">Mark step 105 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-106">
+<div class="step-num" aria-hidden="true">106</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 106: </span>Write down the wrong wheels</h4>
+<p class="step-action">Write down each wheel that moved backward when the monitor said forward.</p>
+<p class="note see"><strong>You should see:</strong> A list on paper. It may be empty, or it may name 1 or more wheels.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:106"><span class="t-off">Mark step 106 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-107">
+<div class="step-num" aria-hidden="true">107</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 107: </span>Switch off the battery<span class="chip">Bag 4</span></h4>
+<p class="step-action">Switch the holder OFF.</p>
+<p class="note see"><strong>You should see:</strong> All wheels stop. The shield light turns off.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:107"><span class="t-off">Mark step 107 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-108">
+<div class="step-num" aria-hidden="true">108</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 108: </span>Fix the wrong wheels</h4>
+<p class="step-action">Swap the 2 wires of each wrong wheel in its terminals. Do one wheel at a time. Skip if your list is empty.</p>
+<p class="note see"><strong>You should see:</strong> The 2 wires of each wrong wheel sit in each other&#x27;s terminals. Both are tight.</p>
+<p class="step-meta">About 8 minutes</p>
+<p class="tip"><strong>Tip:</strong> Loosen both screws. Pull the wires out. Swap them. Tighten both screws. Tug each wire.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:108"><span class="t-off">Mark step 108 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-109">
+<div class="step-num" aria-hidden="true">109</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 109: </span>Test the wheels again<span class="chip">Bag 4</span></h4>
+<p class="step-action">Switch the holder ON. Click the Serial Monitor button twice to restart. Watch all 4 wheels run once more.</p>
+<p class="note see"><strong>You should see:</strong> Each wheel spins forward when the monitor says forward.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad watches the retest because the wires changed. About 5 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Switch the holder OFF if any wheel does not stop.</p>
+<p class="step-meta">About 4 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:109"><span class="t-off">Mark step 109 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-110">
+<div class="step-num" aria-hidden="true">110</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 110: </span>Switch off and unplug<span class="chip">Bag 4</span></h4>
+<p class="step-action">Switch the holder OFF. Unplug the USB cable.</p>
+<p class="note see"><strong>You should see:</strong> No lights are on. The rover is still on the bin.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:110"><span class="t-off">Mark step 110 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<div class="stop" role="note"><span class="stop-label">Safe to stop</span>all 4 motors are wired and tested, the battery switch is OFF, and the USB cable is unplugged. The batteries can stay in the holder.</div>
+</section>
+<section class="session" id="session-4" aria-labelledby="session-4-h">
+<div class="session-head"><h3 id="session-4-h">Session 4: Add the sensor and teach the rover to avoid walls</h3>
+<p class="meta">About 120 minutes, 44 steps</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=nUas-A0THDo" target="_blank" rel="noopener noreferrer">Video: Similar build (different car body): Uno, L293D shield, servo sensor, 4 motors<span class="sr"> (opens in a new tab)</span></a></div>
+</div>
+<article class="step" id="step-111">
+<div class="step-num" aria-hidden="true">111</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 111: </span>Find the servo<span class="chip">Bag 5</span></h4>
+<p class="step-action">Take out the servo, its horn and its small screws from bag 5.</p>
+<p class="note see"><strong>You should see:</strong> 1 small blue servo with 3 wires. 1 white plastic horn. Small screws.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:111"><span class="t-off">Mark step 111 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-112">
+<div class="step-num" aria-hidden="true">112</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 112: </span>Place the servo<span class="chip">Bag 5</span></h4>
+<p class="step-action">Push the servo into the front slot of the top plate. The shaft end points to the front. The wires point to the Uno.</p>
+<p class="note see"><strong>You should see:</strong> The servo sits in the slot. Its ears rest on the plate.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://makerworld.bblmw.com/makerworld/model/US75b7ebc52d95c2/design/2025-02-04_b86402b46e274.jpg" target="_blank" rel="noopener noreferrer">Picture: Designer photo: finished rover from above<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:112"><span class="t-off">Mark step 112 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-113">
+<div class="step-num" aria-hidden="true">113</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 113: </span>Screw in the first servo screw<span class="chip">Bag 5</span></h4>
+<p class="step-action">Screw 1 small servo screw through a servo ear into the plate with the #0 screwdriver.</p>
+<p class="note see"><strong>You should see:</strong> The screw is snug. The servo does not slide.</p>
+<p class="note warning"><strong>Warning:</strong> Stop turning when the screw is snug. The plastic strips if you turn too hard.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:113"><span class="t-off">Mark step 113 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-114">
+<div class="step-num" aria-hidden="true">114</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 114: </span>Screw in the second servo screw<span class="chip">Bag 5</span></h4>
+<p class="step-action">Screw the second small servo screw through the other servo ear into the plate.</p>
+<p class="note see"><strong>You should see:</strong> Both ears are held. The servo does not move.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:114"><span class="t-off">Mark step 114 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-115">
+<div class="step-num" aria-hidden="true">115</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 115: </span>Find the Servo 1 header</h4>
+<p class="step-action">Find the 3-pin header marked Servo 1 on the shield.</p>
+<p class="note see"><strong>You should see:</strong> A row of 3 pins with labels. Pins near it show a signal pin and a ground pin.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://learn.adafruit.com/adafruit-motor-shield/using-rc-servos" target="_blank" rel="noopener noreferrer">Picture: Adafruit Motor Shield guide: Using RC Servos<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> Use the header marked Servo 1, SER1 or similar. If you see 2 headers, check the label with Dad.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:115"><span class="t-off">Mark step 115 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-116">
+<div class="step-num" aria-hidden="true">116</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 116: </span>Plug in the servo<span class="chip">Bag 5</span></h4>
+<p class="step-action">Plug the servo plug into the Servo 1 header. Brown goes on the ground pin. Orange goes on the signal pin.</p>
+<p class="note see"><strong>You should see:</strong> The servo plug sits on all 3 pins. Brown is on the ground pin.</p>
+<p class="note warning"><strong>Warning:</strong> Never plug the servo in backward. Brown goes on the ground pin (marked G, GND or -).</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:116"><span class="t-off">Mark step 116 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-117">
+<div class="step-num" aria-hidden="true">117</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 117: </span>Plug in the USB cable</h4>
+<p class="step-action">Check that the holder switch is OFF. Plug the USB cable into the Uno and the computer.</p>
+<p class="note see"><strong>You should see:</strong> A light on the Uno turns on. The servo turns to the middle.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> The motor test code is still on the Uno. It points the servo to the middle when it starts.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:117"><span class="t-off">Mark step 117 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-118">
+<div class="step-num" aria-hidden="true">118</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 118: </span>Press the horn on<span class="chip">Bag 5</span></h4>
+<p class="step-action">Press the servo horn onto the servo shaft. The horn arm points straight to the front.</p>
+<p class="note see"><strong>You should see:</strong> The horn sits on the shaft. The arm points to the front.</p>
+<p class="note warning"><strong>Warning:</strong> Never turn the servo shaft by hand. It can break the gears.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:118"><span class="t-off">Mark step 118 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-119">
+<div class="step-num" aria-hidden="true">119</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 119: </span>Screw the horn on<span class="chip">Bag 5</span></h4>
+<p class="step-action">Screw the horn screw into the middle of the horn with the #0 screwdriver.</p>
+<p class="note see"><strong>You should see:</strong> The horn is held on the shaft and does not pull off.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:119"><span class="t-off">Mark step 119 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-120">
+<div class="step-num" aria-hidden="true">120</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 120: </span>Find the sensor<span class="chip">Bag 5</span></h4>
+<p class="step-action">Take out the HC-SR04 sensor and the printed sensor mount from bag 5.</p>
+<p class="note see"><strong>You should see:</strong> A blue board with 2 round silver cylinders, and a small printed part.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://howtomechatronics.com/tutorials/arduino/ultrasonic-sensor-hc-sr04/" target="_blank" rel="noopener noreferrer">Picture: HowToMechatronics: HC-SR04 and Arduino guide<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> The 2 round cylinders are the sensor&#x27;s eyes. One sends a sound. One listens.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:120"><span class="t-off">Mark step 120 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-121">
+<div class="step-num" aria-hidden="true">121</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 121: </span>Push the sensor into the mount<span class="chip">Bag 5</span></h4>
+<p class="step-action">Push the sensor into the mount. The 2 round cylinders face out of the open side.</p>
+<p class="note see"><strong>You should see:</strong> The sensor sits in the mount. The pins stick out the back.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> If the sensor does not fit, tell Dad.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:121"><span class="t-off">Mark step 121 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-122">
+<div class="step-num" aria-hidden="true">122</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 122: </span>Place the mount on the horn<span class="chip">Bag 5</span></h4>
+<p class="step-action">Place the mount on the servo horn. The 2 cylinders face the front.</p>
+<p class="note see"><strong>You should see:</strong> The mount sits on the horn. The cylinders point forward.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:122"><span class="t-off">Mark step 122 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-123">
+<div class="step-num" aria-hidden="true">123</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 123: </span>Fasten the mount<span class="chip">Bag 5</span></h4>
+<p class="step-action">Screw the mount to the horn with 2 small servo screws.</p>
+<p class="note see"><strong>You should see:</strong> The mount does not move when you push it gently.</p>
+<p class="note warning"><strong>Warning:</strong> Never use the hot glue gun yourself. Dad does all hot glue.</p>
+<p class="step-meta">About 4 minutes</p>
+<p class="tip"><strong>Tip:</strong> If the mount has no holes for screws, tell Dad. He fastens it with hot glue.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:123"><span class="t-off">Mark step 123 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-124">
+<div class="step-num" aria-hidden="true">124</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 124: </span>Find the sensor wires<span class="chip">Bag 5</span></h4>
+<p class="step-action">Take out the 4 jumper wires with a female end and a male end from bag 5.</p>
+<p class="note see"><strong>You should see:</strong> 4 wires. One end has a small socket. The other end has a metal pin.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:124"><span class="t-off">Mark step 124 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-125">
+<div class="step-num" aria-hidden="true">125</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 125: </span>Connect the ground wire to the sensor<span class="chip">Bag 5</span></h4>
+<p class="step-action">Push the socket end of 1 wire onto the sensor pin marked GND.</p>
+<p class="note see"><strong>You should see:</strong> The socket sits on the pin marked GND.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:125"><span class="t-off">Mark step 125 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-126">
+<div class="step-num" aria-hidden="true">126</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 126: </span>Plug the ground wire into the shield<span class="chip">Bag 3</span></h4>
+<p class="step-action">Plug the pin end of that wire into a GND socket on the shield.</p>
+<p class="note see"><strong>You should see:</strong> The pin sits in a socket marked GND.</p>
+<p class="step-meta">About 2 minutes</p>
+<p class="tip"><strong>Tip:</strong> The 5V and GND sockets are in a row of power sockets along the edge of the shield.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:126"><span class="t-off">Mark step 126 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-127">
+<div class="step-num" aria-hidden="true">127</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 127: </span>Connect the 5V wire to the sensor<span class="chip">Bag 5</span></h4>
+<p class="step-action">Push the socket end of a second wire onto the sensor pin marked VCC.</p>
+<p class="note see"><strong>You should see:</strong> The socket sits on the pin marked VCC.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:127"><span class="t-off">Mark step 127 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-128">
+<div class="step-num" aria-hidden="true">128</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 128: </span>Plug the 5V wire into the shield<span class="chip">Bag 3</span></h4>
+<p class="step-action">Plug the pin end of that wire into the 5V socket on the shield.</p>
+<p class="note see"><strong>You should see:</strong> The pin sits in the socket marked 5V.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:128"><span class="t-off">Mark step 128 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-129">
+<div class="step-num" aria-hidden="true">129</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 129: </span>Connect the Trig wire to the sensor<span class="chip">Bag 5</span></h4>
+<p class="step-action">Push the socket end of a third wire onto the sensor pin marked Trig.</p>
+<p class="note see"><strong>You should see:</strong> The socket sits on the pin marked Trig.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:129"><span class="t-off">Mark step 129 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-130">
+<div class="step-num" aria-hidden="true">130</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 130: </span>Plug the Trig wire into the shield<span class="chip">Bag 3</span></h4>
+<p class="step-action">Plug the pin end of that wire into the socket marked A0 on the shield.</p>
+<p class="note see"><strong>You should see:</strong> The pin sits in the socket marked A0.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:130"><span class="t-off">Mark step 130 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-131">
+<div class="step-num" aria-hidden="true">131</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 131: </span>Connect the Echo wire to the sensor<span class="chip">Bag 5</span></h4>
+<p class="step-action">Push the socket end of the fourth wire onto the sensor pin marked Echo.</p>
+<p class="note see"><strong>You should see:</strong> The socket sits on the pin marked Echo.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:131"><span class="t-off">Mark step 131 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-132">
+<div class="step-num" aria-hidden="true">132</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 132: </span>Plug the Echo wire into the shield<span class="chip">Bag 3</span></h4>
+<p class="step-action">Plug the pin end of that wire into the socket marked A1 on the shield.</p>
+<p class="note see"><strong>You should see:</strong> The pin sits in the socket marked A1.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:132"><span class="t-off">Mark step 132 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-133">
+<div class="step-num" aria-hidden="true">133</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 133: </span>Bundle the wires</h4>
+<p class="step-action">Check that the 4 wires have slack so the sensor can turn left and right. Bend them away from the wheels.</p>
+<p class="note see"><strong>You should see:</strong> The wires hang in a loose curve. They do not pull tight.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:133"><span class="t-off">Mark step 133 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-134">
+<div class="step-num" aria-hidden="true">134</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 134: </span>Ask for the wiring check</h4>
+<p class="step-action">Ask Dad to check the sensor and servo wiring before you switch anything on. Wait for his OK.</p>
+<p class="note see"><strong>You should see:</strong> Dad says OK. GND goes to GND, VCC to 5V, Trig to A0, Echo to A1.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad checks the sensor and servo wiring before power: GND to GND, VCC to 5V, Trig to A0, Echo to A1, servo brown on ground. About 5 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> A sensor with GND and VCC swapped can burn out. Wait for the OK.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:134"><span class="t-off">Mark step 134 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-135">
+<div class="step-num" aria-hidden="true">135</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 135: </span>Download the obstacle sketch</h4>
+<p class="step-action">Click Download on the Code tab for rover-obstacle-avoid.</p>
+<p class="note see"><strong>You should see:</strong> A file named rover-obstacle-avoid.ino is in your Downloads folder.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:135"><span class="t-off">Mark step 135 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-136">
+<div class="step-num" aria-hidden="true">136</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 136: </span>Open the obstacle sketch</h4>
+<p class="step-action">Open rover-obstacle-avoid.ino in Arduino IDE 2. Click OK when Arduino asks to put it in a sketch folder.</p>
+<p class="note see"><strong>You should see:</strong> The code opens. The first line says Rover obstacle avoid.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:136"><span class="t-off">Mark step 136 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-137">
+<div class="step-num" aria-hidden="true">137</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 137: </span>Find DRIVING_ON</h4>
+<p class="step-action">Find the line that says const bool DRIVING_ON = false;</p>
+<p class="note see"><strong>You should see:</strong> The line says false. That keeps the wheels still.</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> False means the wheels stay still. The sensor and servo still work.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:137"><span class="t-off">Mark step 137 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-138">
+<div class="step-num" aria-hidden="true">138</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 138: </span>Upload the sketch</h4>
+<p class="step-action">Check that the holder switch is OFF. Click the Upload button.</p>
+<p class="note see"><strong>You should see:</strong> The bottom of the window says Done uploading.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:138"><span class="t-off">Mark step 138 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-139">
+<div class="step-num" aria-hidden="true">139</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 139: </span>Open the Serial Monitor again</h4>
+<p class="step-action">Click the Serial Monitor button. Set the speed to 9600 baud.</p>
+<p class="note see"><strong>You should see:</strong> Lines say Ahead: and a number with cm. The wheels stay still.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:139"><span class="t-off">Mark step 139 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-140">
+<div class="step-num" aria-hidden="true">140</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 140: </span>Hold your hand at 20 cm</h4>
+<p class="step-action">Hold your hand flat 20 cm in front of the sensor. Use the ruler on the table.</p>
+<p class="note see"><strong>You should see:</strong> The number after Ahead: is near 20.</p>
+<div class="btn-row"><a class="btn btn-secondary" href="https://howtomechatronics.com/tutorials/arduino/ultrasonic-sensor-hc-sr04/" target="_blank" rel="noopener noreferrer">Picture: HowToMechatronics: HC-SR04 and Arduino guide<span class="sr"> (opens in a new tab)</span></a></div>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:140"><span class="t-off">Mark step 140 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-141">
+<div class="step-num" aria-hidden="true">141</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 141: </span>Hold your hand at 10 cm</h4>
+<p class="step-action">Hold your hand 10 cm in front of the sensor.</p>
+<p class="note see"><strong>You should see:</strong> The number after Ahead: is near 10.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:141"><span class="t-off">Mark step 141 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-142">
+<div class="step-num" aria-hidden="true">142</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 142: </span>Watch the sensor look around</h4>
+<p class="step-action">Hold your hand 15 cm in front of the sensor. Watch the servo.</p>
+<p class="note see"><strong>You should see:</strong> The wheels stay still. The sensor turns to the left side first, then to the right, then back to the front.</p>
+<p class="step-meta">About 3 minutes</p>
+<p class="tip"><strong>Tip:</strong> If the sensor turns to the right side first, swap the numbers on the SERVO_LEFT and SERVO_RIGHT lines. Upload again.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:142"><span class="t-off">Mark step 142 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-143">
+<div class="step-num" aria-hidden="true">143</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 143: </span>Read the turn choice</h4>
+<p class="step-action">Read the last lines in the Serial Monitor.</p>
+<p class="note see"><strong>You should see:</strong> You read Left: and a number, Right: and a number, then Turning left or Turning right.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:143"><span class="t-off">Mark step 143 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-144">
+<div class="step-num" aria-hidden="true">144</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 144: </span>Change DRIVING_ON</h4>
+<p class="step-action">Change the word false to true on the DRIVING_ON line.</p>
+<p class="note see"><strong>You should see:</strong> The line now says const bool DRIVING_ON = true;</p>
+<p class="step-meta">About 1 minute</p>
+<p class="tip"><strong>Tip:</strong> Now the wheels will turn when you switch on the battery.</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:144"><span class="t-off">Mark step 144 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-145">
+<div class="step-num" aria-hidden="true">145</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 145: </span>Upload with driving on</h4>
+<p class="step-action">Check that the holder switch is OFF. Click the Upload button.</p>
+<p class="note see"><strong>You should see:</strong> The bottom of the window says Done uploading.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:145"><span class="t-off">Mark step 145 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-146">
+<div class="step-num" aria-hidden="true">146</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 146: </span>Put the rover on the bin</h4>
+<p class="step-action">Place the rover on the upside-down bin so no wheel touches anything.</p>
+<p class="note see"><strong>You should see:</strong> All 4 wheels hang in the air.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:146"><span class="t-off">Mark step 146 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-147">
+<div class="step-num" aria-hidden="true">147</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 147: </span>Switch on and watch the wheels<span class="chip">Bag 4</span></h4>
+<p class="step-action">Switch the holder ON. Watch the wheels for 5 seconds.</p>
+<p class="note see"><strong>You should see:</strong> All 4 wheels spin so the car would move forward.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad stands by the switch for the first time the whole rover moves under power. About 10 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Switch the holder OFF if any wheel spins backward or a wire gets hot.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:147"><span class="t-off">Mark step 147 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-148">
+<div class="step-num" aria-hidden="true">148</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 148: </span>Test the stop</h4>
+<p class="step-action">Hold your hand 15 cm in front of the sensor.</p>
+<p class="note see"><strong>You should see:</strong> The wheels stop. They spin backward for less than 1 second. The sensor looks left, then right.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:148"><span class="t-off">Mark step 148 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-149">
+<div class="step-num" aria-hidden="true">149</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 149: </span>Watch the turn</h4>
+<p class="step-action">Keep your hand in place. Watch the wheels after the sensor looks around.</p>
+<p class="note see"><strong>You should see:</strong> The left wheels and the right wheels spin in opposite directions for about half a second.</p>
+<p class="step-meta">About 2 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:149"><span class="t-off">Mark step 149 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-150">
+<div class="step-num" aria-hidden="true">150</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 150: </span>Switch off<span class="chip">Bag 4</span></h4>
+<p class="step-action">Switch the holder OFF. Unplug the USB cable.</p>
+<p class="note see"><strong>You should see:</strong> All wheels stop. No lights are on.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:150"><span class="t-off">Mark step 150 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-151">
+<div class="step-num" aria-hidden="true">151</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 151: </span>Clear the floor</h4>
+<p class="step-action">Clear a floor space of 2 meters by 2 meters. Place a cardboard box in the middle of one side.</p>
+<p class="note see"><strong>You should see:</strong> A clear floor with 1 box. Nothing else is in the space.</p>
+<p class="step-meta">About 3 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:151"><span class="t-off">Mark step 151 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-152">
+<div class="step-num" aria-hidden="true">152</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 152: </span>Place the rover</h4>
+<p class="step-action">Place the rover on the floor 1 meter from the box. The front faces the box.</p>
+<p class="note see"><strong>You should see:</strong> The rover sits on the floor facing the box.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:152"><span class="t-off">Mark step 152 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-153">
+<div class="step-num" aria-hidden="true">153</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 153: </span>Switch on and drive<span class="chip">Bag 4</span></h4>
+<p class="step-action">Switch the holder ON. Stand back and watch.</p>
+<p class="note see"><strong>You should see:</strong> After 3 seconds the rover drives forward. It stops about 25 cm from the box, backs up, turns, and drives away.</p>
+<p class="note adult"><strong>Stop. Dad checks:</strong> Dad watches the first drive on the floor and stands near the rover. About 10 minutes.</p>
+<p class="note warning"><strong>Warning:</strong> Switch the holder OFF if the rover heads for stairs, a pet or a wall at speed.</p>
+<p class="step-meta">About 5 minutes</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:153"><span class="t-off">Mark step 153 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<article class="step" id="step-154">
+<div class="step-num" aria-hidden="true">154</div>
+<div class="step-main">
+<h4 class="step-title"><span class="sr">Step 154: </span>Switch off the rover<span class="chip">Bag 4</span></h4>
+<p class="step-action">Switch the holder OFF. Place the rover on a shelf.</p>
+<p class="note see"><strong>You should see:</strong> The wheels stop. The rover sits on the shelf with the switch OFF.</p>
+<p class="step-meta">About 1 minute</p>
+<div class="step-foot"><label class="check"><input type="checkbox" class="step-check" data-key="eml:rover:154"><span class="t-off">Mark step 154 as done</span><span class="t-on">Done</span></label><span class="print-box" aria-hidden="true"></span><span class="print-only">Tick when done</span></div>
+</div></article>
+<div class="stop" role="note"><span class="stop-label">Safe to stop</span>the rover is built, tested and on the shelf with the battery switch OFF.</div>
+</section></section>
+<section class="panel" id="panel-wiring" role="tabpanel" aria-labelledby="tab-wiring" data-panel="wiring"><h2 class="panel-title">Wiring</h2>
+<h3>Power</h3><p>6 AA NiMH batteries in the switched holder. The round plug goes into the Uno power jack. The shield&#x27;s PWR jumper stays ON, so the same battery runs the Uno, the motors and the servo. For code upload, use the USB cable with the holder switch OFF.</p>
+<div class="table-wrap"><table><caption>Connections</caption><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Wire</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Left front motor (tape M1)</td><td>Shield terminals M1 (2 screws)</td><td>Either motor wire in either M1 screw. Swap them if the wheel turns the wrong way.</td><td>Leave the GND terminal empty</td></tr><tr><td>Left rear motor (tape M2)</td><td>Shield terminals M2 (2 screws)</td><td>Either motor wire in either M2 screw. Swap them if the wheel turns the wrong way.</td><td>Leave the GND terminal empty</td></tr><tr><td>Right front motor (tape M3)</td><td>Shield terminals M3 (2 screws)</td><td>Either motor wire in either M3 screw. Swap them if the wheel turns the wrong way.</td><td>Leave the GND terminal empty</td></tr><tr><td>Right rear motor (tape M4)</td><td>Shield terminals M4 (2 screws)</td><td>Either motor wire in either M4 screw. Swap them if the wheel turns the wrong way.</td><td>Leave the GND terminal empty</td></tr><tr><td>SG90 servo</td><td>Shield header Servo 1 (Uno pin 9)</td><td>Servo plug: brown to ground, red to the middle pin, orange to signal</td><td>Servo power comes from the Uno&#x27;s 5 V regulator</td></tr><tr><td>HC-SR04 GND</td><td>Shield GND socket</td><td>Female-to-male jumper wire</td><td></td></tr><tr><td>HC-SR04 VCC</td><td>Shield 5V socket</td><td>Female-to-male jumper wire</td><td></td></tr><tr><td>HC-SR04 Trig</td><td>Shield socket A0 (Uno pin A0)</td><td>Female-to-male jumper wire</td><td>Code name: TRIG_PIN</td></tr><tr><td>HC-SR04 Echo</td><td>Shield socket A1 (Uno pin A1)</td><td>Female-to-male jumper wire</td><td>Code name: ECHO_PIN</td></tr><tr><td>Battery holder round plug</td><td>Uno power jack</td><td>Plug in with the holder switch OFF</td><td>The Uno jack has a protection diode</td></tr></tbody></table></div>
+<h3>Notes</h3><ul><li>Switch the battery holder OFF before you plug or unplug anything.</li><li>The shield uses these Uno pins for the motors: 3, 4, 5, 6, 7, 8, 11 and 12. The servo header uses pin 9 (Servo 1) and pin 10 (Servo 2). Pins 2, 13, A0 to A5 are free (Adafruit FAQ).</li><li>USB alone cannot power the motors. That is the safe way to test code.</li><li>Leave the shield&#x27;s PWR jumper ON. Adafruit&#x27;s rule: with one supply for the Arduino and the motors, the jumper stays on.</li><li>Never put motor power on the 5V line.</li><li>The shield&#x27;s motor terminal has no reverse-battery protection. That is why the plug goes into the Uno jack, which has a diode.</li><li>Each motor channel handles up to 600 mA. Do not stall a wheel on purpose.</li></ul></section>
+<section class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" data-panel="code"><h2 class="panel-title">Code</h2>
+<p class="note adult"><strong>Board:</strong> Arduino Uno (no Processor menu for the Uno)</p>
+<h3>Libraries</h3><div class="table-wrap"><table><caption>Libraries to install</caption><thead><tr><th scope="col">Name</th><th scope="col">How to install</th><th scope="col">License</th></tr></thead><tbody><tr><td>Adafruit Motor Shield library (V1, AFMotor)</td><td>Arduino IDE: click the Library Manager icon, search Adafruit Motor Shield library, click Install. Pick the V1 library, not V2.</td><td>Public domain (stated in the library source)</td></tr><tr><td>Servo</td><td>Already part of Arduino IDE. Nothing to install.</td><td>LGPL</td></tr></tbody></table></div>
+<h3>Sketches</h3>
+<div class="sketch"><h4>Motor test</h4><p>Runs each wheel on its own, forward then backward, then turns the sensor servo left, right and back to the middle.</p><p class="meta">File: rover-motor-test.ino</p><div class="btn-row"><a class="btn btn-download" href="../code/rover/rover-motor-test/rover-motor-test.ino" download>Download rover-motor-test.ino</a><button type="button" class="btn btn-secondary btn-copy" data-copy="code-rover-0">Copy the code</button><span class="copy-status" role="status"></span></div><details><summary>Show the full code</summary><pre><code id="code-rover-0">/*
+  Rover motor test
+  Written for Switchyard.
+  Uses the Adafruit Motor Shield library (AFMotor, public domain,
+  copyright Adafruit Industries LLC) and the Arduino Servo library.
+
+  What this sketch does:
+    1. Waits 5 seconds so you can step back from the rover.
+    2. Runs each wheel on its own: forward 2 seconds, stop 1 second,
+       backward 2 seconds, stop 1 second.
+    3. Turns the sensor servo to the middle, then left, then right,
+       then back to the middle.
+    4. Waits 3 seconds and starts again from step 2.
+
+  Open the Serial Monitor (speed 9600 baud) to see which wheel is running.
+
+  Wheel names and shield ports:
+    Left front  = M1      Right front = M3
+    Left rear   = M2      Right rear  = M4
+  Front = the end of the rover with the servo.
+  Left = your left hand when you stand behind the rover and face the front.
+
+  Board: Arduino Uno. Shield: L293D motor shield (Adafruit Motor Shield v1 style).
+*/
+
+#include &lt;AFMotor.h&gt;   // Adafruit Motor Shield library (version 1)
+#include &lt;Servo.h&gt;     // Built into the Arduino IDE
+
+// ---------- Settings you can change ----------
+const int WHEEL_SPEED = 200;          // 0 is stopped, 255 is full speed
+const int SERVO_PIN = 9;              // Shield header &quot;Servo 1&quot; uses Uno pin 9
+const int SERVO_MIDDLE = 90;          // Angle that points straight ahead
+const int SERVO_LEFT = 150;           // Angle that points to the rover&#x27;s left
+const int SERVO_RIGHT = 30;           // Angle that points to the rover&#x27;s right
+const int RUN_TIME_MS = 2000;         // How long each wheel runs
+const int PAUSE_TIME_MS = 1000;       // How long each wheel rests
+
+// ---------- The four wheels ----------
+AF_DCMotor leftFront(1);    // port M1
+AF_DCMotor leftRear(2);     // port M2
+AF_DCMotor rightFront(3);   // port M3
+AF_DCMotor rightRear(4);    // port M4
+
+Servo sensorServo;
+
+// Runs one wheel: forward, stop, backward, stop.
+void testWheel(AF_DCMotor &amp;wheel, const char *name) {
+  Serial.print(name);
+  Serial.println(&quot; wheel: forward&quot;);
+  wheel.setSpeed(WHEEL_SPEED);
+  wheel.run(FORWARD);
+  delay(RUN_TIME_MS);
+
+  Serial.print(name);
+  Serial.println(&quot; wheel: stop&quot;);
+  wheel.run(RELEASE);
+  delay(PAUSE_TIME_MS);
+
+  Serial.print(name);
+  Serial.println(&quot; wheel: backward&quot;);
+  wheel.run(BACKWARD);
+  delay(RUN_TIME_MS);
+
+  Serial.print(name);
+  Serial.println(&quot; wheel: stop&quot;);
+  wheel.run(RELEASE);
+  delay(PAUSE_TIME_MS);
+}
+
+// Turns the sensor servo: middle, left, right, middle.
+void testServo() {
+  Serial.println(&quot;Servo: middle&quot;);
+  sensorServo.write(SERVO_MIDDLE);
+  delay(1000);
+  Serial.println(&quot;Servo: left&quot;);
+  sensorServo.write(SERVO_LEFT);
+  delay(1000);
+  Serial.println(&quot;Servo: right&quot;);
+  sensorServo.write(SERVO_RIGHT);
+  delay(1500);
+  Serial.println(&quot;Servo: middle&quot;);
+  sensorServo.write(SERVO_MIDDLE);
+  delay(1000);
+}
+
+void setup() {
+  Serial.begin(9600);
+  Serial.println(&quot;Rover motor test. Starting in 5 seconds.&quot;);
+
+  // Make sure every wheel is stopped.
+  leftFront.run(RELEASE);
+  leftRear.run(RELEASE);
+  rightFront.run(RELEASE);
+  rightRear.run(RELEASE);
+
+  // Point the sensor servo straight ahead.
+  sensorServo.attach(SERVO_PIN);
+  sensorServo.write(SERVO_MIDDLE);
+
+  delay(5000);
+}
+
+void loop() {
+  testWheel(leftFront, &quot;Left front (M1)&quot;);
+  testWheel(leftRear, &quot;Left rear (M2)&quot;);
+  testWheel(rightFront, &quot;Right front (M3)&quot;);
+  testWheel(rightRear, &quot;Right rear (M4)&quot;);
+  testServo();
+  Serial.println(&quot;Done. Starting again in 3 seconds.&quot;);
+  delay(3000);
+}
+</code></pre></details></div>
+<div class="sketch"><h4>Obstacle avoid</h4><p>Drives forward. Stops when something is closer than 25 cm, backs up, looks left and right, and turns toward the side with more room. DRIVING_ON starts as false so the first run only reads distances.</p><p class="meta">File: rover-obstacle-avoid.ino</p><div class="btn-row"><a class="btn btn-download" href="../code/rover/rover-obstacle-avoid/rover-obstacle-avoid.ino" download>Download rover-obstacle-avoid.ino</a><button type="button" class="btn btn-secondary btn-copy" data-copy="code-rover-1">Copy the code</button><span class="copy-status" role="status"></span></div><details><summary>Show the full code</summary><pre><code id="code-rover-1">/*
+  Rover obstacle avoid
+  Written for Switchyard.
+  Uses the Adafruit Motor Shield library (AFMotor, public domain,
+  copyright Adafruit Industries LLC) and the Arduino Servo library.
+
+  What this sketch does:
+    1. The sensor looks straight ahead and measures the distance.
+    2. If the way is clear, the rover drives forward.
+    3. If something is closer than STOP_DISTANCE_CM, the rover stops,
+       backs up a little, looks left, looks right, and turns toward the
+       side with more room. Then it goes back to step 1.
+
+  Open the Serial Monitor (speed 9600 baud) to see the distances.
+
+  FIRST RUN: DRIVING_ON is false. The wheels stay still and the sensor
+  only looks around. Change it to true when you are ready to drive.
+
+  Wheel names and shield ports:
+    Left front  = M1      Right front = M3
+    Left rear   = M2      Right rear  = M4
+  Front = the end of the rover with the servo.
+
+  Wires to the HC-SR04 sensor:
+    VCC to 5V, GND to GND, Trig to A0, Echo to A1.
+
+  Board: Arduino Uno. Shield: L293D motor shield (Adafruit Motor Shield v1 style).
+*/
+
+#include &lt;AFMotor.h&gt;   // Adafruit Motor Shield library (version 1)
+#include &lt;Servo.h&gt;     // Built into the Arduino IDE
+
+// ---------- Settings you can change ----------
+const bool DRIVING_ON = false;        // false = wheels stay still. true = rover drives.
+const int DRIVE_SPEED = 200;          // Speed when driving forward (0 to 255)
+const int TURN_SPEED = 220;           // Speed when turning (0 to 255)
+const int STOP_DISTANCE_CM = 25;      // Stop when something is closer than this
+const int BACK_UP_TIME_MS = 400;      // How long to back up after stopping
+const int TURN_TIME_MS = 450;         // How long to turn. Longer = bigger turn.
+const int SERVO_MIDDLE = 90;          // Angle that points straight ahead
+const int SERVO_LEFT = 150;           // Angle that points to the rover&#x27;s left
+const int SERVO_RIGHT = 30;           // Angle that points to the rover&#x27;s right
+const int SERVO_SETTLE_MS = 600;      // Time for the servo to finish turning
+
+// ---------- Pins ----------
+const int SERVO_PIN = 9;              // Shield header &quot;Servo 1&quot; uses Uno pin 9
+const int TRIG_PIN = A0;              // HC-SR04 Trig
+const int ECHO_PIN = A1;              // HC-SR04 Echo
+
+// ---------- Sensor limits ----------
+const int NO_ECHO_CM = 400;           // Number we use when the sensor hears no echo
+const unsigned long ECHO_TIMEOUT_US = 25000UL;  // Stop waiting after 25 milliseconds
+
+// ---------- The four wheels ----------
+AF_DCMotor leftFront(1);    // port M1
+AF_DCMotor leftRear(2);     // port M2
+AF_DCMotor rightFront(3);   // port M3
+AF_DCMotor rightRear(4);    // port M4
+
+Servo sensorServo;
+
+// ---------- Wheel helpers ----------
+
+// Sets the speed of all four wheels.
+void setAllSpeeds(int speed) {
+  leftFront.setSpeed(speed);
+  leftRear.setSpeed(speed);
+  rightFront.setSpeed(speed);
+  rightRear.setSpeed(speed);
+}
+
+// Stops all four wheels.
+void stopWheels() {
+  leftFront.run(RELEASE);
+  leftRear.run(RELEASE);
+  rightFront.run(RELEASE);
+  rightRear.run(RELEASE);
+}
+
+// Drives all four wheels forward.
+void driveForward() {
+  if (!DRIVING_ON) return;
+  setAllSpeeds(DRIVE_SPEED);
+  leftFront.run(FORWARD);
+  leftRear.run(FORWARD);
+  rightFront.run(FORWARD);
+  rightRear.run(FORWARD);
+}
+
+// Drives all four wheels backward.
+void driveBackward() {
+  if (!DRIVING_ON) return;
+  setAllSpeeds(DRIVE_SPEED);
+  leftFront.run(BACKWARD);
+  leftRear.run(BACKWARD);
+  rightFront.run(BACKWARD);
+  rightRear.run(BACKWARD);
+}
+
+// Spins the rover to the left: left wheels backward, right wheels forward.
+void turnLeft() {
+  if (!DRIVING_ON) return;
+  setAllSpeeds(TURN_SPEED);
+  leftFront.run(BACKWARD);
+  leftRear.run(BACKWARD);
+  rightFront.run(FORWARD);
+  rightRear.run(FORWARD);
+}
+
+// Spins the rover to the right: left wheels forward, right wheels backward.
+void turnRight() {
+  if (!DRIVING_ON) return;
+  setAllSpeeds(TURN_SPEED);
+  leftFront.run(FORWARD);
+  leftRear.run(FORWARD);
+  rightFront.run(BACKWARD);
+  rightRear.run(BACKWARD);
+}
+
+// ---------- Sensor helper ----------
+
+// Measures the distance in centimeters with the HC-SR04.
+// Returns NO_ECHO_CM when no echo comes back.
+int readDistanceCm() {
+  // Send a 10 microsecond pulse on Trig.
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  // Time how long Echo stays HIGH.
+  unsigned long echoTime = pulseIn(ECHO_PIN, HIGH, ECHO_TIMEOUT_US);
+  if (echoTime == 0) {
+    return NO_ECHO_CM;
+  }
+
+  // Sound travels about 0.034 centimeters per microsecond.
+  // The pulse goes out and back, so divide by 2.
+  int distance = (int)(echoTime * 0.034 / 2);
+  return distance;
+}
+
+// Turns the servo to an angle, waits, then measures the distance.
+int lookAt(int angle) {
+  sensorServo.write(angle);
+  delay(SERVO_SETTLE_MS);
+  return readDistanceCm();
+}
+
+// ---------- Main program ----------
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+
+  stopWheels();
+
+  sensorServo.attach(SERVO_PIN);
+  sensorServo.write(SERVO_MIDDLE);
+
+  Serial.println(&quot;Rover obstacle avoid. Starting in 3 seconds.&quot;);
+  if (!DRIVING_ON) {
+    Serial.println(&quot;DRIVING_ON is false. The wheels will not move.&quot;);
+  }
+  delay(3000);
+}
+
+void loop() {
+  // Look straight ahead.
+  int ahead = readDistanceCm();
+  Serial.print(&quot;Ahead: &quot;);
+  Serial.print(ahead);
+  Serial.println(&quot; cm&quot;);
+
+  if (ahead &gt; STOP_DISTANCE_CM) {
+    // The way is clear. Keep driving.
+    driveForward();
+    delay(60);
+    return;
+  }
+
+  // Something is close. Stop and back up a little.
+  Serial.println(&quot;Obstacle! Stopping.&quot;);
+  stopWheels();
+  driveBackward();
+  delay(BACK_UP_TIME_MS);
+  stopWheels();
+
+  // Look left, then right.
+  int leftDistance = lookAt(SERVO_LEFT);
+  int rightDistance = lookAt(SERVO_RIGHT);
+  sensorServo.write(SERVO_MIDDLE);
+  Serial.print(&quot;Left: &quot;);
+  Serial.print(leftDistance);
+  Serial.print(&quot; cm   Right: &quot;);
+  Serial.print(rightDistance);
+  Serial.println(&quot; cm&quot;);
+
+  // Turn toward the side with more room.
+  if (leftDistance &gt; rightDistance) {
+    Serial.println(&quot;Turning left.&quot;);
+    turnLeft();
+  } else {
+    Serial.println(&quot;Turning right.&quot;);
+    turnRight();
+  }
+  delay(TURN_TIME_MS);
+  stopWheels();
+
+  // Wait for the servo to finish turning back to the middle.
+  delay(SERVO_SETTLE_MS);
+}
+</code></pre></details></div>
+<h3>Upload steps</h3><ol><li>Click Download on the Code tab for the sketch you want.</li><li>Open the downloaded .ino file in Arduino IDE 2.</li><li>Click OK when Arduino asks to put the file in a sketch folder.</li><li>Click Tools, Board, Arduino AVR Boards, Arduino Uno.</li><li>Check that the battery holder switch is OFF.</li><li>Plug the USB cable into the Uno and the computer.</li><li>Click Tools, Port, and pick the port that appeared when you plugged in the Uno.</li><li>Click the Upload button (the right arrow, top left). Wait for Done uploading.</li><li>Click the Serial Monitor button and set the speed to 9600 baud.</li></ol>
+<h3>Code from other people</h3><ul><li><a href="https://github.com/adafruit/Adafruit-Motor-Shield-library" target="_blank" rel="noopener noreferrer">Adafruit Motor Shield library on GitHub<span class="sr"> (opens in a new tab)</span></a> (License: Public domain)</li><li><a href="https://learn.adafruit.com/adafruit-motor-shield/af-dcmotor-class" target="_blank" rel="noopener noreferrer">Adafruit Motor Shield guide: AF_DCMotor class<span class="sr"> (opens in a new tab)</span></a> (License: Adafruit learning guide)</li><li><a href="https://howtomechatronics.com/tutorials/arduino/ultrasonic-sensor-hc-sr04/" target="_blank" rel="noopener noreferrer">HowToMechatronics: HC-SR04 and Arduino<span class="sr"> (opens in a new tab)</span></a> (License: Website text)</li></ul>
+<h3>Check it works</h3><div class="table-wrap"><table><caption>Tests</caption><thead><tr><th scope="col">Test</th><th scope="col">Pass</th><th scope="col">Fail</th></tr></thead><tbody><tr><td>Each wheel spins forward, one at a time, with the motor test</td><td>The top of each wheel moves toward the front when the monitor says forward</td><td>A wheel spins backward, does not spin, or two wheels spin at once</td></tr><tr><td>The sensor reads a hand 20 cm away</td><td>The Serial Monitor number is near 20</td><td>The number stays at 400 or jumps around</td></tr><tr><td>The sensor looks left first, then right</td><td>It turns toward the rover&#x27;s left side first</td><td>It turns right first, or it does not turn</td></tr><tr><td>The rover stops for a hand on the bin</td><td>The wheels stop, back up, and turn after the sensor looks around</td><td>The wheels keep spinning forward</td></tr><tr><td>The rover drives toward a box on the floor</td><td>It stops about 25 cm from the box and turns away</td><td>It hits the box or spins in place</td></tr><tr><td>The rover drives for 2 minutes without hitting a wall</td><td>It avoids walls and boxes in a clear 2 meter space</td><td>It hits a wall or stops moving</td></tr></tbody></table></div>
+<h3>If you see this, do this</h3><div class="table-wrap"><table><caption>Troubleshooting</caption><thead><tr><th scope="col">If you see</th><th scope="col">Do this</th></tr></thead><tbody><tr><td>Nothing lights up when you switch the holder ON</td><td>Switch OFF. Ask Dad to check the batteries face the right way and the plug sits in the Uno power jack.</td></tr><tr><td>The wheels do not spin but the monitor shows the wheel lines</td><td>Check that the holder switch is ON. USB alone cannot power the motors. Check the PWR jumper is on both pins.</td></tr><tr><td>One wheel does not spin</td><td>Switch OFF. Tug its 2 wires in the terminals. Tighten the screws. If it still does not spin, ask Dad to try another motor.</td></tr><tr><td>A wheel spins backward when the monitor says forward</td><td>Switch OFF. Swap the 2 wires of that motor in its terminals.</td></tr><tr><td>The wheels spin slowly or stall on carpet</td><td>Charge the batteries. Then change DRIVE_SPEED from 200 to 255 and upload again.</td></tr><tr><td>The Uno restarts when the wheels start</td><td>Switch OFF. Charge the batteries. Check the holder has 6 batteries. Check the plug sits tight in the Uno jack.</td></tr><tr><td>The sensor does not turn when the code starts</td><td>Switch the power OFF. Move the servo plug to the other servo header. Change SERVO_PIN from 9 to 10. Upload again.</td></tr><tr><td>The sensor turns right first</td><td>Swap the numbers on the SERVO_LEFT and SERVO_RIGHT lines. Upload again.</td></tr><tr><td>The Serial Monitor always says Ahead: 400 cm</td><td>Switch OFF. Check the Trig wire on A0 and the Echo wire on A1. Check VCC goes to 5V and GND goes to GND.</td></tr><tr><td>The rover turns the wrong way and hits the wall</td><td>Check the sensor looks left first. Check the wheels spin the right way in the motor test.</td></tr><tr><td>The rover turns too little or too much</td><td>Change TURN_TIME_MS. Make it bigger for a bigger turn. Upload again.</td></tr><tr><td>The motor shield gets hot</td><td>Switch OFF. Wait 5 minutes. Tell Dad before you switch ON again.</td></tr></tbody></table></div>
+<h3>Make it yours</h3>
+<div class="card"><h4>Change the stopping distance</h4><p>Make the rover stop 40 cm from a wall instead of 25 cm.</p><details><summary>Show a hint</summary><p>Find the line that says STOP_DISTANCE_CM and change the number.</p></details></div>
+<div class="card"><h4>Change the speed</h4><p>Make the rover drive slower, then faster. Which speed avoids the wall best?</p><details><summary>Show a hint</summary><p>Find DRIVE_SPEED. Use numbers from 120 to 255.</p></details></div>
+<div class="card"><h4>Turn a different amount</h4><p>Make the rover turn about a quarter turn. Then try a half turn.</p><details><summary>Show a hint</summary><p>Find TURN_TIME_MS. Test on the floor and adjust.</p></details></div>
+<div class="card"><h4>Add a light</h4><p>Make the Uno&#x27;s small light blink when the rover sees an obstacle.</p><details><summary>Show a hint</summary><p>Pin 13 is free. Use pinMode(13, OUTPUT) in setup and digitalWrite(13, HIGH) when you stop.</p></details></div>
+<div class="card"><h4>Make a wall maze</h4><p>Build a maze from books and boxes. Can the rover get out?</p><details><summary>Show a hint</summary><p>Leave gaps wider than the rover and 3 times its length.</p></details></div>
+<h3>Show it off</h3><ul><li>Clear a floor space of 2 meters by 2 meters and set up 3 boxes.</li><li>Put the rover on the floor facing a box. Switch the holder ON.</li><li>Tell your audience: the sensor measures distance with sound, and the code picks the side with more room.</li><li>Open the Serial Monitor on the computer to show the distances to your audience.</li><li>Switch the holder OFF when you are done.</li></ul></section>
+<section><h2>Words to know</h2><dl class="glossary"><dt>Motor shield</dt><dd>A board that sits on top of the Uno and gives it the power to run motors.</dd><dt>Standoff</dt><dd>A short metal tube that holds two plates apart.</dd><dt>TT motor</dt><dd>A yellow motor with a gearbox. It turns a wheel.</dd><dt>Ultrasonic sensor</dt><dd>A sensor that sends a sound too high to hear and measures how long the echo takes to come back.</dd><dt>Servo</dt><dd>A small motor that turns to an exact angle when code tells it to.</dd><dt>Library</dt><dd>A pack of ready-made code that you add to Arduino IDE.</dd><dt>NiMH</dt><dd>A kind of rechargeable battery. The letters stand for nickel-metal hydride.</dd><dt>Jumper</dt><dd>A small plastic cap that connects 2 pins on a board.</dd><dt>Serial Monitor</dt><dd>A window in Arduino IDE that shows messages sent by the Uno.</dd></dl></section>
+<section><h2>Sources and licenses</h2><ul><li><a href="https://makerworld.com/en/models/1055864" target="_blank" rel="noopener noreferrer">Arduino Robot Car on MakerWorld (by Cmeitspaul21)<span class="sr"> (opens in a new tab)</span></a>. License: CC BY, Printed body plates. The designer&#x27;s page has no wiring and no code.</li><li><a href="https://www.printables.com/model/84061-ultrasonic-sensor-hc-sr04-mount-on-servo" target="_blank" rel="noopener noreferrer">Ultrasonic sensor HC-SR04 mount on servo on Printables (by Balex)<span class="sr"> (opens in a new tab)</span></a>. License: CC BY, Small mount that holds the sensor on the servo. The rover design does not include one.</li><li><a href="https://learn.adafruit.com/adafruit-motor-shield" target="_blank" rel="noopener noreferrer">Adafruit Motor Shield (V1) guide<span class="sr"> (opens in a new tab)</span></a>. License: Adafruit learning guide, Power jumper rules, library, motor and servo pins.</li><li><a href="https://github.com/adafruit/Adafruit-Motor-Shield-library" target="_blank" rel="noopener noreferrer">Adafruit Motor Shield library on GitHub<span class="sr"> (opens in a new tab)</span></a>. License: Public domain (stated in the library source), The AFMotor code the sketches use. The repository is archived.</li><li><a href="https://cdn-shop.adafruit.com/product-files/3777/3777_diagram.jpg" target="_blank" rel="noopener noreferrer">Adafruit TT DC gearbox motor drawing<span class="sr"> (opens in a new tab)</span></a>. License: Adafruit product drawing, Shows the 3 mm motor mounting holes.</li></ul></section>
+<details class="notes-for-adult"><summary>Notes for Dad</summary><h3>Before you start</h3><div class="table-wrap"><table><caption>Prep tasks</caption><thead><tr><th scope="col">Task</th><th scope="col">Detail</th><th scope="col">Minutes</th></tr></thead><tbody><tr><td>Download the rover print file</td><td>Sign in to MakerWorld. Open <a class="url" href="https://makerworld.com/en/models/1055864" target="_blank" rel="noopener noreferrer">https://makerworld.com/en/models/1055864</a> . Choose the profile named &#x27;0.2mm layer, 6 walls, 20% infill&#x27; for the H2S. Click Download 3MF. Save it in Downloads/Eli-Maker-Lab/print-files/rover/ . The file has 2 plates (about 77 g and 63 g).</td><td>5</td></tr><tr><td>Download the sensor mount file</td><td>Open <a class="url" href="https://www.printables.com/model/84061-ultrasonic-sensor-hc-sr04-mount-on-servo" target="_blank" rel="noopener noreferrer">https://www.printables.com/model/84061-ultrasonic-sensor-hc-sr04-mount-on-servo</a> . Click Download on the Files tab. Save Ultrasonic_SR04_servo_my_mix_v2.stl in Downloads/Eli-Maker-Lab/print-files/rover/ .</td><td>5</td></tr><tr><td>Buy the parts that are not in the Amazon cart</td><td>Order by Dec 9. You need 6 brass standoffs, M3, female-female, 30 mm (the designer used 30 mm and says 25 mm might work), and a few small zip ties. The Sutemribor kit does not list standoffs.</td><td>10</td></tr><tr><td>Open the 3MF in Bambu Studio and look at the holes</td><td>Look at the 6 standoff holes, the 4 motor blocks and the Uno holes. Write down the hole sizes. Check that the blocks take M3 screws and how long the motor screws must be. The designer&#x27;s page does not say. Add what you find to the verify list.</td><td>20</td></tr><tr><td>Check the screw kit lengths</td><td>When the Sutemribor kit arrives, check which M3 screw lengths it holds. You need short screws (for the standoffs and the Uno) and longer screws (for the motors). Buy the missing length at the hardware store if needed.</td><td>10</td></tr><tr><td>Check the motor shield</td><td>When the shield arrives, check: female sockets on top for 5V, GND, A0 and A1; a PWR jumper cap; green screw terminals for M1 to M4; a Servo 1 header. If the sockets are missing, tell Claude before Dec 18.</td><td>10</td></tr><tr><td>Install the library and test the motors</td><td>In Arduino IDE 2 install the library named Adafruit Motor Shield library (V1, by Adafruit). Upload code/rover/rover-motor-test/rover-motor-test.ino to the Uno with the shield on. Connect each of the 4 motors to M1 to M4 and run the test with the 6 batteries. Write down any dead motor.</td><td>30</td></tr><tr><td>Check the battery holder plug</td><td>Put 6 charged NiMH batteries in the holder, switch OFF. Plug it into the Uno power jack. Switch ON. The Uno&#x27;s ON light should light. If it does not, the plug polarity is wrong. The Uno jack has a diode, so this does not harm the Uno. Tell Claude.</td><td>5</td></tr><tr><td>Charge the 6 batteries</td><td>Charge 6 AA NiMH batteries in the NiMH charger the day before session 3. Put them in bag 4.</td><td>5</td></tr><tr><td>Print and test-fit before Christmas</td><td>Print both plates and the sensor mount early. Dry-fit one motor, the standoffs and the Uno. Check that the SR04 mount fits the SG90 horn. Add what you learn to the verify list.</td><td>30</td></tr></tbody></table></div><h3>Not yet checked on real hardware</h3><div class="table-wrap"><table><caption>To verify</caption><thead><tr><th scope="col">Item</th><th scope="col">Why</th><th scope="col">How</th></tr></thead><tbody><tr><td>Motor screw size and length</td><td>The designer&#x27;s page does not list screws. The TT motor drawing shows 3 mm holes, so M3 is expected, but the length and how the screw fastens into the block (direct thread or nut pocket) are not confirmed.</td><td>Open the 3MF, look at the motor blocks, then test-fit one motor with M3 screws from the Sutemribor kit. Update bag 1 and the steps.</td></tr><tr><td>Standoff size and count</td><td>The designer says &#x27;any m2.5 or m3 standoff kit that is 30mm&#x27; and 25 mm might do. The Sutemribor kit has no standoffs. 6 standoffs were counted in the designer&#x27;s photos only.</td><td>Buy 6 M3 x 30 mm female-female standoffs. Test-fit them in the printed plates.</td></tr><tr><td>Short screw lengths for the standoffs and the Uno</td><td>The Amazon listing for the Sutemribor kit does not itemize lengths, so no short M3 screw length is confirmed.</td><td>Check the kit when it arrives. Buy the missing length locally if needed.</td></tr><tr><td>How the Uno bolts to the top plate</td><td>The designer says the plate has pre-cut Uno holes. Photos show the Uno and shield on the top plate, but the hole count and spacing were not checked against a real print.</td><td>Test-fit the Uno on the printed top plate. Change steps &#x27;Place the Uno&#x27; to &#x27;Check the Uno&#x27; if it differs.</td></tr><tr><td>Where the battery holder sits</td><td>The design has no battery tray. The guide puts the holder behind the Uno with 2 zip ties through plate slots. Not tested.</td><td>Place the real holder on a printed top plate. Check the zip tie slots exist and the holder fits.</td></tr><tr><td>Sensor mount fit</td><td>Printables model 84061 says it fits the SG90 servo. Its fit on the horn and the HC-SR04 was not checked with a real print.</td><td>Print the mount. Test-fit the HC-SR04 and the SG90 horn. If it does not fit, pick another mount or use hot glue.</td></tr><tr><td>Shield socket and header labels</td><td>The L293D shield in the cart is a clone. Its labels (PWR, Servo 1, 5V, GND, A0, A1) were not seen on the real board.</td><td>Check the real shield. If a label differs, fix the steps. If sockets for 5V, GND, A0 and A1 are missing, solder headers or use another wiring.</td></tr><tr><td>Servo header and pin number</td><td>Adafruit&#x27;s FAQ says Servo 1 uses pin 9 and Servo 2 uses pin 10. Clone boards may label them the other way round.</td><td>Plug the servo into the header marked Servo 1 and run the motor test. If the servo does not move, plug it into the other header and set SERVO_PIN to 10.</td></tr><tr><td>Servo plug order on the header</td><td>The pin order on the clone&#x27;s servo header was not seen.</td><td>Match the board&#x27;s silkscreen. Brown goes on the ground pin.</td></tr><tr><td>Battery plug size and polarity</td><td>The holder&#x27;s round plug size and polarity are not listed in the cart notes.</td><td>Plug it into the Uno jack. The Uno ON light must light. The Uno jack has a diode, so a wrong polarity will not light it and will not harm it.</td></tr><tr><td>Power with 6 NiMH cells through the Uno jack</td><td>6 NiMH cells give about 7.2 V (up to 8.4 V charged). The Uno&#x27;s diode and regulator need at least about 6.5 V. The rover may restart when the batteries run low.</td><td>Run the rover for 5 minutes. Check it does not restart. Charge the batteries when it slows down.</td></tr><tr><td>Motor wire ends</td><td>The motor set is described as pre-wired. The connector type was not seen.</td><td>Look at the real motors. If the wires are bare, remove the &#x27;cut off the connectors&#x27; step.</td></tr><tr><td>Left and right wheel direction</td><td>TT motor wire polarity is random. The wheel direction depends on how each motor is wired.</td><td>Run the motor test. Swap the wires of any wheel that spins backward.</td></tr><tr><td>Print times and grams in PETG</td><td>Times and grams come from the designer&#x27;s PLA profile on the H2S. Real PETG numbers appear in Bambu Studio.</td><td>Slice in PETG and update the print table.</td></tr><tr><td>No real compile or hardware test</td><td>The two sketches passed a syntax check with stub libraries only. They were never compiled for the Uno or run on hardware.</td><td>Compile and upload both sketches before Christmas. Fix any error.</td></tr><tr><td>Adafruit Motor Shield library is archived</td><td>The GitHub repository is archived. It still installs from Library Manager.</td><td>Check that the install works. Keep a copy of the library ZIP in print-files/rover/ as a backup.</td></tr></tbody></table></div></details>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><img class="foot-mark" src="../assets/brand/switchyard-icon.svg" alt="" width="40" height="40"><p><span class="sy-id">SWITCHYARD / BUILD / WIRE / CODE</span><br>Made for Eli by Dad.</p></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
